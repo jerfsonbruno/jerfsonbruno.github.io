@@ -1,0 +1,705 @@
+<p><code>Esse trabalho foi apresentado na disciplina de Estatística computacional ministrada pelo Prof. Dr. Francisco Cribari Neto.</code></p>
+<p>A distribuição gama é útil na modelagem de variáveis aleatórias
+contínuas que são maiores que zero. Ela é comumente usada em estudos de
+sobrevivência. A distribuição gama também é útil na modelagem de dados
+com alta variabilidade. Estimar apropriadamente os parâmetros da
+distribuição gama é vital para o estudo desse e de outras distribuições.
+Dependendo dos valores de seus parâmetros, a distribuição gama assume
+várias formas, incluindo curvas em sino semelhante à distribuição
+normal.</p>
+<p>Este trabalho contém um estudo de simulação sobre os estimadores
+de máxima verossimilhança, usando o método iterativo BFGS para estimação
+dos parâmetros da distribuição gama.</p>
+<p>A simulação será conduzida para determinar estimativas, intervalos de
+confiança, viés relativo e tempo de execução do algoritmo nas linguagens
+de programação <code>R</code> e <code>Ox</code>.</p>
+<h2 id="revisão-da-literatura">Revisão da Literatura</h2>
+<p>Nesta seção será apresentada a teoria básica sobre simulações de Monte
+Carlo, método de máxima verossimilhança e método iterativo BFGS. Após
+isso, foi usado a distribuição gama para mostrar cada método passo a
+passo.</p>
+<h3 id="monte-carlo">Monte Carlo</h3>
+<p>Suponha que se quer estimar $\theta$, o valor esperado de alguma
+variável aleatória $X$:</p>
+<p>$$\begin{aligned}
+\theta = E(X).\end{aligned}$$</p>
+<p>Suponha, além disso, que possam ser gerados valores de variáveis
+aleatórias independentes com a mesma distribuição de probabilidade de
+$X$. Cada vez que for gerado um novo valor, diz-se que uma simulação foi
+concluída. Suponha que vão ser realizadas $n$ simulações, assim, serão
+gerados $X_1,X_2,\dots,X_n$.</p>
+<p>Se</p>
+<p>$$\begin{aligned}
+\bar{X} = \frac{1}{n} \sum_{i=1}^{n} X_i,\end{aligned}$$</p>
+<p>for sua média, então pela lei forte dos grandes números, $\bar{X}$ será
+usado como um estimador para $\theta$. Para o valor esperado e variância
+tem-se</p>
+<p>$$\begin{aligned}
+E(\bar{X}) = \frac{1}{n} \sum_{i=1}^{n} E(X_i) = \theta,\end{aligned}$$</p>
+<p>e</p>
+<p>$$\begin{aligned}
+Var(\bar{X}) = \frac{\sigma^2}{n}.\end{aligned}$$</p>
+<p>Além disso, decorre do Teorema Central do Limite que, para $n$ grande,
+$\bar{X}$ terá uma distribuição normal aproximada. Assim, se
+$\sigma/\sqrt{n}$ é pequeno, então $\bar{X}$ tende a estar próximo de
+$\theta$ e, quando $n$ for grande, $\bar{X}$ será um bom estimador para
+$\theta$. Esta abordagem para estimar um valor esperado é conhecida como
+a simulação de Monte Carlo.</p>
+<h3 id="o-método-de-máxima-verossimilhança">O Método de Máxima Verossimilhança</h3>
+<p>Segundo, os estimadores de Máxima Verossimilhança desfrutam de
+propriedades desejáveis e podem ser usados na construção de intervalos
+de confiança e testes de hipóteses.</p>
+<p>A ideia da estimação por máxima verossimilhança é de encontrar os
+parâmetros que maximizam a probabilidade de que um certo conjunto de
+dados sejam gerados por algum processo específico. Agora, imagine que
+temos uma amostra aleatória, que não sabemos qual distribuição os dados
+seguem, mas vamos supor que eles seguem alguma distribuição específica,
+por exemplo, uma Gama. O formato da Gama depende dos parâmetros
+$(\alpha,\beta)$, então, a ideia é de encontrar os valores de
+$(\alpha,\beta)$ que melhor se aproximam da distribuição
+empírica/observada dos dados.</p>
+<p>Formalmente, suponhamos $x_1,x_2,…,x_n$ uma amostra aleatória de
+tamanho $n$ caracterizada pela função de probabilidade ou densidade
+$f(x)$, a função de verossimilhança para o parâmetro $\theta$ é dada
+por:</p>
+<p>$$\begin{align}
+L(\theta|x_i) = \prod_{i=1}^{n} f(x_i|\theta).\end{align}$$</p>
+<p>Então para determinar a melhor distribuição para a amostra, é preciso
+determinar o valor de $\theta$ que maximiza $L(\theta)$. Porém,
+maximizar a $L(\theta)$ muitas vezes não é uma tarefa fácil. Dessa
+forma, foi criado uma método chamado de log-verossimilhança, onde
+maximizar o $l(\theta|x_i)=\log(L(\theta|x_i))$ é o mesmo que maximizar
+o $L(\theta|x_i)$.</p>
+<h4 id="propriedades-dos-estimadores-de-máxima-verossimilhança">Propriedades dos Estimadores de Máxima Verossimilhança</h4>
+<p>A teoria dos estimadores de máxima verossimilhança nos garante que eles
+são consistentes (i.e. que eles aproximam o valor verdadeiro dos
+parâmetros) e normalmente assintóticos (a distribuição assintótica segue
+uma distribuição normal) desde que algumas condições de regularidade
+sejam atendidas.</p>
+<p>A consistência dos estimadores $\hat{\theta}_{MV}$ significa que eles se
+aproximam dos valores verdadeiros do parâmetros $\theta_0$ à medida que
+aumenta o tamanho da amostra. Isto é, se tivermos uma amostra grande
+então podemos ter confiança de que nossos estimadores estão muito
+próximos dos valores verdadeiros dos parâmetros.</p>
+<p>\begin{align} \hat{\theta}_{MV} \rightarrow \theta_0 \end{align}</p>
+<p>Dizemos que os estimadores de máxima verossimilhança são normalmente
+assintóticos porque a sua distribuição assintótica segue uma normal
+padrão.</p>
+<p>Portanto, ao utilizarmos o método de Máxima Verossimilhança para estimar
+os parâmetros de alguma distribuição, na verdade estamos calculando
+estimadores pontuais. Por sua vez, também e possível obter intervalos de
+confiança para os parâmetros estimados. Para tanto, faz-se necessário o
+uso de propriedades adequadas para grandes amostras dos estimadores.
+Frente a isso, e considerando a normalidade assintótica dos estimadores
+de Máxima verossimilhança, obtém-se os intervalos de confiança para os
+parâmetros da distribuição, ou seja:</p>
+<p>\begin{align}
+IC(\theta,(1-\alpha)) = \left( \hat{\theta} - z_{\alpha/2}\sqrt{Var(\hat{\theta})} ; \hat{\theta} + z_{\alpha/2}\sqrt{Var(\hat{\theta})}\right)\end{align}</p>
+<p>em que $(1-\alpha)\%$ representa a porcentagem de confiança e
+$z_{\alpha/2}$ representa o quantil da distribuição normal.</p>
+<h3 id="distribuição-gama">Distribuição Gama</h3>
+<p>Se $X$ é uma variável aleatória com distribuição Gama e parâmetros
+$\alpha &gt; 0$ e $\beta &gt; 0$, denotando-se
+$X \sim \ \text{Gama}(\alpha,\beta)$, sua função densidade é dada por</p>
+<p>$$f(x)= \dfrac{x^{\alpha - 1}e^{-\beta x}\beta^\alpha}{\Gamma(\alpha)} \hspace{0.5cm} \text{quando} \hspace{0.5cm}  x \geq 0$$</p>
+<p>A Figura abaixo, representa a distribuição gama com alguns parâmetros. A mesma mostra que
+os parâmetros $\alpha$ e $\beta$ servem como parâmetros de escala e
+forma respectivamente.</p>
+<p><img alt="/gamma.png" loading="lazy" src="/gamma.png"/></p>
+<p>A variável Gama foi criada como uma extensão da exponencial para
+descrever o tempo de espera até que um certo número de eventos ocorram,
+dada uma taxa constante de ocorrência. Devido à sua flexibilidade,
+posteriormente foi adotada como modelo heurístico para descrever
+variáveis com distribuições de probabilidade assimétricas.</p>
+<h4 id="verossimilhança-e-log-verossimilhança-para-a-distribuição-gama">Verossimilhança e log-Verossimilhança para a Distribuição Gama</h4>
+<p>A função de verossimilhança para a distribuição gama é dada por:</p>
+<p>$$L(\alpha,\beta|x_i)=\prod^n_{i=1}f(x_i;(\alpha,\beta))=\prod^n_{i=1}\frac{\beta^\alpha}{\Gamma(\alpha)}x^{\alpha-1}_i e^{-\beta x_i}$$</p>
+<p>Com isso, a função log-verossimilhança é dada por:</p>
+<p>$$\begin{aligned}
+l(\theta|x_i)=\log L(\alpha,\beta)=n\alpha\log\beta -n\log \Gamma(\alpha)-\beta \sum^n_{i=1}x_i+(\alpha-1)\sum^n_{i=1}\log x_i\end{aligned}$$</p>
+<p>Para distribuição Gama a função escore é dada por:</p>
+<p>$$\begin{aligned}
+U(\theta)=\dfrac{\partial \log L(\theta)}{\partial \theta}=\left(\dfrac{\partial \log L(\alpha,\beta)}{\partial \alpha}, \dfrac{\partial \log L(\alpha,\beta)}{\partial \beta}\right)^\top, \end{aligned}$$</p>
+<p>em que $$\begin{aligned}
+\dfrac{\partial \log L(\alpha,\beta)}{\partial \alpha}&amp;= n\log \beta-n\frac{\Gamma^\prime (\alpha)}{\Gamma (\alpha)}+\sum^n_{i=1}\log x_i,\
+\dfrac{\partial \log L(\alpha,\beta)}{\partial \beta}&amp;= \frac{n\alpha}{\beta}-\sum^n_{i=1}x_i.\end{aligned}$$</p>
+<p>Com isso, tomamos $\widehat{U}(\theta)=0$, ou seja,
+$\frac{\partial \log L(\alpha,\beta)}{\partial \alpha} =0$ e
+$\frac{\partial \log L(\alpha,\beta)}{\partial \beta}=0$. Obtemos os
+estimadores para $\alpha$ e $\beta$:</p>
+<p>$$\hat{\alpha}=\bar{x}\hat{\beta}$$</p>
+<p>$$\hat{\beta}= \exp \left(  \dfrac{\Gamma’(\alpha)}{\Gamma(\alpha)} - \sum_{i=1}^n \dfrac{\log x_i}{n} \right)$$</p>
+<p>O sistema de equações precedente não admite forma fechada, sendo
+necessário a utilização de métodos numéricos para resolve-lo. Na
+literatura existem diversos algoritmos para maximização que envolvem uma
+estimativa inicial $\theta_0$ para $\theta$ e um processo iterativo que
+constrói uma sequencia de estimadores que convergem para $\theta$. Em
+nosso caso em particular, computaremos as estimativas dos parâmetros
+pela maximização numérica por meio do algoritmo de otimização não linear
+quasi-Newton, conhecido como BFGS (Broyden-Fletcher-Goldfarb-Shanno).</p>
+<p>O algoritmo BFGS é similar ao método de Newton-Raphson, distinguindo-se
+apenas pelo fato de utilizar uma sequencia de matrizes simétricas e
+positivas definidas $B^k$ em vez da oposta da hessiana $-H^{-1}$, de tal
+forma que</p>
+<p>$$\begin{aligned}
+\lim_{k\rightarrow \infty} B^k = -H^{-1}.\end{aligned}$$</p>
+<p>Normalmente, utiliza-se a matriz identidade de mesma ordem como matriz
+inicial $B^0$, isso porque uma matriz identidade é sempre positiva
+definida e simétrica, propagando-se para aproximações $B^k$ positivas
+definidas e simétricas.</p>
+<h2 id="metodologia">Metodologia</h2>
+<p>Neste trabalho foram consideradas algumas estratégias para avaliar os
+estimadores de máxima verossimilhança com o método iterativo BFGS. Foram
+realizadas 10.000 replicas de Monte Carlo para esse estudo, e em cada
+replica, foi verificado a estimativa dos parâmetros, erro padrão,
+intervalos de confiança e viés. Todo o algoritmo foi feito nas
+linguagens de programação <code>R</code> e <code>Ox</code> e as mesmas se encontram no
+apêndice.</p>
+<p>Das informações relacionadas as versões dos softwares para as simulações
+são: versão 4.0.2, utilizando a função <code>optim</code> da biblioteca <code>stats</code>. A
+versão do <code>Ox</code>, , é a 8.02, e foi utilizada a função <code>MaxBFGS</code> da
+biblioteca <code>maximize</code>.</p>
+<p>A respeito dos geradores de números aleatórios, optou-se por considerar
+os geradores <em>defaults</em> de ambas linguagens. Sendo <code>rgamma()</code> para o <code>R</code>
+e <code>rangamma</code> para o <code>Ox</code>.</p>
+<h2 id="estudo-de-simulação">Estudo de Simulação</h2>
+<p>Nessa seção serão apresentados os resultados das simulações para
+obtenção das estimativas obtidas pelo método iterativo BFGS com o
+estimador de máxima verossimilhança. Foram gerados amostras de tamanho
+$n=(10,20,30,50,100,200,300,500,1000)$ da distribuição gama variando os
+parametros de escala e forma.</p>
+<p>Na Tabela abaixo estão apresentados os resultados para estimativas do parâmetro de escala
+$\alpha$.</p>
+<p>Para este cenário fixamos o parâmetro de forma em $\beta = 1$, e
+variamos o valor de $\alpha$ em 1 e 2, com isso realizamos $10.000$
+replicas de Monte Carlo. Note pela Tabela que quando aumentamos
+o tamanho da amostra o viés relativo decresce rapidamente para próximo
+de zero, isso em ambas linguagens de programação. Podemos ainda
+considerar que para amostras maiores que $20$ o método de iteração BFGS
+obteve boa aproximação para o valor verdadeiro. Foi construindo um
+intervalo de confiança com $95\%$ de confiança sobre a distribuição
+normal, pois virmos que quando o $n$ tende a um valor muito grande os
+estimadores de máxima verossimilhança se aproximam da distribuição
+normal, veremos isso com mais clareza na próxima figura.</p>
+<h5 id="simulação-no-r">Simulação no R</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>$\alpha$</th>
+<th>$\hat{\alpha}$</th>
+<th>IC$(\hat{\alpha})$</th>
+<th>Viés Relativo $(\hat{\alpha})$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n=10</td>
+<td>1</td>
+<td>1.3461</td>
+<td>[0.2755 ; 2.4167]</td>
+<td>34.61%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.7649</td>
+<td>[0.4687 ; 5.0612]</td>
+<td>38.25%</td>
+</tr>
+<tr>
+<td>n=20</td>
+<td>1</td>
+<td>1.1410</td>
+<td>[0.5095 ; 1.7725]</td>
+<td>14.10%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.3180</td>
+<td>[0.9705 ; 3.6655]</td>
+<td>15.90%</td>
+</tr>
+<tr>
+<td>n=30</td>
+<td>1</td>
+<td>1.0889</td>
+<td>[0.5992 ; 1.5787]</td>
+<td>8.89%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.2028</td>
+<td>[1.1606 ; 3.2449]</td>
+<td>10.14%</td>
+</tr>
+<tr>
+<td>n=50</td>
+<td>1</td>
+<td>1.0535</td>
+<td>[0.6878 ; 1.4191]</td>
+<td>5.35%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.1153</td>
+<td>[1.3422 ; 2.8883]</td>
+<td>5.76%</td>
+</tr>
+<tr>
+<td>n=100</td>
+<td>1</td>
+<td>1.0277</td>
+<td>[0.7762 ; 1.2793]</td>
+<td>2.77%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.0523</td>
+<td>[1.5230 ; 2.5816]</td>
+<td>2.62%</td>
+</tr>
+<tr>
+<td>n=200</td>
+<td>1</td>
+<td>1.0128</td>
+<td>[0.8378 ; 1.1879]</td>
+<td>1.28%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.0272</td>
+<td>[1.6578 ; 2.3965]</td>
+<td>1.35%</td>
+</tr>
+<tr>
+<td>n=300</td>
+<td>1</td>
+<td>1.0089</td>
+<td>[0.8666 ; 1.1512]</td>
+<td>0.89%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.0172</td>
+<td>[1.7172 ; 2.3171]</td>
+<td>0.86%</td>
+</tr>
+<tr>
+<td>n=500</td>
+<td>1</td>
+<td>1.0047</td>
+<td>[0.8950 ; 1.1144]</td>
+<td>0.47%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.0122</td>
+<td>[1.7805 ; 2.2440]</td>
+<td>0.61%</td>
+</tr>
+<tr>
+<td>n=1000</td>
+<td>1</td>
+<td>1.0027</td>
+<td>[0.9253 ; 1.0801]</td>
+<td>0.27%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.0060</td>
+<td>[1.8427 ; 2.1693]</td>
+<td>0.30%</td>
+</tr>
+</tbody>
+</table></div>
+<p>As figuras abaixo representa a tabela acima.</p>
+<p><img alt="/11aR.png" loading="lazy" src="/11aR.png"/></p>
+<p><img alt="/21aR.png" loading="lazy" src="/21aR.png"/></p>
+<h5 id="simulação-no-ox">Simulação no Ox</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>$\alpha$</th>
+<th>$\hat{\alpha}$</th>
+<th>IC$(\hat{\alpha})$</th>
+<th>Viés Relativo $(\hat{\alpha})$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n=10</td>
+<td>1</td>
+<td>1.4099</td>
+<td>[-0.5363 ; 3.3561]</td>
+<td>40.99%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.7733</td>
+<td>[0.9286 ; 4.6181]</td>
+<td>38.67%</td>
+</tr>
+<tr>
+<td>n=20</td>
+<td>1</td>
+<td>1.1762</td>
+<td>[0.7726 ; 1.5797]</td>
+<td>17.62%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.3250</td>
+<td>[1.8151 ; 2.8349]</td>
+<td>16.25%</td>
+</tr>
+<tr>
+<td>n=30</td>
+<td>1</td>
+<td>1.1157</td>
+<td>[0.6223 ; 1.6092]</td>
+<td>11.57%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.1980</td>
+<td>[1.2346 ; 3.1614]</td>
+<td>9.90%</td>
+</tr>
+<tr>
+<td>n=50</td>
+<td>1</td>
+<td>1.0720</td>
+<td>[0.5982 ; 1.5457]</td>
+<td>7.20%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.1166</td>
+<td>[1.5333 ; 2.7000]</td>
+<td>5.83%</td>
+</tr>
+<tr>
+<td>n=100</td>
+<td>1</td>
+<td>1.0397</td>
+<td>[0.8051 ; 1.2744]</td>
+<td>3.97%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.0579</td>
+<td>[1.4068 ; 2.7090]</td>
+<td>2.89%</td>
+</tr>
+<tr>
+<td>n=200</td>
+<td>1</td>
+<td>1.0237</td>
+<td>[0.8582 ; 1.1892]</td>
+<td>2.37%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.0299</td>
+<td>[1.6824 ; 2.3774]</td>
+<td>1.50%</td>
+</tr>
+<tr>
+<td>n=300</td>
+<td>1</td>
+<td>1.0174</td>
+<td>[0.8740 ; 1.1609]</td>
+<td>1.74%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.0209</td>
+<td>[1.6906 ; 2.3512]</td>
+<td>1.05%</td>
+</tr>
+<tr>
+<td>n=500</td>
+<td>1</td>
+<td>1.0127</td>
+<td>[0.8950 ; 1.1303]</td>
+<td>1.27%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.0126</td>
+<td>[1.7935 ; 2.2317]</td>
+<td>0.63%</td>
+</tr>
+<tr>
+<td>n=1000</td>
+<td>1</td>
+<td>1.0082</td>
+<td>[0.9336 ; 1.0829]</td>
+<td>0.82%</td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2.0078</td>
+<td>[1.8484 ; 2.1673]</td>
+<td>0.39%</td>
+</tr>
+</tbody>
+</table></div>
+<p>As figuras abaixo representa a tabela acima.</p>
+<p><img alt="/11aOx.png" loading="lazy" src="/11aOx.png"/></p>
+<p><img alt="/21aOx.png" loading="lazy" src="/21aOx.png"/></p>
+<p>Podemos ver que a medida que o tamanho da amostra aumenta as estimativas se aproximam do
+valor verdadeiro (linha vermelha). Além disso, todos os intervalos de
+confiança contém o valor do parâmetro verdadeiro.</p>
+<p>Como falado anteriormente, as estimativas dos parâmetros tem
+distribuição assintoticamente normal. Pela Figura abaixo, podemos ver com
+clareza que a estimativa do parâmetro $\hat{\alpha}$, a medida que a
+amostra aumenta tem distribuição assintoticamente normal.</p>
+<p><img alt="/assin.png" loading="lazy" src="/assin.png"/></p>
+<p>As mesmas estimativas foram feitas para o parâmetro $\beta$</p>
+<h3 id="tempo-de-execução">Tempo de Execução</h3>
+<p>Nota-se pela Tabela abaixo que o tempo de
+execução na linguagem de programação em <code>R</code> é superior a do <code>Ox</code>,
+tornando a assim uma linguagem menos atraente para simulações mais
+pesadas. Vale ressaltar que o <code>Ox</code> é aproximadamente 2.1x mais rápido
+que o <code>R</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tamanho</th>
+<th>R</th>
+<th>Ox</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>29.63</td>
+<td>4.40</td>
+</tr>
+<tr>
+<td>20</td>
+<td>29.52</td>
+<td>4.75</td>
+</tr>
+<tr>
+<td>30</td>
+<td>28.81</td>
+<td>4.96</td>
+</tr>
+<tr>
+<td>50</td>
+<td>29.07</td>
+<td>5.50</td>
+</tr>
+<tr>
+<td>100</td>
+<td>29.65</td>
+<td>7.02</td>
+</tr>
+<tr>
+<td>200</td>
+<td>32.71</td>
+<td>10.37</td>
+</tr>
+<tr>
+<td>300</td>
+<td>35.12</td>
+<td>14.75</td>
+</tr>
+<tr>
+<td>500</td>
+<td>42.55</td>
+<td>20.90</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>60.20</td>
+<td>38.97</td>
+</tr>
+</tbody>
+</table></div>
+<p>A figura abaixo representa a tabela acima.</p>
+<p><img alt="/te.png" loading="lazy" src="/te.png"/></p>
+<h2 id="conclusão">Conclusão</h2>
+<hr/>
+<p>O trabalho mostrou toda a parte teórica sobre estimadores de máxima
+verossimilhança através de simulações. Simulada replicas de Monte Carlo,
+vimos que os estimadores de máxima verossimilhança através do método
+BFGS são bastante eficientes para a estimativa do parâmetro, com
+amostras grandes os valores estimados chegam muito próximo do valor
+verdadeiro. Observamos também na prática, que os parâmetros estimados
+seguem assintoticamente a distribuição normal.</p>
+<p>Em relação as linguagens de programação <code>R</code> e <code>Ox</code>, podemos dizer que o
+a programação em R é mais eficiente em encontrar o valor verdadeiro,
+tendo que o viés relativo sempre ficou menor em comparação com o <code>Ox</code>.
+Já o <code>Ox</code> é mais eficiente em relação ao tempo de execução, tornando a
+linguagem mais atraente para simulações mais pesadas.</p>
+<h2 id="r">R</h2>
+<pre><code class="language-r"># Maximizando a distribuição gama em R
+# Computacional-Mestrado (UFPE)
+# Jerfson Bruno
+
+library(ggplot2)
+library(xtable)
+library(gridExtra)
+
+max_gama&lt;-function(a,b,n){
+dados &lt;- data.frame(amostra = rgamma(n, a, b))
+n_obs &lt;- nrow(dados)
+llf&lt;- function(x){
+  a &lt;- x[1]
+  b &lt;- x[2]
+  lgama&lt;-((a-1)*sum(log(dados$amostra))-b*sum(dados$amostra)-n_obs*a*log(1/b)-n_obs*log(gamma(a)))
+  return(-lgama)
+}
+q &lt;- optim(c(1.0, 1.0), llf, hessian = TRUE)
+return(q)
+}
+
+set.seed(89)
+rm&lt;-10000
+
+a=1
+b=1
+
+n&lt;-c(10,20,30,50,100,200,300,500,1000)
+estimativas_n&lt;-data.frame(n=n,alpha=rep(NA,length(n)),beta=rep(NA,length(n)))
+for (i in 1:length(n)){
+  contador=1
+  estimativas&lt;-data.frame(alpha=rep(NA,rm),beta=rep(NA,rm))
+  while(contador&lt;=rm){
+    z&lt;-max_gama(a,b,as.numeric(n[2]))
+    if(z$convergence==0){
+      estimativas$alpha[contador]&lt;-z$par[1]
+      estimativas$beta[contador]&lt;-z$par[2]
+      estimativas$dp_alpha[contador]&lt;-sqrt(diag(solve(z$hessian)))[1]
+      estimativas$dp_beta[contador]&lt;-sqrt(diag(solve(z$hessian)))[2]
+      contador=contador+1
+      write.csv(estimativas,paste('11-',paste(as.character(n[i]),'.txt',sep = '')), row.names = FALSE)
+    }
+  }
+  estimativas_n$alpha[i]&lt;-mean(estimativas$alpha)
+  estimativas_n$beta[i]&lt;-mean(estimativas$beta)
+  estimativas_n$ep_alpha[i]&lt;-mean(estimativas$dp_alpha)
+  estimativas_n$ep_beta[i]&lt;-mean(estimativas$dp_beta)
+  estimativas_n$aIC_I[i]&lt;-mean(estimativas$alpha)-1.96*mean(estimativas$dp_alpha)
+  estimativas_n$aIC_S[i]&lt;-mean(estimativas$alpha)+1.96*mean(estimativas$dp_alpha)
+  estimativas_n$bIC_I[i]&lt;-mean(estimativas$beta)-1.96*mean(estimativas$dp_beta)
+  estimativas_n$bIC_S[i]&lt;-mean(estimativas$beta)+1.96*mean(estimativas$dp_beta)
+  estimativas_n$Vies_a[i]&lt;-(mean(estimativas$alpha) - a)/a*100
+  estimativas_n$Vies_b[i]&lt;-(mean(estimativas$beta) - b)/b*100
+}
+
+write.csv(estimativas_n, 'gama11_R.txt', row.names = FALSE)</code></pre><h2 id="ox">Ox</h2>
+<pre><code>
+###Programação em Ox
+
+// Maximizando a distribuição gama em Ox
+// Computacional-Mestrado (UFPE)
+// Jerfson Bruno
+
+#include&lt;oxstd.h&gt;
+#import&lt;maximize&gt; //
+#include&lt;oxprob.h&gt;
+
+decl n = 1000;
+decl Rmc = 10000;
+
+static decl vetor_gamma;
+
+gamma(const vetor_parametros, const adFunc, const escore, const hessiana){
+decl t, cont;
+decl a1 = vetor_parametros[0];
+decl a2 = vetor_parametros[1];
+decl vone = ones(1, n);
+
+adFunc[0] = (a1-1)*(vone*(log(vetor_gamma)))-a2*(vone*(vetor_gamma))
+-n*a1*log(1/a2)-n*log(gammafact(a1));
+
+if(escore){
+(escore[0])[0] = n*log(a2) - n*(gammafact(a1)/gammafact(a1)) +
+(vone*(log(vetor_gamma)));
+(escore[0])[1] = (n*a1)/a2 -(vone*(vetor_gamma));
+}
+
+if(isnan(adFunc[0])||isdotinf(adFunc[0]))
+return 0;
+else
+return 1;
+}
+
+main(){
+
+decl maxgama, i, var1, variancia, dp, vp, dfunc, mhess, vies;
+decl alpha = 2.0, beta = 2.0;
+decl v = &lt;2.0, 2.0&gt;;
+decl cont = 0;
+decl exectime;
+decl ep;
+decl v_estimativa = zeros(Rmc, 2);
+decl media;
+
+exectime = timer();
+ranseed("MWC_32");
+ranseed(89);
+
+for(i = 0; i &lt; Rmc; i++){
+vetor_gamma = rangamma(n, 1, alpha, beta);
+vp = &lt;1; 1&gt;;  
+maxgama = MaxBFGS(gamma, &amp;vp, &amp;dfunc, 0, TRUE);
+
+if(maxgama == MAX_CONV || maxgama == MAX_WEAK_CONV){
+v_estimativa[i][] = vp';
+media = meanc(v_estimativa);
+variancia = varc(v_estimativa);
+dp = sqrt(variancia);
+}
+else{
+i--;
+cont++;
+}
+}
+
+Num2Derivative(gamma, vp, &amp;mhess);
+vies = media - v;
+ep = sqrt(diagonal(invertsym(-mhess)));
+decl a1 = vies[0]/v'[0], a2 = vies[1]/v'[1];
+decl Linf = double(dropc(media,1) - (1.96)*dropc(ep,1));
+decl Lsup = double(dropc(media,1) + (1.96)*dropc(ep,1));
+decl Linfbeta = double(dropc(media,0) - (1.96)*dropc(ep,0));
+decl Lsupbeta = double(dropc(media,0) + (1.96)*dropc(ep,0));
+
+println("Convergência: ", MaxConvergenceMsg(maxgama));
+println("Amostras:\n ", n);
+println("Número de réplicas de Monte Carlo:\n ", Rmc);
+println("Número de falhas:\n ", cont);
+println("Parâmetro verdadeiro de alpha e beta: \n ", "[", alpha, " ; ", beta,"]");
+println("Valores estimados para alpha e beta:\n ", "%10.4f", media);
+println("Viés relativo para alpha e beta: \n ","[", a1*100," ; ", a2*100,"]");
+println("Intervalo de confiança para alpha:\n ","[", Linf, " ; ", Lsup,"]");
+println("Intervalo de confiança para beta:\n ", "[", Linfbeta, " ; ", Lsupbeta,"]");
+println("Variância das estimativas:\n ", "%10.4f", variancia);
+println("Desvio padrão das estimativas:\n ", "%10.4f", dp);
+println("Erro padrão assintótico:\n ", "%10.4f", ep);
+println("Tempo de execução:\n ", timespan(exectime));
+}</code></pre>

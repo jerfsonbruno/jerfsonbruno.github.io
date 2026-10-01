@@ -1,0 +1,38 @@
+<p><code>Todo este exemplo foi criado usando o ChatGPT, uma poderosa linguagem de inteligência artificial desenvolvida pela OpenAI.</code></p>
+<p>A OpenAI é uma empresa que trabalha com inteligência artificial e aprendizado de máquina, e possui diversas ferramentas e modelos pré-treinados disponíveis para uso através de sua API. Neste post, vamos mostrar como utilizar a API da OpenAI em R com o pacote openai.</p>
+<p>Se você quiser criar uma conta na plataforma, basta acessar o site oficial e seguir as instruções para começar a utilizar essa ferramenta incrível.</p>
+<h2 id="instalação">Instalação</h2>
+<p>Para utilizar o pacote openai, você pode instalar a versão de desenvolvimento diretamente do GitHub utilizando o devtools:</p>
+<pre><code>install.packages("devtools")
+devtools::install_github("samterfa/openai")</code></pre><h2 id="configuração">Configuração</h2>
+<p>Para realizar chamadas à API da OpenAI, é necessário utilizar as suas chaves de acesso, que podem ser obtidas em sua conta na plataforma. É possível definir essas chaves como variáveis de ambiente utilizando o seguinte código:</p>
+<pre><code>Sys.setenv(openai_organization_id = {seu_organization_id})
+Sys.setenv(openai_secret_key = {sua_secret_key})</code></pre><p>Você pode encontrar mais informações sobre a autenticação na API da OpenAI [aqui]{https://platform.openai.com/docs/api-reference/authentication}.</p>
+<h2 id="exemplos">Exemplos</h2>
+<p>gora que já configuramos o ambiente, vamos ver alguns exemplos de como utilizar a API da OpenAI com o R e o pacote openai.</p>
+<h3 id="listando-os-modelos-disponíveis">Listando os modelos disponíveis</h3>
+<p>Podemos listar os modelos disponíveis na API utilizando a função <code>list_models()</code>:</p>
+<pre><code>library(openai)
+library(purrr)
+list_models() %&gt;% 
+  pluck('data') %&gt;% 
+  map_dfr(compact)</code></pre><h3 id="gerando-texto-com-o-modelo-davinci">Gerando texto com o modelo davinci</h3>
+<p>Podemos gerar texto utilizando o modelo pré-treinado davinci com a função <code>create_completion()</code>:</p>
+<pre><code>create_completion(
+  model = 'davinci', 
+  max_tokens = 30,
+  temperature = .5,
+  top_p = 1,
+  n = 1,
+  stream = F, 
+  prompt = 'Era uma vez') %&gt;% 
+  pluck('choices') %&gt;% 
+  map_chr(~ .x$text)</code></pre><h3 id="gerando-imagens-com-base-em-um-prompt">Gerando imagens com base em um prompt</h3>
+<p>Podemos gerar imagens utilizando a função <code>create_image()</code> com um prompt de descrição:</p>
+<pre><code>create_image(
+  prompt = "Um zebra patinando", 
+  n = 1, 
+  response_format = "url")</code></pre><h3 id="colaborando-com-o-modelo-utilizando-o-addin-do-rstudio">Colaborando com o modelo utilizando o addin do RStudio</h3>
+<p>Por fim, podemos utilizar o addin do RStudio para codificar de forma colaborativa com um modelo da OpenAI. O addin pode ser acessado pelo menu Addins ou por Tools -&gt; Addins -&gt; Browse Addins e pesquisando por “openai”.</p>
+<p><img alt="/openai.gif" loading="lazy" src="/openai.gif"/></p>
+<p>Com o pacote openai, é possível explorar diversas funcionalidades da API da OpenAI diretamente em R. Experimente utilizar os exemplos apresentados neste post e explorar outras funções disponíveis na documentação da OpenAI!</p>

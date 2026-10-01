@@ -1,156 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="robots" content="noodp" />
-        <title>Expansões de Edgeworth para a distribuição Lomax - Jerfson Bruno</title><meta name="Description" content="Hugo theme - LoveIt"><meta property="og:title" content="Expansões de Edgeworth para a distribuição Lomax" />
-<meta property="og:description" content="Esse trabalho foi apresentado na disciplina de teoria assintotica ministrada pelo Prof. Dr. Gauss Moutinho Cordeiro. O objetivo deste trabalho é usar uma ferramenta matemática conhecida como expansão de Edgeworth em um conjunto de dados gerados a partir da distribuição lomax. Tal expansão permite obter uma função densidade de probabilidade com assimetria e curtose arbitrárias a partir de uma densidade normal.
-Expansão de Edgeworth: Distribuição Lomax As fórmulas a baixo são as expansões de Edgeworth para as funções densidade e de distribuição de uma soma padronizada $S_n^*$, respectivamente." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://jerfsonbruno.github.io/sexto-post/" /><meta property="og:image" content="https://jerfsonbruno.github.io/images/avatar.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2020-03-18T23:09:35-03:00" />
-<meta property="article:modified_time" content="2022-12-17T20:08:40-03:00" /><meta property="og:site_name" content="LoveIt" />
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://jerfsonbruno.github.io/images/avatar.png"/>
-
-<meta name="twitter:title" content="Expansões de Edgeworth para a distribuição Lomax"/>
-<meta name="twitter:description" content="Esse trabalho foi apresentado na disciplina de teoria assintotica ministrada pelo Prof. Dr. Gauss Moutinho Cordeiro. O objetivo deste trabalho é usar uma ferramenta matemática conhecida como expansão de Edgeworth em um conjunto de dados gerados a partir da distribuição lomax. Tal expansão permite obter uma função densidade de probabilidade com assimetria e curtose arbitrárias a partir de uma densidade normal.
-Expansão de Edgeworth: Distribuição Lomax As fórmulas a baixo são as expansões de Edgeworth para as funções densidade e de distribuição de uma soma padronizada $S_n^*$, respectivamente."/>
-<meta name="application-name" content="Jerfson Bruno">
-<meta name="apple-mobile-web-app-title" content="Jerfson Bruno"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://jerfsonbruno.github.io/sexto-post/" /><link rel="prev" href="https://jerfsonbruno.github.io/primeiro-post/" /><link rel="next" href="https://jerfsonbruno.github.io/quinto-post/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
-    {
-        "@context": "http://schema.org",
-        "@type": "BlogPosting",
-        "headline": "Expansões de Edgeworth para a distribuição Lomax",
-        "inLanguage": "en",
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "https:\/\/jerfsonbruno.github.io\/sexto-post\/"
-        },"image": ["https:\/\/jerfsonbruno.github.io\/images\/Apple-Devices-Preview.png"],"genre": "posts","wordcount":  1260 ,
-        "url": "https:\/\/jerfsonbruno.github.io\/sexto-post\/","datePublished": "2020-03-18T23:09:35-03:00","dateModified": "2022-12-17T20:08:40-03:00","publisher": {
-            "@type": "Organization",
-            "name": "Jerfson Bruno","logo": {
-                    "@type": "ImageObject",
-                    "url": "https:\/\/jerfsonbruno.github.io\/images\/avatar.png",
-                    "width":  420 ,
-                    "height":  420 
-                }},"author": {
-                "@type": "Person",
-                "name": "Jerfson Bruno"
-            },"description": ""
-    }
-    </script></head>
-    <body data-header-desktop="fixed" data-header-mobile="auto"><script type="text/javascript">(window.localStorage && localStorage.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('auto' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'auto' === 'dark')) && document.body.setAttribute('theme', 'dark');</script>
-
-        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
-    <div class="header-wrapper">
-        <div class="header-title">
-            <a href="/" title="Jerfson Bruno"><span class="header-title-pre"><i class='fa-solid fa-house'></i></span></a>
-        </div>
-        <div class="menu">
-            <div class="menu-inner"><a class="menu-item" href="/posts/"> Posts </a><a class="menu-item" href="/sobre/sobremim"> Sobre </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
-                        <input type="text" placeholder="Search titles or contents..." id="search-input-desktop">
-                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="Search">
-                            <i class="fas fa-search fa-fw" aria-hidden="true"></i>
-                        </a>
-                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="Clear">
-                            <i class="fas fa-times-circle fa-fw" aria-hidden="true"></i>
-                        </a>
-                        <span class="search-button search-loading" id="search-loading-desktop">
-                            <i class="fas fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
-                        </span>
-                    </span><a href="javascript:void(0);" class="menu-item theme-switch" title="Switch Theme">
-                    <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
-                </a></div>
-        </div>
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expansões de Edgeworth para a distribuição Lomax | Jerfson Bruno</title>
+<meta name="description" content="Expansão de Edgeworth aplicada a dados simulados da distribuição Lomax.">
+<link rel="canonical" href="https://jerfsonbruno.github.io/sexto-post/">
+<link rel="alternate" hreflang="pt-BR" href="https://jerfsonbruno.github.io/sexto-post/"><link rel="alternate" hreflang="en" href="https://jerfsonbruno.github.io/en/posts/">
+<meta name="theme-color" content="#0b2234">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jerfson Bruno">
+<meta property="og:title" content="Expansões de Edgeworth para a distribuição Lomax | Jerfson Bruno">
+<meta property="og:description" content="Expansão de Edgeworth aplicada a dados simulados da distribuição Lomax.">
+<meta property="og:url" content="https://jerfsonbruno.github.io/sexto-post/">
+<meta property="og:image" content="https://jerfsonbruno.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Jerfson Bruno" href="/index.xml">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Jerfson Bruno</a>
+    <nav class="nav" aria-label="Textos"><a href="/pesquisa/">Pesquisa</a><a href="/posts/" aria-current="page">Textos</a><a href="/sobre/">Sobre</a></nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Idioma"><span aria-current="true" lang="pt">PT</span><a href="/en/posts/" hreflang="en" lang="en">EN</a></div>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar tema claro e escuro"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
-</header><header class="mobile" id="header-mobile">
-    <div class="header-container">
-        <div class="header-wrapper">
-            <div class="header-title">
-                <a href="/" title="Jerfson Bruno"><span class="header-title-pre"><i class='fa-solid fa-house'></i></span></a>
-            </div>
-            <div class="menu-toggle" id="menu-toggle-mobile">
-                <span></span><span></span><span></span>
-            </div>
-        </div>
-        <div class="menu" id="menu-mobile"><div class="search-wrapper">
-                    <div class="search mobile" id="search-mobile">
-                        <input type="text" placeholder="Search titles or contents..." id="search-input-mobile">
-                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="Search">
-                            <i class="fas fa-search fa-fw" aria-hidden="true"></i>
-                        </a>
-                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="Clear">
-                            <i class="fas fa-times-circle fa-fw" aria-hidden="true"></i>
-                        </a>
-                        <span class="search-button search-loading" id="search-loading-mobile">
-                            <i class="fas fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
-                        </span>
-                    </div>
-                    <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
-                        Cancel
-                    </a>
-                </div><a class="menu-item" href="/posts/" title="">Posts</a><a class="menu-item" href="/sobre/sobremim" title="">Sobre</a><a href="javascript:void(0);" class="menu-item theme-switch" title="Switch Theme">
-                <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
-            </a></div>
-    </div>
-</header><div class="search-dropdown desktop">
-        <div id="search-dropdown-desktop"></div>
-    </div>
-    <div class="search-dropdown mobile">
-        <div id="search-dropdown-mobile"></div>
-    </div><main class="main">
-                <div class="container"><div class="toc" id="toc-auto">
-            <h2 class="toc-title">Contents</h2>
-            <div class="toc-content" id="toc-content-auto"></div>
-        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">Expansões de Edgeworth para a distribuição Lomax</h1><div class="post-meta">
-            <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Jerfson Bruno</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="18-03-2020">18-03-2020</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;1260 words&nbsp;
-                <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;6 minutes&nbsp;</div>
-        </div><div class="details toc" id="toc-static"  data-kept="">
-                <div class="details-summary toc-title">
-                    <span>Contents</span>
-                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
-                </div>
-                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
-  <ul>
-    <li><a href="#função-densidade-de-edgeworth">Função densidade de Edgeworth</a></li>
-    <li><a href="#função-de-distribuição-de-edgeworth">Função de distribuição de Edgeworth</a></li>
-    <li><a href="#função-densidade-da-lomax">Função densidade da lomax</a>
-      <ul>
-        <li><a href="#função-densidade-de-edgeworth-aplicada-a-lomax">Função densidade de Edgeworth aplicada a lomax</a></li>
-        <li><a href="#função-distribuição-de-edgeworth-aplicada-a-lomax">Função distribuição de Edgeworth aplicada a lomax</a></li>
-      </ul>
-    </li>
-    <li><a href="#simulação">Simulação</a>
-      <ul>
-        <li><a href="#n10">n=10</a></li>
-        <li><a href="#n50">n=50</a></li>
-        <li><a href="#n100">n=100</a></li>
-        <li><a href="#n200">n=200</a></li>
-      </ul>
-    </li>
-    <li><a href="#algoritmo-para-a-construção-das-funções-densidade-e-de-distribuição">algoritmo para a construção das funções densidade e de distribuição.</a>
-      <ul>
-        <li><a href="#distribuição-lomax">Distribuição Lomax</a></li>
-        <li><a href="#aproximação-normal-pela-expansão-de-edgeworth-para-n-10-25-50-e-100">Aproximação Normal pela expansão de Edgeworth para n= 10, 25, 50 e 100.</a>
-          <ul>
-            <li><a href="#para-n10">Para n=10</a></li>
-            <li><a href="#para-n25">Para n=25</a></li>
-            <li><a href="#para-n50">Para n=50</a></li>
-            <li><a href="#para-n100">Para n=100</a></li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-  </ul>
-</nav></div>
-            </div><div class="content" id="content"><p><code>Esse trabalho foi apresentado na disciplina de teoria assintotica ministrada pelo Prof. Dr. Gauss Moutinho Cordeiro. </code></p>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <header class="post-head">
+    <a class="back" href="/posts/">Todos os textos</a>
+    <h1>Expansões de Edgeworth para a distribuição Lomax</h1>
+    <div class="post-meta"><time datetime="2020-03-18">18 mar 2020</time><span>4 min de leitura</span></div>
+  </header>
+  <div class="post-layout">
+    <article class="prose">
+<p class="note">Esse trabalho foi apresentado na disciplina de teoria assintotica ministrada pelo Prof. Dr. Gauss Moutinho Cordeiro. </p>
 <p>O objetivo deste trabalho é usar uma ferramenta matemática conhecida
 como expansão de Edgeworth em um conjunto de dados gerados a partir da distribuição lomax. Tal
 expansão permite obter uma função densidade de probabilidade com
@@ -232,376 +127,157 @@ algumas delas:</p>
 </li>
 </ul>
 <h2 id="simulação">Simulação</h2>
-<p>Sejam $X_1,&hellip;,X_n$ variáveis aleatórias com distribuição Lomax, com
+<p>Sejam $X_1,…,X_n$ variáveis aleatórias com distribuição Lomax, com
 parâmetros $\lambda=5$, $\alpha=5$. As expansões de Edgeworth para a
 função densidade com tamanhos n=10, n=50, n=100 e n=200, são
 apresentadas na Figura a seguir.</p>
 <h3 id="n10">n=10</h3>
-<p><img
-        class="lazyload"
-        src="/svg/loading.min.svg"
-        data-src="/n=10.png"
-        data-srcset="/n=10.png, /n=10.png 1.5x, /n=10.png 2x"
-        data-sizes="auto"
-        alt="/n=10.png"
-        title="/n=10.png" width="800" height="556" /></p>
+<p><img alt="/n=10.png" loading="lazy" src="/n=10.png"/></p>
 <h3 id="n50">n=50</h3>
-<p><img
-        class="lazyload"
-        src="/svg/loading.min.svg"
-        data-src="/n=50.png"
-        data-srcset="/n=50.png, /n=50.png 1.5x, /n=50.png 2x"
-        data-sizes="auto"
-        alt="/n=50.png"
-        title="/n=50.png" width="800" height="566" /></p>
+<p><img alt="/n=50.png" loading="lazy" src="/n=50.png"/></p>
 <h3 id="n100">n=100</h3>
-<p><img
-        class="lazyload"
-        src="/svg/loading.min.svg"
-        data-src="/n=100.png"
-        data-srcset="/n=100.png, /n=100.png 1.5x, /n=100.png 2x"
-        data-sizes="auto"
-        alt="/n=100.png"
-        title="/n=100.png" width="800" height="566" /></p>
+<p><img alt="/n=100.png" loading="lazy" src="/n=100.png"/></p>
 <h3 id="n200">n=200</h3>
-<p><img
-        class="lazyload"
-        src="/svg/loading.min.svg"
-        data-src="/n=200.png"
-        data-srcset="/n=200.png, /n=200.png 1.5x, /n=200.png 2x"
-        data-sizes="auto"
-        alt="/n=200.png"
-        title="/n=200.png" width="800" height="566" /></p>
+<p><img alt="/n=200.png" loading="lazy" src="/n=200.png"/></p>
 <h2 id="algoritmo-para-a-construção-das-funções-densidade-e-de-distribuição">algoritmo para a construção das funções densidade e de distribuição.</h2>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
-</span><span class="lnt"> 2
-</span><span class="lnt"> 3
-</span><span class="lnt"> 4
-</span><span class="lnt"> 5
-</span><span class="lnt"> 6
-</span><span class="lnt"> 7
-</span><span class="lnt"> 8
-</span><span class="lnt"> 9
-</span><span class="lnt">10
-</span><span class="lnt">11
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">library(EQL)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">fp = function(y,n){
-</span></span><span class="line"><span class="cl">  (sqrt(n)*(n+y*sqrt(n))^(n-1)*exp(-n-y*sqrt(n)))/factorial(n-1)
-</span></span><span class="line"><span class="cl">}
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">edgeworth = function(y, n, rho3, rho4){
-</span></span><span class="line"><span class="cl">  dnorm(y)*(1+(rho3*hermite(y,3)/(6*sqrt(n)))+((rho4*hermite(y,4))/(24*n))
-</span></span><span class="line"><span class="cl">            +((rho3*rho3*hermite(y,6))/(72*n)))
-</span></span><span class="line"><span class="cl">}
-</span></span></code></pre></td></tr></table>
-</div>
-</div><h3 id="distribuição-lomax">Distribuição Lomax</h3>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
-</span><span class="lnt"> 2
-</span><span class="lnt"> 3
-</span><span class="lnt"> 4
-</span><span class="lnt"> 5
-</span><span class="lnt"> 6
-</span><span class="lnt"> 7
-</span><span class="lnt"> 8
-</span><span class="lnt"> 9
-</span><span class="lnt">10
-</span><span class="lnt">11
-</span><span class="lnt">12
-</span><span class="lnt">13
-</span><span class="lnt">14
-</span><span class="lnt">15
-</span><span class="lnt">16
-</span><span class="lnt">17
-</span><span class="lnt">18
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">library(Renext)
-</span></span><span class="line"><span class="cl">library(ggplot2)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">n =100
-</span></span><span class="line"><span class="cl">l = 2
-</span></span><span class="line"><span class="cl">a = 5
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">mu = l/(a-1)
-</span></span><span class="line"><span class="cl">sigma2 = (a*l^2)/((a-1)^2*(a-2))
-</span></span><span class="line"><span class="cl">rho3 &lt;- log((2*(1+a)*sqrt((a-2)/a))/(a-3))
-</span></span><span class="line"><span class="cl">rho4 &lt;- log((6*(a^3+a^2-6*a-2))/(a*(a-3)*(a-4)))
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">x = seq(0.0001, 6, 0.1)
-</span></span><span class="line"><span class="cl">y = dlomax(x, scale = l, shape = a)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">dados&lt;-data.frame(x,y)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">ggplot(dados, aes(x,y)) + geom_line(color=2)
-</span></span></code></pre></td></tr></table>
-</div>
-</div><h3 id="aproximação-normal-pela-expansão-de-edgeworth-para-n-10-25-50-e-100">Aproximação Normal pela expansão de Edgeworth para n= 10, 25, 50 e 100.</h3>
+<pre><code>library(EQL)
+
+fp = function(y,n){
+  (sqrt(n)*(n+y*sqrt(n))^(n-1)*exp(-n-y*sqrt(n)))/factorial(n-1)
+}
+
+
+edgeworth = function(y, n, rho3, rho4){
+  dnorm(y)*(1+(rho3*hermite(y,3)/(6*sqrt(n)))+((rho4*hermite(y,4))/(24*n))
+            +((rho3*rho3*hermite(y,6))/(72*n)))
+}</code></pre><h3 id="distribuição-lomax">Distribuição Lomax</h3>
+<pre><code>library(Renext)
+library(ggplot2)
+
+n =100
+l = 2
+a = 5
+
+mu = l/(a-1)
+sigma2 = (a*l^2)/((a-1)^2*(a-2))
+rho3 &lt;- log((2*(1+a)*sqrt((a-2)/a))/(a-3))
+rho4 &lt;- log((6*(a^3+a^2-6*a-2))/(a*(a-3)*(a-4)))
+
+x = seq(0.0001, 6, 0.1)
+y = dlomax(x, scale = l, shape = a)
+
+dados&lt;-data.frame(x,y)
+
+ggplot(dados, aes(x,y)) + geom_line(color=2)</code></pre><h3 id="aproximação-normal-pela-expansão-de-edgeworth-para-n-10-25-50-e-100">Aproximação Normal pela expansão de Edgeworth para n= 10, 25, 50 e 100.</h3>
 <h4 id="para-n10">Para n=10</h4>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
-</span><span class="lnt"> 2
-</span><span class="lnt"> 3
-</span><span class="lnt"> 4
-</span><span class="lnt"> 5
-</span><span class="lnt"> 6
-</span><span class="lnt"> 7
-</span><span class="lnt"> 8
-</span><span class="lnt"> 9
-</span><span class="lnt">10
-</span><span class="lnt">11
-</span><span class="lnt">12
-</span><span class="lnt">13
-</span><span class="lnt">14
-</span><span class="lnt">15
-</span><span class="lnt">16
-</span><span class="lnt">17
-</span><span class="lnt">18
-</span><span class="lnt">19
-</span><span class="lnt">20
-</span><span class="lnt">21
-</span><span class="lnt">22
-</span><span class="lnt">23
-</span><span class="lnt">24
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">library(EnvStats)
-</span></span><span class="line"><span class="cl">n=10
-</span></span><span class="line"><span class="cl">m = 1000
-</span></span><span class="line"><span class="cl">obs = rlomax(m*n, scale = l, shape = a)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"># Distribuição empírica da soma estocástica de Lomax
-</span></span><span class="line"><span class="cl">x = matrix(0, m, n)
-</span></span><span class="line"><span class="cl">for(i in 1:m){
-</span></span><span class="line"><span class="cl">  x[i,] = rlomax(n, scale = l, shape = a)
-</span></span><span class="line"><span class="cl">}
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">sn = apply(x, 1, sum)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">#Trabalhando com a soma estocástica padronizada empírica
-</span></span><span class="line"><span class="cl">snp = (sn-n*mu)/(sqrt(n*sigma2))
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">x &lt;- qemp(p = seq(0, 1, len = 100), obs = snp)
-</span></span><span class="line"><span class="cl">y &lt;- demp(x, snp)
-</span></span><span class="line"><span class="cl">z &lt;- dnorm(x)
-</span></span><span class="line"><span class="cl">h &lt;- edgeworth(x, n, rho3 = rho3, rho4 = rho4)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">dados&lt;-data.frame(x,y,z,h)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">ggplot(dados, aes(x,y)) + geom_path(aes(color = &#39;Distribuição empírica&#39;)) + geom_path(aes(x,z, color = &#39;Normal&#39;))+ geom_path(aes(x,h, color = &#39;Expansão Edgeworth&#39;))
-</span></span></code></pre></td></tr></table>
-</div>
-</div><h4 id="para-n25">Para n=25</h4>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
-</span><span class="lnt"> 2
-</span><span class="lnt"> 3
-</span><span class="lnt"> 4
-</span><span class="lnt"> 5
-</span><span class="lnt"> 6
-</span><span class="lnt"> 7
-</span><span class="lnt"> 8
-</span><span class="lnt"> 9
-</span><span class="lnt">10
-</span><span class="lnt">11
-</span><span class="lnt">12
-</span><span class="lnt">13
-</span><span class="lnt">14
-</span><span class="lnt">15
-</span><span class="lnt">16
-</span><span class="lnt">17
-</span><span class="lnt">18
-</span><span class="lnt">19
-</span><span class="lnt">20
-</span><span class="lnt">21
-</span><span class="lnt">22
-</span><span class="lnt">23
-</span><span class="lnt">24
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">library(EnvStats)
-</span></span><span class="line"><span class="cl">n=25
-</span></span><span class="line"><span class="cl">m = 1000
-</span></span><span class="line"><span class="cl">obs = rlomax(m*n, scale = l, shape = a)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"># Distribuição empírica da soma estocástica de Lomax
-</span></span><span class="line"><span class="cl">x = matrix(0, m, n)
-</span></span><span class="line"><span class="cl">for(i in 1:m){
-</span></span><span class="line"><span class="cl">  x[i,] = rlomax(n, scale = l, shape = a)
-</span></span><span class="line"><span class="cl">}
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">sn = apply(x, 1, sum)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">#Trabalhando com a soma estocástica padronizada empírica
-</span></span><span class="line"><span class="cl">snp = (sn-n*mu)/(sqrt(n*sigma2))
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">x &lt;- qemp(p = seq(0, 1, len = 100), obs = snp)
-</span></span><span class="line"><span class="cl">y &lt;- demp(x, snp)
-</span></span><span class="line"><span class="cl">z &lt;- dnorm(x)
-</span></span><span class="line"><span class="cl">h &lt;- edgeworth(x, n, rho3 = rho3, rho4 = rho4)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">dados&lt;-data.frame(x,y,z,h)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">ggplot(dados, aes(x,y)) + geom_path(aes(color = &#39;Distribuição empírica&#39;)) + geom_path(aes(x,z, color = &#39;Normal&#39;))+ geom_path(aes(x,h, color = &#39;Expansão Edgeworth&#39;))
-</span></span></code></pre></td></tr></table>
-</div>
-</div><h4 id="para-n50">Para n=50</h4>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
-</span><span class="lnt"> 2
-</span><span class="lnt"> 3
-</span><span class="lnt"> 4
-</span><span class="lnt"> 5
-</span><span class="lnt"> 6
-</span><span class="lnt"> 7
-</span><span class="lnt"> 8
-</span><span class="lnt"> 9
-</span><span class="lnt">10
-</span><span class="lnt">11
-</span><span class="lnt">12
-</span><span class="lnt">13
-</span><span class="lnt">14
-</span><span class="lnt">15
-</span><span class="lnt">16
-</span><span class="lnt">17
-</span><span class="lnt">18
-</span><span class="lnt">19
-</span><span class="lnt">20
-</span><span class="lnt">21
-</span><span class="lnt">22
-</span><span class="lnt">23
-</span><span class="lnt">24
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">library(EnvStats)
-</span></span><span class="line"><span class="cl">n=50
-</span></span><span class="line"><span class="cl">m = 1000
-</span></span><span class="line"><span class="cl">obs = rlomax(m*n, scale = l, shape = a)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"># Distribuição empírica da soma estocástica de Lomax
-</span></span><span class="line"><span class="cl">x = matrix(0, m, n)
-</span></span><span class="line"><span class="cl">for(i in 1:m){
-</span></span><span class="line"><span class="cl">  x[i,] = rlomax(n, scale = l, shape = a)
-</span></span><span class="line"><span class="cl">}
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">sn = apply(x, 1, sum)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">#Trabalhando com a soma estocástica padronizada empírica
-</span></span><span class="line"><span class="cl">snp = (sn-n*mu)/(sqrt(n*sigma2))
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">x &lt;- qemp(p = seq(0, 1, len = 100), obs = snp)
-</span></span><span class="line"><span class="cl">y &lt;- demp(x, snp)
-</span></span><span class="line"><span class="cl">z &lt;- dnorm(x)
-</span></span><span class="line"><span class="cl">h &lt;- edgeworth(x, n, rho3 = rho3, rho4 = rho4)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">dados&lt;-data.frame(x,y,z,h)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">ggplot(dados, aes(x,y)) + geom_path(aes(color = &#39;Distribuição empírica&#39;)) + geom_path(aes(x,z, color = &#39;Normal&#39;))+ geom_path(aes(x,h, color = &#39;Expansão Edgeworth&#39;))
-</span></span></code></pre></td></tr></table>
-</div>
-</div><h4 id="para-n100">Para n=100</h4>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
-</span><span class="lnt"> 2
-</span><span class="lnt"> 3
-</span><span class="lnt"> 4
-</span><span class="lnt"> 5
-</span><span class="lnt"> 6
-</span><span class="lnt"> 7
-</span><span class="lnt"> 8
-</span><span class="lnt"> 9
-</span><span class="lnt">10
-</span><span class="lnt">11
-</span><span class="lnt">12
-</span><span class="lnt">13
-</span><span class="lnt">14
-</span><span class="lnt">15
-</span><span class="lnt">16
-</span><span class="lnt">17
-</span><span class="lnt">18
-</span><span class="lnt">19
-</span><span class="lnt">20
-</span><span class="lnt">21
-</span><span class="lnt">22
-</span><span class="lnt">23
-</span><span class="lnt">24
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">library(EnvStats)
-</span></span><span class="line"><span class="cl">n=100
-</span></span><span class="line"><span class="cl">m = 1000
-</span></span><span class="line"><span class="cl">obs = rlomax(m*n, scale = l, shape = a)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"># Distribuição empírica da soma estocástica de Lomax
-</span></span><span class="line"><span class="cl">x = matrix(0, m, n)
-</span></span><span class="line"><span class="cl">for(i in 1:m){
-</span></span><span class="line"><span class="cl">  x[i,] = rlomax(n, scale = l, shape = a)
-</span></span><span class="line"><span class="cl">}
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">sn = apply(x, 1, sum)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">#Trabalhando com a soma estocástica padronizada empírico
-</span></span><span class="line"><span class="cl">snp = (sn-n*mu)/(sqrt(n*sigma2))
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">x &lt;- qemp(p = seq(0, 1, len = 100), obs = snp)
-</span></span><span class="line"><span class="cl">y &lt;- demp(x, snp)
-</span></span><span class="line"><span class="cl">z &lt;- dnorm(x)
-</span></span><span class="line"><span class="cl">h &lt;- edgeworth(x, n, rho3 = rho3, rho4 = rho4)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">dados&lt;-data.frame(x,y,z,h)
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">ggplot(dados, aes(x,y)) + geom_path(aes(color = &#39;Distribuição empírica&#39;)) + geom_path(aes(x,z, color = &#39;Normal&#39;))+ geom_path(aes(x,h, color = &#39;Expansão Edgeworth&#39;))
-</span></span></code></pre></td></tr></table>
-</div>
-</div></div><div class="post-footer" id="post-footer">
-    <div class="post-info">
-        <div class="post-info-line">
-            <div class="post-info-mod">
-                <span>Updated on 17-12-2022&nbsp;<a class="git-hash" href="https://github.com/dillonzq/LoveIt/commit/d01e1cee9ea7d3b9294f4eab6d4b98c31c623048" target="_blank" title="commit by Jerfson Bruno(jerfson35@gmail.com) d01e1cee9ea7d3b9294f4eab6d4b98c31c623048: atualizaçao4">
-                                    <i class="fas fa-hashtag fa-fw" aria-hidden="true"></i>d01e1ce</a></span>
-            </div></div>
-        <div class="post-info-line">
-            <div class="post-info-md"><span>
-                            <a class="link-to-markdown" href="/sexto-post/index.md" target="_blank">Read Markdown</a>
-                        </span></div>
-            <div class="post-info-share">
-                <span></span>
-            </div>
-        </div>
-    </div>
+<pre><code>library(EnvStats)
+n=10
+m = 1000
+obs = rlomax(m*n, scale = l, shape = a)
 
-    <div class="post-info-more">
-        <section class="post-tags"></section>
-        <section>
-            <span><a href="javascript:void(0);" onclick="window.history.back();">Back</a></span>&nbsp;|&nbsp;<span><a href="/">Home</a></span>
-        </section>
-    </div>
+# Distribuição empírica da soma estocástica de Lomax
+x = matrix(0, m, n)
+for(i in 1:m){
+  x[i,] = rlomax(n, scale = l, shape = a)
+}
 
-    <div class="post-nav"><a href="/primeiro-post/" class="prev" rel="prev" title="Coronavírus no mundo."><i class="fas fa-angle-left fa-fw" aria-hidden="true"></i>Coronavírus no mundo.</a>
-            <a href="/quinto-post/" class="next" rel="next" title="(Ox vs R): Otimização não linear da distribuição Gamma">(Ox vs R): Otimização não linear da distribuição Gamma<i class="fas fa-angle-right fa-fw" aria-hidden="true"></i></a></div>
+sn = apply(x, 1, sum)
+
+#Trabalhando com a soma estocástica padronizada empírica
+snp = (sn-n*mu)/(sqrt(n*sigma2))
+
+x &lt;- qemp(p = seq(0, 1, len = 100), obs = snp)
+y &lt;- demp(x, snp)
+z &lt;- dnorm(x)
+h &lt;- edgeworth(x, n, rho3 = rho3, rho4 = rho4)
+
+dados&lt;-data.frame(x,y,z,h)
+
+ggplot(dados, aes(x,y)) + geom_path(aes(color = 'Distribuição empírica')) + geom_path(aes(x,z, color = 'Normal'))+ geom_path(aes(x,h, color = 'Expansão Edgeworth'))</code></pre><h4 id="para-n25">Para n=25</h4>
+<pre><code>library(EnvStats)
+n=25
+m = 1000
+obs = rlomax(m*n, scale = l, shape = a)
+
+# Distribuição empírica da soma estocástica de Lomax
+x = matrix(0, m, n)
+for(i in 1:m){
+  x[i,] = rlomax(n, scale = l, shape = a)
+}
+
+sn = apply(x, 1, sum)
+
+#Trabalhando com a soma estocástica padronizada empírica
+snp = (sn-n*mu)/(sqrt(n*sigma2))
+
+x &lt;- qemp(p = seq(0, 1, len = 100), obs = snp)
+y &lt;- demp(x, snp)
+z &lt;- dnorm(x)
+h &lt;- edgeworth(x, n, rho3 = rho3, rho4 = rho4)
+
+dados&lt;-data.frame(x,y,z,h)
+
+ggplot(dados, aes(x,y)) + geom_path(aes(color = 'Distribuição empírica')) + geom_path(aes(x,z, color = 'Normal'))+ geom_path(aes(x,h, color = 'Expansão Edgeworth'))</code></pre><h4 id="para-n50">Para n=50</h4>
+<pre><code>library(EnvStats)
+n=50
+m = 1000
+obs = rlomax(m*n, scale = l, shape = a)
+
+# Distribuição empírica da soma estocástica de Lomax
+x = matrix(0, m, n)
+for(i in 1:m){
+  x[i,] = rlomax(n, scale = l, shape = a)
+}
+
+sn = apply(x, 1, sum)
+
+#Trabalhando com a soma estocástica padronizada empírica
+snp = (sn-n*mu)/(sqrt(n*sigma2))
+
+x &lt;- qemp(p = seq(0, 1, len = 100), obs = snp)
+y &lt;- demp(x, snp)
+z &lt;- dnorm(x)
+h &lt;- edgeworth(x, n, rho3 = rho3, rho4 = rho4)
+
+dados&lt;-data.frame(x,y,z,h)
+
+ggplot(dados, aes(x,y)) + geom_path(aes(color = 'Distribuição empírica')) + geom_path(aes(x,z, color = 'Normal'))+ geom_path(aes(x,h, color = 'Expansão Edgeworth'))</code></pre><h4 id="para-n100">Para n=100</h4>
+<pre><code>library(EnvStats)
+n=100
+m = 1000
+obs = rlomax(m*n, scale = l, shape = a)
+
+# Distribuição empírica da soma estocástica de Lomax
+x = matrix(0, m, n)
+for(i in 1:m){
+  x[i,] = rlomax(n, scale = l, shape = a)
+}
+
+sn = apply(x, 1, sum)
+
+#Trabalhando com a soma estocástica padronizada empírico
+snp = (sn-n*mu)/(sqrt(n*sigma2))
+
+x &lt;- qemp(p = seq(0, 1, len = 100), obs = snp)
+y &lt;- demp(x, snp)
+z &lt;- dnorm(x)
+h &lt;- edgeworth(x, n, rho3 = rho3, rho4 = rho4)
+
+dados&lt;-data.frame(x,y,z,h)
+
+ggplot(dados, aes(x,y)) + geom_path(aes(color = 'Distribuição empírica')) + geom_path(aes(x,z, color = 'Normal'))+ geom_path(aes(x,h, color = 'Expansão Edgeworth'))</code></pre>
+    </article>
+    <aside class="toc" id="toc" aria-label="Neste texto"><strong>Neste texto</strong><ol></ol></aside>
+  </div>
+  <nav class="post-nav" aria-label="Textos"><a class="prev" href="/primeiro-post/"><span class="dir">Texto anterior</span><span class="ttl">Coronavírus no mundo.</span></a><a class="next" href="/quinto-post/"><span class="dir">Próximo texto</span><span class="ttl">(Ox vs R): Otimização não linear da distribuição Gamma</span></a></nav>
 </div>
-<div id="comments"></div></article></div>
-            </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line">Criado por Jerfson Bruno</div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2018 - 2023</span>&nbsp;|&nbsp;<span class="license">MIT</span></div>
-        </div>
-    </footer></div>
-
-        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="Back to Top">
-                <i class="fas fa-arrow-up fa-fw" aria-hidden="true"></i>
-            </a><a href="#" id="view-comments" class="fixed-button" title="View Comments">
-                <i class="fas fa-comment fa-fw" aria-hidden="true"></i>
-            </a>
-        </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css"><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/autocomplete.js@0.38.1/dist/autocomplete.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/algoliasearch@4.13.1/dist/algoliasearch-lite.umd.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/contrib/auto-render.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/contrib/copy-tex.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/contrib/mhchem.min.js"></script><script type="text/javascript">window.config={"code":{"copyTitle":"Copy to clipboard","maxShownLines":50},"comment":{},"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":true,"left":"\\begin{equation}","right":"\\end{equation}"},{"display":true,"left":"\\begin{equation*}","right":"\\end{equation*}"},{"display":true,"left":"\\begin{align}","right":"\\end{align}"},{"display":true,"left":"\\begin{align*}","right":"\\end{align*}"},{"display":true,"left":"\\begin{alignat}","right":"\\end{alignat}"},{"display":true,"left":"\\begin{alignat*}","right":"\\end{alignat*}"},{"display":true,"left":"\\begin{gather}","right":"\\end{gather}"},{"display":true,"left":"\\begin{CD}","right":"\\end{CD}"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false},"search":{"algoliaAppID":"","algoliaIndex":"","algoliaSearchKey":"","highlightTag":"em","maxResultLength":10,"noResultsFound":"No results found","snippetLength":30,"type":"algolia"}};</script><script type="text/javascript" src="/js/theme.min.js"></script></body>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Jerfson Bruno. Estatística, dados e código.</span>
+    <div class="links"><a href="https://github.com/jerfsonbruno" rel="me">GitHub</a><a href="https://www.linkedin.com/in/jerfsonbruno/" rel="me">LinkedIn</a><a href="https://scholar.google.com/citations?user=jFGLmGUAAAAJ" rel="me">Google Scholar</a><a href="mailto:jerfson35@gmail.com">E-mail</a><a href="/index.xml">RSS</a></div>
+  </div>
+</footer>
+<script defer src="/assets/katex/katex.min.js"></script><script defer src="/assets/katex/auto-render.min.js"></script><script defer src="/assets/js/site.js"></script>
+</body>
 </html>

@@ -1,0 +1,1163 @@
+<p><code>Esse trabalho foi apresentado na disciplina de Estatística aplicada ministrada pelo Prof. Dr. Francisco Cribari Neto. E teve como inspiração, um trabalho feito pelo Prof. Dr. Marcus Alexandre Nunes.</code></p>
+<p><code>O professor Marcus Nunes tem um blog (https://marcusnunes.me), recomendo fortemente que vocês acessem. </code></p>
+<p>Não deve ser surpresa para ninguém as reportagens sobre prováveis
+subnotificações a respeito dos casos de COVID-19. A fim de verificar se
+essas suspeitas são mesmo procedentes, decidi comparar os números de
+casos de Síndrome Respiratória Aguda Grave (SRAG) registrados no Brasil
+e em Pernambuco nos últimos 10 anos, a fim de tentar detectar se houve
+um aumento nos casos em 2020/2021.</p>
+<p>Com a análise inicial, já foi possível ver tanto no Brasil como em
+Pernambuco um aumento extraordinário no ano de 2020/2021. Foi feito
+também uma análise sobre a média de casos em relação ao ano de 2020,
+vendo assim um valor alarmante do ano de 2020. Assim, temos altos
+indícios de que existe subnotificação do COVID-19.</p>
+<p>Fizemos dois métodos de previsão, o primeiro usando o algoritmo de
+Holt-Winters e o segundo usando o modelo ARIMA. Fizemos uma previsão
+para as próximas seis semanas e comparamos com o valor real. Tivemos um
+erro menor no modelo ARIMA, indicando assim como um modelo mais preciso
+para a série SRAG.</p>
+<h2 id="introdução">Introdução</h2>
+<p>Não deve ser surpresa para ninguém as reportagens sobre prováveis
+subnotificações a respeito dos casos de COVID-19. A fim de verificar se
+essas suspeitas são mesmo procedentes, decidi comparar os números de
+casos de Síndrome Respiratória Aguda Grave (SRAG) registrados no Brasil
+e em Pernambuco nos últimos 10 anos, a fim de tentar detectar se houve
+um aumento nos casos em 2020/2021.</p>
+<p>Como sabemos, infelizmente, não há testes de COVID-19 para todos os
+suspeitos. A Síndrome Respiratória Aguda Grave (SRAG) possui sintomas
+muito parecidos com aqueles do COVID-19. Com isso, acredito que, com o
+avanço da pandemia, é importante que a população tenha noção da
+quantidade de casos da doença que estão por aí.</p>
+<p>Temos um bom acesso a casos registrados de SRAG no site da Fiocruz. Eles
+desenvolveram uma excelente ferramenta de divulgação chamada , no qual
+obtive os dados aqui divulgados.</p>
+<p>Com isso, faremos uma análise para a série temporal, para tentar
+identificar se os modelos usuais servem para prever se a um aumento ou
+decrescimento nos futuros casos registrados de SRAG.</p>
+<h2 id="revisão-da-literatura">Revisão da Literatura</h2>
+<h3 id="srag">SRAG</h3>
+<p>Segundo o , existe duas variações, sendo elas:</p>
+<ul>
+<li>
+<p><strong>Síndrome Gripal (SG):</strong> Indivíduo com quadro respiratório agudo,
+caracterizado por pelo menos dois (2) dos seguintes sinais e
+sintomas: febre (mesmo que referida), calafrios, dor de garganta,
+dor de cabeça, tosse, coriza, distúrbios olfativos ou distúrbios
+gustativos.</p>
+</li>
+<li>
+<p><strong>Síndrome Respiratória Aguda Grave (SRAG):</strong> Indivíduo com SG que
+apresente: dispneia/desconforto respiratório ou pressão persistente
+no tórax ou saturação de O2 menor que 95% em ar ambiente ou
+coloração azulada dos lábios ou rosto.</p>
+</li>
+</ul>
+<p>Em casos de COVID-19, existem três critérios parar confirmar a doença:</p>
+<ul>
+<li>
+<p><strong>Por Critério Clínico:</strong> Caso de SG ou SRAG com confirmação clínica
+associado a anosmia (disfunção olfativa) ou ageusia (disfunção
+gustatória) aguda sem outra causa pregressa.</p>
+</li>
+<li>
+<p><strong>Por Critério Clínico-Epidemiológico:</strong> Caso de SG ou SRAG com
+histórico de contato próximo ou domiciliar, nos 14 dias anteriores
+ao aparecimento dos sinais e sintomas com caso confirmado para
+COVID-19.</p>
+</li>
+<li>
+<p><strong>Por Critério Clínico-Imagem:</strong> Caso de SG ou SRAG ou óbito por
+SRAG que não foi possível confirmar por critério laboratorial e que
+apresente algumas alterações tomografias.</p>
+</li>
+</ul>
+<p>Com essas informações, fica claro que pode haver casos de
+subnotificações do COVID-19 nos dados do SRAG.</p>
+<h3 id="holt-winters">Holt-Winters</h3>
+<p>O método de alisamento exponencial Holt-Winters, ou simplesmente
+algoritmo Holt-Winters, compreende a equação de previsão e três
+equações de suavização</p>
+<ul>
+<li>
+<p>Uma para o nível $l_t$,</p>
+</li>
+<li>
+<p>Uma para a tendência $b_t$,</p>
+</li>
+<li>
+<p>E uma para a componente sazonal $s_t$.</p>
+</li>
+</ul>
+<p>com os parâmetros de suavização $\alpha$, $\beta$ e $\gamma$ .</p>
+<p>Existem duas variações desse método que diferem na natureza do
+componente sazonal. O método aditivo é preferido quando as variações
+sazonais são aproximadamente constantes ao longo da série, enquanto o
+método multiplicativo é preferido quando as variações sazonais estão
+mudando proporcionalmente ao nível da série. Com o método aditivo, a
+componente sazonal é expressa em termos absolutos na escala das séries
+observadas e na equação de nível a série é ajustada sazonalmente
+subtraindo a componente sazonal. Dentro de cada ano, o componente
+sazonal somará aproximadamente zero. Com o método multiplicativo, a
+componente sazonal é expressa em termos relativos (percentagens) e a
+série é ajustada sazonalmente pela divisão pela componente sazonal.</p>
+<p>As Equações abaixo correspondem aos métodos aditivo e multiplicativo respectivamente:</p>
+<h4 id="aditivo">Aditivo</h4>
+<p>$$\text{Equação de Nivel: }\hspace{0.5cm} l_t = \alpha(y_t -s_{t-m}) + (1-\alpha) (l_{t-1} + b_{t-1})$$
+$$\text{Equação de Tendência:        }\hspace{0.5cm} b_t = \beta^* (l_t - l_{t-1}) + (1-\beta^*)b_{t-1}$$
+$$\text{Equação de Sazonalidade:     }\hspace{0.5cm} s_t = \gamma (y_t - l_{t-1}-b_{t-1}) + (1-\gamma)s_{t-m}$$</p>
+<h4 id="multiplicativo">Multiplicativo</h4>
+<p>$$\text{Equação de Nivel:        } \hspace{0.5cm}l_t = \alpha(\frac{y_t}{s_{t-m}} ) + (1-\alpha) (l_{t-1} + b_{t-1})$$
+$$\text{Equação de Tendência:        }\hspace{0.5cm} b_t = \beta^* (l_t - l_{t-1}) + (1-\beta^*)b_{t-1}$$
+$$\text{Equação de Sazonalidade:     }\hspace{0.5cm} s_t = \gamma (\frac{y_t}{l_{t-1}-b_{t-1}} ) + (1-\gamma)s_{t-m}$$</p>
+<p>A equação de previsão é dado por $$ \text{Equação de previsão:} \hspace{0.5cm} \hat{y}_{t+h|t} = l_t +hb_t + s_w$$ em que $w=t+h-m(k+1)$</p>
+<h3 id="arima">ARIMA</h3>
+<p>Os modelos ARIMA fornecem outra abordagem para a previsão de séries
+temporais. A suavização exponencial e os modelos ARIMA são as duas
+abordagens mais amplamente utilizadas para a previsão de séries
+temporais e fornecem abordagens complementares para o problema. Enquanto
+os modelos de suavização exponencial são baseados em uma descrição da
+tendência e sazonalidade dos dados, os modelos ARIMA visam descrever as
+autocorrelações nos dados.</p>
+<p>Em um modelo de regressão múltipla, prevemos a variável de interesse
+usando uma combinação linear de preditores. Em um modelo de
+autorregressão, prevemos a variável de interesse usando uma combinação
+linear de valores anteriores da variável. O termo autorregressão indica
+que é uma regressão da variável contra si mesma.</p>
+<p>Define-se um modelo autorregressivo de ordem $p$, $AR(p)$, como:</p>
+<p>$$ y_t = c+\phi_1 y_{t-1} + \phi_2 y_{t-2} + \cdots + \phi_p y_{t-p} + \varepsilon_t$$</p>
+<p>em que $\varepsilon_t$ é um ruído branco com distribuição
+$N(0,\sigma^2)$. Isso é como uma regressão múltipla, mas com valores
+defasados de $y_t$ como preditores.</p>
+<p>Também é possível em vez de usar valores anteriores da variável de
+previsão em uma regressão, usar um modelo de média móvel para os erros
+de previsão. Chamamos esse método como modelo de médias móveis, dado
+pela equação:</p>
+<p>$$y_t = c+\varepsilon_t + \theta_1 y_{t-1} +\theta_2 \varepsilon_{t-2} + \cdots + \theta_p \varepsilon_{t-p},  $$</p>
+<p>onde $\varepsilon_t$ é um ruído branco. Referimos a isso como um
+modelo de média móvel de ordem $q$, $MA(q)$.</p>
+<p>Se combinarmos com autorregressão e um modelo de média móvel, obtemos um
+modelo ARMA. O modelo ARMA, pode ser estendido para o modelo ARIMA, em
+que ARIMA é um acrônimo para <em>AutoRegressive Integrated Moving Average</em>
+(neste contexto, “integração” é o reverso de diferenciação).</p>
+<p>O modelo ARIMA$(p, q, d)$, tem as seguintes nomenclaturas:</p>
+<p>$$ p= \text{Ordem da parte autoregressiva}$$
+$$d= \text{Números de diferenças feitas}$$
+$$q= \text{Ordem da parte de médias móveis}$$</p>
+<p>Percebe-se que,</p>
+<ul>
+<li>
+<p>Se $p\neq0$ e $q=0$, temos um modelo $AR(p)$,</p>
+</li>
+<li>
+<p>Se $q\neq0$ e $p=0$, temos um modelo $MA(q)$,</p>
+</li>
+<li>
+<p>A ordem $d$, depende se a série for estacionária ou não.</p>
+</li>
+</ul>
+<h2 id="aplicação">Aplicação</h2>
+<p>Os dados analisados foram coletados pelo . Os dados são semanais, do ano
+de 2011 até 2021. Faremos uma análise descritiva, e em seguida
+ajustaremos os métodos de previsão de séries temporais usuais e os
+compararemos.</p>
+<p>Para visualizar e comparar um potencial modelo, separamos os dados em
+treinamento e teste. O treinamento são dados da primeira semana de 2011
+até a quadragésima nona a semana do ano de 2020. Os modelos serão
+construídos com base nos dados de treinamento.</p>
+<p>A base de testes é da quadragésima nona semana de 2020 até a terceira
+semana de 2021. A mesma serve para comparar o valor verdadeiro com o
+valor predito.</p>
+<p>Lembrando que analisaremos duas séries temporais, a série SRAG do Brasil
+e a série SRAG do estado de Pernambuco.</p>
+<h3 id="análise-descritiva">Análise Descritiva</h3>
+<p>Podemos ver pelas Tabelas (<a href="#t1" rel="">1</a>) e (<a href="#t2" rel="">2</a>) algumas estatísticas
+sobre as séries temporais. Na Tabela (<a href="#t1" rel="">1</a>) podemos ver que o valor
+mínimo de casos ocorridos em uma semana no Brasil foi $14$, e que como
+a média se difere bastante da mediana e o terceiro quartil, observando
+então, um grande aumento no número de casos nas semanas finais dos
+dados. O valor máximo de casos em uma semana foi de $17943$.</p>
+<p><strong>Tabela 1 - Algumas Estatísticas para a série SRAG Brasil.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Min</th>
+<th>1Q</th>
+<th>Mediana</th>
+<th>Média</th>
+<th>3Q</th>
+<th>Máx</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14</td>
+<td>151,2</td>
+<td>313,5</td>
+<td>1270,5</td>
+<td>710</td>
+<td>17943</td>
+</tr>
+</tbody>
+</table></div>
+<p>Na Tabela (<a href="#t2" rel="">2</a>) podemos ver também que como a média se difere
+bastante da mediana e do terceiro quartil, tendo novamente, um grande
+aumento no número de casos nas ultimas semanas. O valor máximo de casos
+em uma semana foi de $1312$.</p>
+<p><strong>Tabela 2 - Algumas Estatísticas para a série SRAG Pernambuco.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Min</th>
+<th>1Q</th>
+<th>Mediana</th>
+<th>Média</th>
+<th>3Q</th>
+<th>Máx</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>9</td>
+<td>22</td>
+<td>64,66</td>
+<td>42</td>
+<td>1312</td>
+</tr>
+</tbody>
+</table></div>
+<p>A partir dessa primeira análise, foi feito um gráfico mostrando o número
+de casos ao longo das semanas, filtrados pelos anos. Com isso, podemos
+ver os primeiros indícios de subnotificação do COVID-19.</p>
+<p>Tanto na Figura (<a href="#ea" rel="">1</a>) envolvendo todo o Brasil, como na Figura
+(<a href="#edd" rel="">2</a>) envolvendo todo o estado de Pernambuco, o ano de 2020 está
+claramente destacado por conter uma curva muito superior a todos os
+outros anos.</p>
+<p>O segundo destaque é o ano de 2016. Em 2016 rolou uma grande epidemia de
+Influenza A (H1N1), com isso, o aumento da curva de 2016 pode ser
+justificada.</p>
+<p>Claramente está ocorrendo algum “fenômeno” que fez as notificações de
+SRAG aumentarem no ano de 2020. Com isso, temos indícios de
+subnotificação do COVID-19.</p>
+<p><strong>Figura 1 – Número de Casos ao Longo das Semanas Filtrado Pelos Anos Para a Série SRAG Brasil.</strong>
+<img alt="/numero_casos_BR.png" loading="lazy" src="/numero_casos_BR.png"/></p>
+<p><strong>Figura 2 – Número de Casos ao Longo das Semanas Filtrado Pelos Anos Para a Série SRAG Pernambuco.</strong>
+<img alt="/numero_casos_PE.png" loading="lazy" src="/numero_casos_PE.png"/></p>
+<p>Para melhorar, ou dar mais evidências das subnotificações, foi
+construído um gráfico para comparar o ano de 2020 com a média histórica
+dos anos de 2011 a 2019. A partir disso, podemos observar nas Figuras
+(<a href="#m1" rel="">3</a>) e (<a href="#m2" rel="">4</a>) uma diferença absurdas entres as curvas.</p>
+<p><strong>Figura 3 – Número de Casos ao Longo das Semanas do ano 2020 em Comparação Com Média dos Anos de 2011 a 2019 para a Série SRAG Brasil.</strong>
+<img alt="/numero_casos_medio_BR.png" loading="lazy" src="/numero_casos_medio_BR.png"/></p>
+<p><strong>Figura 4 – Número de Casos ao Longo das Semanas do ano 2020 em Comparação Com Média dos Anos de 2011 a 2019 para a Série SRAG Pernambuco.</strong>
+<img alt="/numero_casos_medio_PE.png" loading="lazy" src="/numero_casos_medio_PE.png"/></p>
+<p>Finalizado essa breve análise, partiremos para ver o comportamento das
+previsões dos métodos usuais de séries temporais com a série SRAG
+(Brasil e Pernambuco).</p>
+<h3 id="série-temporal">Série Temporal</h3>
+<p>Para tentar fazer previsões com o máximo de fidelidade ao valor real,
+tentamos ajustar o algoritmo Holt-Winters e o modelo ARIMA, para ver o
+comportamento deles com as séries, e compará-los entre si.</p>
+<p>A série do SRAG (Brasil e Pernambuco) com dados semanais, ao longo dos
+anos pode ser vista na Figura (<a href="#series" rel="">5</a>). Não podemos ver com
+clareza se as séries possui tendência ou sazonalidade, mais podemos ver
+com clareza, nas duas séries, uma quebra estrutural. Isso foi visto
+anteriormente, como indícios de subnotificações do COVID-19.</p>
+<p><strong>Figura 5A – Série Temporal da SARG Brasil:</strong>
+<img alt="/serie_br.png" loading="lazy" src="/serie_br.png"/></p>
+<p><strong>Figura 5B – Série Temporal da SARG Pernambuco:</strong></p>
+<p><img alt="/serie_pe.png" loading="lazy" src="/serie_pe.png"/></p>
+<p>Os dois gráficos são bem parecidos, o que é normal, já que estamos
+apenas filtrando a base de dados do Brasil, para um único estado,
+Pernambuco.</p>
+<p>Usando a média de casos por semanas ao longo do anos, é possível tentar
+identificar se a indícios de sazonalidade.</p>
+<p><strong>Figura 6A – Média de casos por Semanas ao Longo do Anos no Brasil.</strong>
+<img alt="/casos_semanas_br.png" loading="lazy" src="/casos_semanas_br.png"/>
+<strong>Figura 6B – Média de casos por Semanas ao Longo do Anos em Pernambuco.</strong>
+<img alt="/casos_semanas_pe.png" loading="lazy" src="/casos_semanas_pe.png"/></p>
+<p>Como existe uma quebra estrutural em ambas as séries, visto na Figura
+(<a href="#series" rel="">5</a>), é possível ver uma diferença nas medinas ao longo dos
+anos. Porém, não é possível saber de forma visual se essa diferença é
+por uma sazonalidade ou pela quebra estrutural.</p>
+<p>Fazendo a decomposição das séries em componentes não-observáveis,
+podemos perceber que não existe indícios de sazonalidade multiplicativa.
+Também é possível ver certa tendência em ambas as série. A decomposição
+das séries pode ser vista na Figura (<a href="#series3" rel="">7</a>).</p>
+<p><strong>Figura 7A – Decomposição das Séries em Componentes Não-Observáveis no Brasil.</strong>
+<img alt="/decomposicao_br.png" loading="lazy" src="/decomposicao_br.png"/></p>
+<p><strong>Figura 7B – Decomposição das Séries em Componentes Não-Observáveis em Pernambuco.</strong>
+<img alt="/decomposicao_pe.png" loading="lazy" src="/decomposicao_pe.png"/></p>
+<p>Fazendo os gráficos da função autocorrelação(ACF) e da função de
+autocorrelação parcial(PACF) para as séries Brasil e Pernambuco, podemos
+ver um decrescimento lento no Gráfico da ACF, em ambos gráficos. Dando
+indícios que a série tem raiz unitária e precisa ser diferenciada.
+Também temos indícios que a série não contém sazonalidade aleatória já
+que não temos alternâncias de picos no gráfico ACF.</p>
+<p><strong>Figura 8 – Função de Autocorrelação e Função de Autocorrelação Parcial para a Série SRAG Brasil.</strong>
+<img alt="/acf_br.png" loading="lazy" src="/acf_br.png"/></p>
+<p><img alt="/pacf_br.png" loading="lazy" src="/pacf_br.png"/></p>
+<p><strong>Figura 9 – Função de Autocorrelação e Função de Autocorrelação Parcial para a Série SRAG Pernambuco.</strong>
+<img alt="/acf_pe.png" loading="lazy" src="/acf_pe.png"/></p>
+<p><img alt="/pacf_pe.png" loading="lazy" src="/pacf_pe.png"/></p>
+<p>Com os indícios de raiz unitária, foi feito um teste ADF[2], onde
+obtemos o valor da estatística de teste</p>
+<ul>
+<li>
+<p>Valor da estatística de teste para a série Brasil: $-1.5546$</p>
+</li>
+<li>
+<p>Valor da estatística de teste para a série Pernambuco: $-3.0419$</p>
+</li>
+</ul>
+<p>onde a região critica é dada pela Tabela (<a href="#sd" rel="">3</a>)</p>
+<p><strong>Tabela 3 – Valores Críticos para o Teste ADF.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>1%</th>
+<th>5%</th>
+<th>10%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-2,58</td>
+<td>-1,95</td>
+<td>-1,62</td>
+</tr>
+</tbody>
+</table></div>
+<p>Como os dois valores da estatística de teste deram menor que o valor
+tabelado de $1\%$, temos que as duas séries precisam ser diferenciada
+ao nível de $1\%$.</p>
+<p>A partir de agora, ajustaremos os métodos usuais propostos, faremos
+previsões, e em seguida usaremos algumas medidas de erros para verificar
+qual dos dois modelos obteve melhor estimativa.</p>
+<h3 id="algoritmo-hotz-winters">Algoritmo Hotz-Winters</h3>
+<p>O primeiro método de previsão a ser usado foi a classe de algoritmos de
+alisamento exponencial, o algoritmo de Holt-Winters.</p>
+<p>As estimativas dos ajustes para as duas séries podem ser vistas na
+Tabela (<a href="#t3" rel="">4</a>).</p>
+<p><strong>Tabela 4A – Valores Estimados Para os Parâmetros de Suavização no Brasil.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>$\alpha$</th>
+<th>$\beta$</th>
+<th>$\gamma$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.2692</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tabela 4B – Valores Estimados Para os Parâmetros de Suavização em Pernambuco.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>$\alpha$</th>
+<th>$\beta$</th>
+<th>$\gamma$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Após as estimativas geradas a partir do algoritmo Holt-Winters, foram
+feitas previsões para 6 semanas em ambas as séries (Brasil e
+Pernambuco).</p>
+<p>Podemos ver as previsões pelas Tabelas (<a href="#t6" rel="">5</a>) e (<a href="#t7" rel="">6</a>). Com ela,
+podemos comparar o valor previsto com o valor verdadeiro.</p>
+<p><strong>Tabela 5 – Previsões para as próximas 6 semanas para a série SRAG Brasil.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data (Ano/Semana)</th>
+<th>Valor Real</th>
+<th>Previsão</th>
+<th>LI 95%</th>
+<th>LS 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2020/50</td>
+<td>10568</td>
+<td>10034.03</td>
+<td>9164.793</td>
+<td>10903.26</td>
+</tr>
+<tr>
+<td>2020/51</td>
+<td>9484</td>
+<td>10486.67</td>
+<td>9082.166</td>
+<td>11891.17</td>
+</tr>
+<tr>
+<td>2020/52</td>
+<td>8670</td>
+<td>10951.84</td>
+<td>9012.596</td>
+<td>12891.08</td>
+</tr>
+<tr>
+<td>2021/1</td>
+<td>9148</td>
+<td>11438.39</td>
+<td>8942.565</td>
+<td>13934.22</td>
+</tr>
+<tr>
+<td>2021/2</td>
+<td>10223</td>
+<td>11880.07</td>
+<td>8799.878</td>
+<td>14960.26</td>
+</tr>
+<tr>
+<td>2021/3</td>
+<td>9759</td>
+<td>12351.32</td>
+<td>8657.342</td>
+<td>16045.29</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tabela 6 – Previsões para as próximas 6 semanas para a série SRAG Pernambuco.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data (Ano/Semana)</th>
+<th>Valor Real</th>
+<th>Previsão</th>
+<th>LI 95%</th>
+<th>LS 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2020/50</td>
+<td>391</td>
+<td>327.0263</td>
+<td>260.9630</td>
+<td>393.0897</td>
+</tr>
+<tr>
+<td>2020/51</td>
+<td>400</td>
+<td>325.0623</td>
+<td>231.6346</td>
+<td>418.4899</td>
+</tr>
+<tr>
+<td>2020/52</td>
+<td>322</td>
+<td>325.1078</td>
+<td>210.6827</td>
+<td>439.5329</td>
+</tr>
+<tr>
+<td>2021/1</td>
+<td>281</td>
+<td>326.1437</td>
+<td>194.0170</td>
+<td>458.2705</td>
+</tr>
+<tr>
+<td>2021/2</td>
+<td>283</td>
+<td>325.1604</td>
+<td>177.4383</td>
+<td>472.8826</td>
+</tr>
+<tr>
+<td>2021/3</td>
+<td>265</td>
+<td>325.1771</td>
+<td>163.3556</td>
+<td>486.9987</td>
+</tr>
+</tbody>
+</table></div>
+<p>Uma observação importante, é que esses intervalos de confiança gerados
+não são bem definidos por serem construídos a partir da distribuição
+normal.</p>
+<p>Para facilitar a visualização das Tabelas (<a href="#t6" rel="">5</a>) e (<a href="#t7" rel="">6</a>), foi
+construído dois gráficos afim de representar as mesmas.</p>
+<p>Podemos notar pela Figura (<a href="#fig:previbra" rel="">10</a>) que apenas um valor
+ficou fora do intervalo de confiança. Já na Figura
+(<a href="#fig:previpea" rel="">11</a>), todos os intervalos continham o valor verdadeiro.</p>
+<p><strong>Figura 10 – Representação da Tabela (5)</strong></p>
+<p><img alt="/previ_BR_A.png" loading="lazy" src="/previ_BR_A.png"/></p>
+<p><strong>Figura 11 – Representação da Tabela (6)</strong></p>
+<p><img alt="/previ_PE_A.png" loading="lazy" src="/previ_PE_A.png"/></p>
+<h3 id="modelo-arima">Modelo ARIMA</h3>
+<p>Foram ajustados vários modelos para as séries SRAG, Brasil e Pernambuco,
+e os modelos escolhidos foram os que continham menor AICc[3], e que
+passaram na análise de diagnóstico.</p>
+<p>Para a série SRAG Brasil, foi escolhido o modelo ARIMA(9,1,2). Como
+vimos anteriormente, a série continha raiz unitária e precisava ser
+diferenciada. As estimativas e erro padrão podem ser visto na Tabela
+(<a href="#t8" rel="">7</a>).</p>
+<p><strong>Tabela 7 – Valores Estimados para o Modelo ARIMA(9,1,2) para a série SRAG Brasil.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>AR1</th>
+<th>AR2</th>
+<th>AR3</th>
+<th>AR4</th>
+<th>AR5</th>
+<th>AR6</th>
+<th>AR7</th>
+<th>AR8</th>
+<th>AR9</th>
+<th>MA1</th>
+<th>MA2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>0.547</td>
+<td>-0.810</td>
+<td>0.172</td>
+<td>0.202</td>
+<td>0.156</td>
+<td>-0.075</td>
+<td>0.176</td>
+<td>-0.087</td>
+<td>-0.099</td>
+<td>-0.305</td>
+<td>0.940</td>
+</tr>
+<tr>
+<td>e.p</td>
+<td>0.055</td>
+<td>0.072</td>
+<td>0.062</td>
+<td>0.063</td>
+<td>0.063</td>
+<td>0.063</td>
+<td>0.063</td>
+<td>0.053</td>
+<td>0.053</td>
+<td>0.034</td>
+<td>0.050</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ao fazer a análise de diagnóstico, podemos perceber pela Figura
+(<a href="#fig:diagbr" rel="">12</a>) que é possível ver alguns ruídos no gráfico dos
+erros padrões. Esses ruídos são no ano de 2016 e 2020, como falado na
+análise descritiva, esses anos tiveram uma epidemia e uma pandemia
+respectivamente.</p>
+<p>No gráfico da ACF dos resíduos, podemos perceber que nem todos os <em>lags</em>
+estão dentro do intervalo. Porém, pelo gráfico da estatística de
+Ljung-Box, não temos nenhum <em>lag</em> significativo, mostrando assim que o
+modelo escolhido está ajustado.</p>
+<p><strong>Figura 12 – Diagnostico do Modelo ARIMA(9,1,2) para a série SRAG Brasil</strong></p>
+<p><img alt="/diagbr.png" loading="lazy" src="/diagbr.png"/></p>
+<p>Depois do ajuste e da análise de diagnostico do modelo, partiremos para
+as previsões das próximas seis semanas e compararemos com o valor
+verdadeiro da série. A Tabela (<a href="#f1" rel="">8</a>) mostra as previsões, valor real
+e intervalos de confiança.</p>
+<p><strong>Tabela 8 – Previsões para as próximas 6 semanas para a série SRAG Brasil.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data (Ano/Semana)</th>
+<th>Valor Real</th>
+<th>Previsão</th>
+<th>LI 95%</th>
+<th>LS 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2020/50</td>
+<td>10568</td>
+<td>9764.18</td>
+<td>9011.91</td>
+<td>10516.44</td>
+</tr>
+<tr>
+<td>2020/51</td>
+<td>9484</td>
+<td>10043.05</td>
+<td>8843.67</td>
+<td>11242.42</td>
+</tr>
+<tr>
+<td>2020/52</td>
+<td>8670</td>
+<td>10349.78</td>
+<td>8701.34</td>
+<td>11998.22</td>
+</tr>
+<tr>
+<td>2021/1</td>
+<td>9148</td>
+<td>10767.93</td>
+<td>8717.09</td>
+<td>12818.78</td>
+</tr>
+<tr>
+<td>2021/2</td>
+<td>10223</td>
+<td>10713.95</td>
+<td>8289.58</td>
+<td>13138.32</td>
+</tr>
+<tr>
+<td>2021/3</td>
+<td>9759</td>
+<td>10535.22</td>
+<td>7711.05</td>
+<td>13359.39</td>
+</tr>
+</tbody>
+</table></div>
+<p>Novamente, uma observação importante é que esses intervalos de confiança
+gerados não são bem definidos por serem construídos a partir da
+distribuição normal. Para mais detalhes ver: .</p>
+<p>Para facilitar o entendimento da Tabela (<a href="#f1" rel="">8</a>), foi construído um
+gráfico, Figura (<a href="#fig:previbr" rel="">13</a>), para visualizar a distancia do
+valor real para o estimado.</p>
+<p>Podemos perceber pela Figura (<a href="#fig:previbr" rel="">13</a>), que apenas dois
+intervalos de confiança não continham o valor verdadeiro.</p>
+<p><strong>Figura 13 – Representação da Tabela (8)</strong></p>
+<p><img alt="/previ_BR.png" loading="lazy" src="/previ_BR.png"/></p>
+<p>Agora, fazendo o ajuste para a série SRAG Pernambuco, foram ajustados
+vários modelos, e foi escolhido o que continha menor AICc, e que passou
+na análise de diagnóstico.</p>
+<p>O modelo escolhido foi um ARIMA(5,1,10). Como vimos anteriormente, a
+série continha raiz unitária e precisava ser diferenciada. As
+estimativas e erro padrão podem ser visto na Tabela (<a href="#f3" rel="">9</a>).</p>
+<p>**Tabela 9 – Valores Estimados para o Modelo ARIMA(5,1,10) para a série SRAG Pernambuco.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>AR1</th>
+<th>AR2</th>
+<th>AR3</th>
+<th>AR4</th>
+<th>AR5</th>
+<th>MA1</th>
+<th>MA2</th>
+<th>MA3</th>
+<th>MA4</th>
+<th>MA5</th>
+<th>MA6</th>
+<th>MA7</th>
+<th>MA8</th>
+<th>MA9</th>
+<th>MA10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>-0.056</td>
+<td>-0.199</td>
+<td>0.223</td>
+<td>-0.037</td>
+<td>0.534</td>
+<td>0.275</td>
+<td>0.627</td>
+<td>0.088</td>
+<td>0.361</td>
+<td>-0.549</td>
+<td>-0.307</td>
+<td>-0.474</td>
+<td>-0.173</td>
+<td>-0.479</td>
+<td>-0.114</td>
+</tr>
+<tr>
+<td>s.e.</td>
+<td>0.163</td>
+<td>0.118</td>
+<td>0.100</td>
+<td>0.087</td>
+<td>0.115</td>
+<td>0.164</td>
+<td>0.107</td>
+<td>0.092</td>
+<td>0.087</td>
+<td>0.097</td>
+<td>0.063</td>
+<td>0.064</td>
+<td>0.066</td>
+<td>0.060</td>
+<td>0.074</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ao fazer a análise de diagnóstico, podemos perceber pela Figura
+(<a href="#fig:diagpe" rel="">14</a>) que é possível ver alguns ruídos no gráfico dos
+erros padrões. Esses ruídos são mais notórios no ano de 2020, dando mais
+indícios de subnotificação do COVID-19.</p>
+<p>No gráfico da ACF dos resíduos, não percebemos nenhum <em>lags</em> fora dentro
+do intervalo. E ainda, pelo gráfico da estatística de Ljung-Box, não
+temos nenhum <em>lag</em> significativo, mostrando assim que o modelo escolhido
+está ajustado.</p>
+<p><strong>Figura 14 – Diagnostico do Modelo ARIMA(5,1,10) para a série SRAG Pernambuco.</strong>
+<img alt="/diagpe.png" loading="lazy" src="/diagpe.png"/></p>
+<p>Depois do ajuste e da análise de diagnostico do modelo, partiremos para
+as previsões das próximas seis semanas e compararemos com o valor
+verdadeiro da série. A Tabela (<a href="#f2" rel="">10</a>) mostra as previsões, valor
+real e intervalos de confiança.</p>
+<p><strong>Tabela 10 – Previsões para as próximas 6 semanas para a série SRAG Pernambuco.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data (Ano/Semana)</th>
+<th>Valor Real</th>
+<th>Previsão</th>
+<th>LI 95%</th>
+<th>LS 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2020/50</td>
+<td>391</td>
+<td>324.78</td>
+<td>276.18</td>
+<td>373.38</td>
+</tr>
+<tr>
+<td>2020/51</td>
+<td>400</td>
+<td>303.45</td>
+<td>226.83</td>
+<td>380.07</td>
+</tr>
+<tr>
+<td>2020/52</td>
+<td>322</td>
+<td>293.39</td>
+<td>183.02</td>
+<td>403.75</td>
+</tr>
+<tr>
+<td>2021/1</td>
+<td>281</td>
+<td>287.20</td>
+<td>143.94</td>
+<td>430.46</td>
+</tr>
+<tr>
+<td>2021/2</td>
+<td>283</td>
+<td>279.18</td>
+<td>101.70</td>
+<td>456.67</td>
+</tr>
+<tr>
+<td>2021/3</td>
+<td>265</td>
+<td>286.11</td>
+<td>79.88</td>
+<td>492.35</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para facilitar o entendimento da Tabela (<a href="#f2" rel="">10</a>), foi construído um
+gráfico, Figura (<a href="#fig:previpe" rel="">15</a>), para visualizar a distancia do
+valor real para o estimado.</p>
+<p>Podemos perceber pela Figura (<a href="#fig:previpe" rel="">15</a>), que apenas os dois
+primeiros intervalos de confiança não continham o valor verdadeiro.</p>
+<p><strong>Figura 15 – Representação da Tabela (10)</strong>
+<img alt="/previ_PE.png" loading="lazy" src="/previ_PE.png"/></p>
+<h3 id="comparação-holt-winters-x-arima">Comparação Holt-Winters x ARIMA</h3>
+<p>A partir de algumas medidas de erros, iremos comparar os dois métodos de
+previsões e definir qual se adequar melhor os dados.</p>
+<p>As Tabelas (<a href="#l4" rel="">11</a>) e (<a href="#k3" rel="">12</a>) mostram algumas medidas de erro, e
+assim como foi mencionando anteriormente, os intervalos de confiança
+gerados não são bem definidos, por serem construídos a partir da
+distribuição normal. Com isso, as medidas de erro servem para da uma
+comparação e precisão dos ajustes.</p>
+<p>Podemos perceber que tanto o RMSE e MAE do modelo ARIMA é
+menor que o do algoritmo de Holt-Winters, mostrando assim, que o modelo
+ARIMA é superior (nas séries analisadas) que o algoritmo de
+Holt-Winters, tanto no dados de treinamento como no de previsão.</p>
+<p><strong>Tabela 11A – Medidas de erro, SRAG Brasil (ARIMA).</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>RMSE</th>
+<th>MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Treinamento</td>
+<td>379.33</td>
+<td>132.31</td>
+</tr>
+<tr>
+<td>Previsão</td>
+<td>1099.09</td>
+<td>988.29</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tabela 11B – Medidas de erro, SRAG Brasil (Holt-Winters).</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>RMSE</th>
+<th>MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Treinamento</td>
+<td>443.03</td>
+<td>163.75</td>
+</tr>
+<tr>
+<td>Previsão</td>
+<td>1880.12</td>
+<td>1726.38</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tabela 12A – Medidas de erro, SRAG Pernambuco (ARIMA).</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>RMSE</th>
+<th>MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Treinamento</td>
+<td>24.41</td>
+<td>11.16</td>
+</tr>
+<tr>
+<td>Previsão</td>
+<td>50.04</td>
+<td>37.09</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tabela 12B – Medidas de erro, SRAG Pernambuco (Holt-Winters).</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>RMSE</th>
+<th>MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Treinamento</td>
+<td>33.68</td>
+<td>12.79</td>
+</tr>
+<tr>
+<td>Previsão</td>
+<td>53.47</td>
+<td>48.25</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conclusão">Conclusão</h2>
+<p>Como virmos desde a análise descritiva, temos grandes indícios que
+existe sim subnotificações do COVID-19. Com o ajuste dos modelos,
+fizemos previsões das próximas seis semanas e o comparamos com o valor
+real. Vimos que o modelo ARIMA tem melhor ajuste, já que o mesmo contém
+menor erro.</p>
+<h3 id="código-r">Código R</h3>
+<pre><code class="language-r">library(tidyverse)
+theme_set(theme_bw() + theme(axis.title = element_text(size =20),
+axis.text = element_text(size = 16),
+legend.text=element_text(size=14)))
+library(reshape2)
+require(readxl)
+require(dplyr)
+require(ggplot2)
+require(ggfortify)
+require(tseries)
+require(urca)
+require(forecast)
+require(gridExtra)
+library(zoo)
+library(xtable)
+dados&lt;-read.csv("Downloads/Dados_InfoGripe_serie_temporal_com_estimativas_recentes.csv",
+sep = ";", dec = ",")
+
+dados&lt;-dados[,2:10]
+names(dados)&lt;-c("UF", "Unidade.da.Federação", "Tipo", "dado", "escala", "ano",
+"epiweek","Situação.do.dado", "casos")
+
+
+#### GRAFICO
+
+srag_filtrado_brasil &lt;- dados %&gt;%
+filter(Unidade.da.Federação=="Brasil") %&gt;%
+filter(dado=="srag") %&gt;%
+filter(escala=="casos") %&gt;%
+filter(ano &gt;= 2011) %&gt;%
+filter(ano &lt;= 2020)
+
+srag_filtrado_brasil$ano&lt;-as.factor(srag_filtrado_brasil$ano)
+
+srag_filtrado_PE &lt;- dados %&gt;%
+filter(Unidade.da.Federação=="Pernambuco") %&gt;%
+filter(dado=="srag") %&gt;%
+filter(escala=="casos") %&gt;%
+filter(ano &gt;= 2011) %&gt;%
+filter(ano &lt;= 2020)
+
+srag_filtrado_PE$ano&lt;-as.factor(srag_filtrado_PE$ano)
+
+ggplot(srag_filtrado_brasil, aes(x = epiweek, y = casos,
+group = ano, colour = ano)) +
+geom_line() +
+scale_colour_viridis_d() +
+labs(x = "Semana", y = "Número de Casos", colour = "Ano",
+title="Número de Casos de Síndrome Respiratória Aguda Grave por Ano no Brasil")
+
+
+ggplot(srag_filtrado_PE, aes(x = epiweek, y = casos, group = ano, colour = ano)) +
+geom_line() +
+scale_colour_viridis_d() +
+labs(x = "Semana", y = "Número de Casos", colour = "Ano",
+title="Número de Casos de Síndrome Respiratória Aguda Grave por Ano em Pernambuco")
+
+
+srag_medio_BR &lt;- srag_filtrado_brasil %&gt;%
+filter(ano != "2020") %&gt;%
+group_by(epiweek) %&gt;%
+summarise(media = mean(casos))
+
+full_join(srag_medio_BR, filter(srag_filtrado_brasil, ano == "2020")) %&gt;%
+select(epiweek, media, casos) %&gt;%
+melt(id.var="epiweek") %&gt;%
+mutate(variable = ifelse(variable == "media", "Média: 2011-2019", "2020")) %&gt;%
+ggplot(., aes(x = epiweek, y = value, group = variable, colour = variable)) +
+geom_line() +
+scale_colour_viridis_d() +
+labs(x = "Semana", y = "Número de Casos", colour = "Grupo",
+title="Número de Casos de Síndrome Respiratória Aguda Grave no Brasil")
+
+
+srag_medio_PE &lt;- srag_filtrado_PE %&gt;%
+filter(ano != "2020") %&gt;%
+group_by(epiweek) %&gt;%
+summarise(media = mean(casos))
+
+full_join(srag_medio_PE, filter(srag_filtrado_PE, ano == "2020")) %&gt;%
+select(epiweek, media, casos) %&gt;%
+melt(id.var="epiweek") %&gt;%
+mutate(variable = ifelse(variable == "media", "Média: 2011-2019", "2020")) %&gt;%
+ggplot(., aes(x = epiweek, y = value, group = variable, colour = variable)) +
+geom_line() +
+scale_colour_viridis_d() +
+labs(x = "Semana", y = "Número de Casos", colour = "Grupo",
+title="Número de Casos de Síndrome Respiratória Aguda Grave em Pernambuco")
+
+#### SERIE TEMPORAL
+
+srag_filtrado_brasil_completa &lt;- dados %&gt;%
+filter(Unidade.da.Federação=="Brasil") %&gt;%
+filter(dado=="srag") %&gt;%
+filter(escala=="casos") %&gt;%
+filter(ano &gt;= 2011)
+srag_filtrado_brasil_completa&lt;-srag_filtrado_brasil_completa[1:524,]
+
+srag_filtrado_PE_completa &lt;- dados %&gt;%
+filter(Unidade.da.Federação=="Pernambuco") %&gt;%
+filter(dado=="srag") %&gt;%
+filter(escala=="casos") %&gt;%
+filter(ano &gt;= 2011)
+srag_filtrado_PE_completa&lt;-srag_filtrado_PE_completa[1:524,]
+
+serie_brasil_completa&lt;-ts(srag_filtrado_brasil_completa$casos,
+start = c(2011,1),frequency = 52)
+
+serie_brasil_treino&lt;-window(serie_brasil_completa,
+start = c(2011,1),end=c(2020,49))
+
+serie_brasil_teste&lt;-window(serie_brasil_completa,
+start=c(2020,50))
+
+serie_PE_completa&lt;-ts(srag_filtrado_PE_completa$casos,
+start = c(2011,1),frequency = 52)
+
+serie_PE_treino&lt;-window(serie_PE_completa,start = c(2011,1),
+end=c(2020,49))
+
+serie_PE_teste&lt;-window(serie_PE_completa,start=c(2020,50))
+
+autoplot(serie_brasil_completa, xlab = "Número de Casos",
+ylab = "Tempo",
+main = "Série Temporal do Número de Casos de Síndrome Respiratória Aguda Grave no Brasil") +
+geom_point(size=0.5) + scale_colour_viridis_d()
+
+autoplot(serie_PE_completa,xlab = "Número de Casos",
+ylab = "Tempo", main = "Série Temporal do Número de Casos de Síndrome Respiratória Aguda Grave em Pernambuco")+
+geom_point(size=0.5) + scale_colour_viridis_d()
+
+ggtsdisplay(serie_brasil_completa)
+ggtsdisplay(serie_PE_completa)
+
+ggAcf(serie_brasil_completa, main = "Função de Autocorrelação")
+ggPacf(serie_brasil_completa, main = "Função de Autocorrelação Parcial")
+
+
+ggAcf(serie_PE_completa, main = "Função de Autocorrelação")
+ggPacf(serie_PE_completa, main = "Função de Autocorrelação Parcial")
+
+
+serie_brasil_treino %&gt;% decompose() %&gt;%
+autoplot(main="Decomposição da Série Temporal Aditiva")
+
+serie_brasil_treino %&gt;% ur.df() %&gt;% summary()
+serie_brasil_treino %&gt;% ggsubseriesplot() +
+theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))+
+labs(x = "Semana", y = "Número de Casos",
+title="")
+
+serie_PE_treino %&gt;% decompose() %&gt;%
+autoplot(main="Decomposição da Série Temporal aditiva")
+
+
+serie_PE_treino %&gt;% ur.df() %&gt;% summary()
+serie_PE_treino %&gt;% ggsubseriesplot() +
+theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))+
+labs(x = "Semana", y = "Número de Casos",
+title="")
+
+
+ajuste_brasil&lt;-auto.arima(serie_brasil_treino,
+stepwise = F,
+trace = T,
+max.p = 10,
+max.q = 10,
+max.P = 2,
+max.Q = 2,
+max.D = 1,
+d=1,
+max.order = 20)
+
+ggtsdiag(ajuste_brasil)
+
+ajuste_PE&lt;-auto.arima(serie_PE_treino,
+stepwise = F,
+trace = T,
+max.p = 10,
+max.q = 10,
+max.P = 2,
+max.Q = 2,
+max.D = 1,
+d=1,
+max.order = 20
+)
+
+
+ggtsdiag(ajuste_PE)
+
+
+previsao_BR&lt;-forecast(ajuste_brasil,6)
+previsao_PE&lt;-forecast(ajuste_PE,6)
+
+## HoltWINTERS
+
+ajuste_brasil_A&lt;-HoltWinters(serie_brasil_treino, seasonal = "additive")
+ajuste_PE_A&lt;-HoltWinters(serie_PE_treino, seasonal = "additive")
+
+previsao_BR_A&lt;-forecast(ajuste_brasil_A,6)
+previsao_PE_A&lt;-forecast(ajuste_PE_A,6)
+
+
+previsao_BR_A
+previsao_PE_A
+
+###
+dadoss&lt;-as.data.frame(previsao_BR)
+dadoss$real&lt;-as.vector(serie_brasil_teste[-7])
+dadoss$data&lt;-c("2020/50","2020/51","2020/52","2021/01","2021/02","2021/03")
+
+names(dadoss)&lt;-c("Forecast","Lo80","Hi80","Lo95","Hi95","Real","Point")
+ggplot(dadoss, aes(x=Point, y=Forecast)) +
+geom_point(aes(shape='Previsto'),color=4,size=4)+
+geom_point(aes(x=Point, y=Real,fill='Real'), color=2, shape = 7, size=4)+
+geom_errorbar(aes(ymin=Lo95, ymax=Hi95), width=.2,color=3) +
+ggtitle('Brasil-ARIMA')  + ylab("Número de Casos") + xlab("Datas") +
+guides(shape=guide_legend(title="")) +
+guides(fill=guide_legend(title=""))
+
+dadoss&lt;-as.data.frame(previsao_BR_A)
+dadoss$real&lt;-as.vector(serie_brasil_teste[-7])
+dadoss$data&lt;-c("2020/50","2020/51","2020/52","2021/01","2021/02","2021/03")
+
+names(dadoss)&lt;-c("Forecast","Lo80","Hi80","Lo95","Hi95","Real","Point")
+ggplot(dadoss, aes(x=Point, y=Forecast)) +
+geom_point(aes(shape='Previsto'),color=4,size=4)+
+geom_point(aes(x=Point, y=Real,fill='Real'), color=2, shape = 7, size=4)+
+geom_errorbar(aes(ymin=Lo95, ymax=Hi95), width=.2,color=3) +
+ggtitle('Brasil-HoltWinters')  + ylab("Número de Casos") + xlab("Datas") +
+guides(shape=guide_legend(title="")) +
+guides(fill=guide_legend(title=""))
+
+
+#######
+
+dadoss&lt;-as.data.frame(previsao_PE)
+dadoss$real&lt;-as.vector(serie_PE_teste[-7])
+dadoss$data&lt;-c("2020/50","2020/51","2020/52","2021/01","2021/02","2021/03")
+
+names(dadoss)&lt;-c("Forecast","Lo80","Hi80","Lo95","Hi95","Real","Point")
+ggplot(dadoss, aes(x=Point, y=Forecast)) +
+geom_point(aes(shape='Previsto'),color=4,size=4)+
+geom_point(aes(x=Point, y=Real,fill='Real'), color=2, shape = 7, size=4)+
+geom_errorbar(aes(ymin=Lo95, ymax=Hi95), width=.2,color=3) +
+ggtitle('Pernambuco - ARIMA')  + ylab("Número de Casos") + xlab("Datas") +
+guides(shape=guide_legend(title="")) +
+guides(fill=guide_legend(title=""))
+
+dadoss&lt;-as.data.frame(previsao_PE_A)
+dadoss$real&lt;-as.vector(serie_PE_teste[-7])
+dadoss$data&lt;-c("2020/50","2020/51","2020/52","2021/01","2021/02","2021/03")
+
+names(dadoss)&lt;-c("Forecast","Lo80","Hi80","Lo95","Hi95","Real","Point")
+ggplot(dadoss, aes(x=Point, y=Forecast)) +
+geom_point(aes(shape='Previsto'),color=4,size=4)+
+geom_point(aes(x=Point, y=Real,fill='Real'), color=2, shape = 7, size=4)+
+geom_errorbar(aes(ymin=Lo95, ymax=Hi95), width=.2,color=3) +
+ggtitle('Pernambuco - HoltWinters')  + ylab("Número de Casos") + xlab("Datas") +
+guides(shape=guide_legend(title="")) +
+guides(fill=guide_legend(title=""))
+
+
+#####
+
+accuracy(previsao_BR,serie_brasil_teste)
+accuracy(previsao_BR_A,serie_brasil_teste)
+
+accuracy(previsao_PE,serie_PE_teste)
+accuracy(previsao_PE_A,serie_PE_teste)</code></pre>

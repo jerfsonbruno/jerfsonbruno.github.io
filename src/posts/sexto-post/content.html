@@ -1,0 +1,221 @@
+<p><code>Esse trabalho foi apresentado na disciplina de teoria assintotica ministrada pelo Prof. Dr. Gauss Moutinho Cordeiro. </code></p>
+<p>O objetivo deste trabalho é usar uma ferramenta matemática conhecida
+como expansão de Edgeworth em um conjunto de dados gerados a partir da distribuição lomax. Tal
+expansão permite obter uma função densidade de probabilidade com
+assimetria e curtose arbitrárias a partir de uma densidade normal.</p>
+<h1 id="expansão-de-edgeworth-distribuição-lomax">Expansão de Edgeworth: Distribuição Lomax</h1>
+<p>As fórmulas a baixo são as expansões de Edgeworth para as funções
+densidade e de distribuição de uma soma padronizada $S_n^*$,
+respectivamente.</p>
+<h2 id="função-densidade-de-edgeworth">Função densidade de Edgeworth</h2>
+<p>$$f_{S_n^*} (y) = \phi (y) \left\lbrace 1+ \frac{\rho_3}{6\sqrt{n}} H_3 (y) + \frac{\rho_4}{24n} H_4 (y) + \frac{\rho_3^2}{72n} H_6 (y)\right\rbrace + O(n^{-3/2})$$</p>
+<h2 id="função-de-distribuição-de-edgeworth">Função de distribuição de Edgeworth</h2>
+<p>$$  F_{S_n^*} (y) =  \Phi(y) - \phi (y) \left\lbrace 1+ \frac{\rho_3}{6\sqrt{n}} H_2 (y) + \frac{\rho_4}{24n} H_3 (y) + \frac{\rho_3^2}{72n} H_5 (y)\right\rbrace + O(n^{-3/2})$$</p>
+<h2 id="função-densidade-da-lomax">Função densidade da lomax</h2>
+<p>A distribuição Lomax, também chamada de distribuição
+Pareto Tipo II, é uma distribuição de probabilidade de cauda pesada
+usada em negócios, economia, ciência atuarial, teoria de filas e
+modelagem de tráfego da Internet. O criador, Lomax (1987), utilizou a
+distribuição inicialmente em análises de dados de tempo de vida de
+falhas de negócios.</p>
+<p>Uma variável aleatória $X$ segue a distribuição de Lomax com
+parâmetros $\lambda &gt;0$ e $\alpha &gt;0$ se sua função de
+probabilidade for dada por</p>
+<p>$$f(x;\alpha,\lambda)={\alpha \over \lambda }\left[{1+{x \over \lambda }}\right]^{-(\alpha +1)}$$</p>
+<p>A densidade pode ser reescrita de tal forma que mostre
+mais claramente a relação com a distribuição de Pareto Tipo I. Isso é:</p>
+<p>$$f(x;\alpha,\lambda)={\alpha \lambda ^{\alpha }} \over {(x+\lambda )^{\alpha +1}}.$$</p>
+<p>Os momentos da distribuição Lomax são obtidos pela Equação (4); É
+possível ver a demonstração analítica em Gradshteyn and Ryzhik (2007).</p>
+<p>$$\mathbf{E}(X^r) = \dfrac{\alpha \lambda^r \Gamma(r+1) \Gamma(\alpha-r)}{\Gamma(\alpha +1)}, \hspace{0.5cm} \alpha&gt;r$$</p>
+<p>Logo, dado a Equação (5) a média e a variância de $X$, são,
+respectivamente,
+$$\mathbf{E}(x) = \frac{\lambda}{\alpha-1}, \hspace{0.5cm} \alpha&gt;1$$</p>
+<p>e
+$$Var(x) = {\begin{cases}{\dfrac{\lambda^{2}\alpha}{(\alpha -1)^{2}(\alpha -2)}} \hspace{0.5cm} \alpha &gt;2\end{cases}}.$$</p>
+<p>O coeficiente de assimetria da distribuição Lomax é dado por
+$$\rho_3= {\frac {2(1+\alpha )}{\alpha -3}},{\sqrt {\frac {\alpha -2}{\alpha }}}{\text{ para }}\alpha &gt;3,$$</p>
+<p>Respeitando a condição de existência, $\alpha&gt;3$, a distribuição Lomax
+é sempre assimétrica à direita, independentemente dos valores dos
+parâmetros. O coeficiente de excesso de curtose da distribuição Lomax é
+$$\rho_4= \frac {6(\alpha ^{3}+\alpha ^{2}-6\alpha -2)}{\alpha (\alpha -3)(\alpha -4)}\hspace{0.5cm}{\text{ para }}\alpha &gt;4$$</p>
+<p>Respeitando a condição de existência, $\alpha&gt;4$ a distribuição Lomax
+é leptocúrtico, independentemente dos valores dos parâmetros.</p>
+<p>Além da função densidade há outras formas de se caracterizar as
+distribuições de probabilidade. Para tanto, pode-se utilizar a função
+geratriz de momentos, função de cumulantes ou a função de distribuição;
+vale notar que nem todas as distribuições de probabilidade possuem
+função geratriz de momentos. A função geratriz de momentos de $X$ é
+dada por
+$$M_X (t) = \alpha (-t \lambda)^\alpha e^{(-t\lambda)} \Gamma(-\alpha, -t \lambda)$$</p>
+<p>e a função de cumulantes:
+$$K_X(t) = \log(M_Y (t))=  \log (\alpha ) - \alpha \log(t\lambda) - t \lambda + \log(\Gamma(-\alpha, -t\lambda))$$</p>
+<h3 id="função-densidade-de-edgeworth-aplicada-a-lomax">Função densidade de Edgeworth aplicada a lomax</h3>
+<p>$$f_{S_n^*} (y) = \phi (y) \left\lbrace 1+ \frac{\frac {2(1+\alpha )}{\alpha -3},{\sqrt {\frac {\alpha -2}{\alpha }}}}{6\sqrt{n}} H_3 (y) + \frac{\frac {6(\alpha ^{3}+\alpha ^{2}-6\alpha -2)}{\alpha (\alpha -3)(\alpha -4)}}{24n} H_4 (y) + \frac{\left({\frac {2(1+\alpha )}{\alpha -3}},{\sqrt {\frac {\alpha -2}{\alpha }}}\right)^2} {72n} H_6 (y)\right\rbrace$$</p>
+<h3 id="função-distribuição-de-edgeworth-aplicada-a-lomax">Função distribuição de Edgeworth aplicada a lomax</h3>
+<p>$$F_{S_n^*} (y) = \Phi (y) \left\lbrace 1+ \frac{\frac {2(1+\alpha )}{\alpha -3},{\sqrt {\frac {\alpha -2}{\alpha }}}}{6\sqrt{n}} H_2 (y) + \frac{\frac {6(\alpha ^{3}+\alpha ^{2}-6\alpha -2)}{\alpha (\alpha -3)(\alpha -4)}}{24n} H_3 (y) + \frac{\left({\frac {2(1+\alpha )}{\alpha -3}},{\sqrt {\frac {\alpha -2}{\alpha }}}\right)^2} {72n} H_5 (y)\right\rbrace$$</p>
+<p>Além disso, a lomax tem varias relações com outras distribuições,
+algumas delas:</p>
+<ul>
+<li>
+<p>Pareto</p>
+</li>
+<li>
+<p>Pareto generalizada</p>
+</li>
+<li>
+<p>prime beta</p>
+</li>
+<li>
+<p>distribuição F</p>
+</li>
+<li>
+<p>distribuição q-exponencial</p>
+</li>
+<li>
+<p>distribuição logística</p>
+</li>
+<li>
+<p>Outras</p>
+</li>
+</ul>
+<h2 id="simulação">Simulação</h2>
+<p>Sejam $X_1,…,X_n$ variáveis aleatórias com distribuição Lomax, com
+parâmetros $\lambda=5$, $\alpha=5$. As expansões de Edgeworth para a
+função densidade com tamanhos n=10, n=50, n=100 e n=200, são
+apresentadas na Figura a seguir.</p>
+<h3 id="n10">n=10</h3>
+<p><img alt="/n=10.png" loading="lazy" src="/n=10.png"/></p>
+<h3 id="n50">n=50</h3>
+<p><img alt="/n=50.png" loading="lazy" src="/n=50.png"/></p>
+<h3 id="n100">n=100</h3>
+<p><img alt="/n=100.png" loading="lazy" src="/n=100.png"/></p>
+<h3 id="n200">n=200</h3>
+<p><img alt="/n=200.png" loading="lazy" src="/n=200.png"/></p>
+<h2 id="algoritmo-para-a-construção-das-funções-densidade-e-de-distribuição">algoritmo para a construção das funções densidade e de distribuição.</h2>
+<pre><code>library(EQL)
+
+fp = function(y,n){
+  (sqrt(n)*(n+y*sqrt(n))^(n-1)*exp(-n-y*sqrt(n)))/factorial(n-1)
+}
+
+
+edgeworth = function(y, n, rho3, rho4){
+  dnorm(y)*(1+(rho3*hermite(y,3)/(6*sqrt(n)))+((rho4*hermite(y,4))/(24*n))
+            +((rho3*rho3*hermite(y,6))/(72*n)))
+}</code></pre><h3 id="distribuição-lomax">Distribuição Lomax</h3>
+<pre><code>library(Renext)
+library(ggplot2)
+
+n =100
+l = 2
+a = 5
+
+mu = l/(a-1)
+sigma2 = (a*l^2)/((a-1)^2*(a-2))
+rho3 &lt;- log((2*(1+a)*sqrt((a-2)/a))/(a-3))
+rho4 &lt;- log((6*(a^3+a^2-6*a-2))/(a*(a-3)*(a-4)))
+
+x = seq(0.0001, 6, 0.1)
+y = dlomax(x, scale = l, shape = a)
+
+dados&lt;-data.frame(x,y)
+
+ggplot(dados, aes(x,y)) + geom_line(color=2)</code></pre><h3 id="aproximação-normal-pela-expansão-de-edgeworth-para-n-10-25-50-e-100">Aproximação Normal pela expansão de Edgeworth para n= 10, 25, 50 e 100.</h3>
+<h4 id="para-n10">Para n=10</h4>
+<pre><code>library(EnvStats)
+n=10
+m = 1000
+obs = rlomax(m*n, scale = l, shape = a)
+
+# Distribuição empírica da soma estocástica de Lomax
+x = matrix(0, m, n)
+for(i in 1:m){
+  x[i,] = rlomax(n, scale = l, shape = a)
+}
+
+sn = apply(x, 1, sum)
+
+#Trabalhando com a soma estocástica padronizada empírica
+snp = (sn-n*mu)/(sqrt(n*sigma2))
+
+x &lt;- qemp(p = seq(0, 1, len = 100), obs = snp)
+y &lt;- demp(x, snp)
+z &lt;- dnorm(x)
+h &lt;- edgeworth(x, n, rho3 = rho3, rho4 = rho4)
+
+dados&lt;-data.frame(x,y,z,h)
+
+ggplot(dados, aes(x,y)) + geom_path(aes(color = 'Distribuição empírica')) + geom_path(aes(x,z, color = 'Normal'))+ geom_path(aes(x,h, color = 'Expansão Edgeworth'))</code></pre><h4 id="para-n25">Para n=25</h4>
+<pre><code>library(EnvStats)
+n=25
+m = 1000
+obs = rlomax(m*n, scale = l, shape = a)
+
+# Distribuição empírica da soma estocástica de Lomax
+x = matrix(0, m, n)
+for(i in 1:m){
+  x[i,] = rlomax(n, scale = l, shape = a)
+}
+
+sn = apply(x, 1, sum)
+
+#Trabalhando com a soma estocástica padronizada empírica
+snp = (sn-n*mu)/(sqrt(n*sigma2))
+
+x &lt;- qemp(p = seq(0, 1, len = 100), obs = snp)
+y &lt;- demp(x, snp)
+z &lt;- dnorm(x)
+h &lt;- edgeworth(x, n, rho3 = rho3, rho4 = rho4)
+
+dados&lt;-data.frame(x,y,z,h)
+
+ggplot(dados, aes(x,y)) + geom_path(aes(color = 'Distribuição empírica')) + geom_path(aes(x,z, color = 'Normal'))+ geom_path(aes(x,h, color = 'Expansão Edgeworth'))</code></pre><h4 id="para-n50">Para n=50</h4>
+<pre><code>library(EnvStats)
+n=50
+m = 1000
+obs = rlomax(m*n, scale = l, shape = a)
+
+# Distribuição empírica da soma estocástica de Lomax
+x = matrix(0, m, n)
+for(i in 1:m){
+  x[i,] = rlomax(n, scale = l, shape = a)
+}
+
+sn = apply(x, 1, sum)
+
+#Trabalhando com a soma estocástica padronizada empírica
+snp = (sn-n*mu)/(sqrt(n*sigma2))
+
+x &lt;- qemp(p = seq(0, 1, len = 100), obs = snp)
+y &lt;- demp(x, snp)
+z &lt;- dnorm(x)
+h &lt;- edgeworth(x, n, rho3 = rho3, rho4 = rho4)
+
+dados&lt;-data.frame(x,y,z,h)
+
+ggplot(dados, aes(x,y)) + geom_path(aes(color = 'Distribuição empírica')) + geom_path(aes(x,z, color = 'Normal'))+ geom_path(aes(x,h, color = 'Expansão Edgeworth'))</code></pre><h4 id="para-n100">Para n=100</h4>
+<pre><code>library(EnvStats)
+n=100
+m = 1000
+obs = rlomax(m*n, scale = l, shape = a)
+
+# Distribuição empírica da soma estocástica de Lomax
+x = matrix(0, m, n)
+for(i in 1:m){
+  x[i,] = rlomax(n, scale = l, shape = a)
+}
+
+sn = apply(x, 1, sum)
+
+#Trabalhando com a soma estocástica padronizada empírico
+snp = (sn-n*mu)/(sqrt(n*sigma2))
+
+x &lt;- qemp(p = seq(0, 1, len = 100), obs = snp)
+y &lt;- demp(x, snp)
+z &lt;- dnorm(x)
+h &lt;- edgeworth(x, n, rho3 = rho3, rho4 = rho4)
+
+dados&lt;-data.frame(x,y,z,h)
+
+ggplot(dados, aes(x,y)) + geom_path(aes(color = 'Distribuição empírica')) + geom_path(aes(x,z, color = 'Normal'))+ geom_path(aes(x,h, color = 'Expansão Edgeworth'))</code></pre>

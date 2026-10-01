@@ -1,0 +1,735 @@
+<p><code>Na minha graduação fiz vários relatórios, das mais diversas disciplinas. Aqui, irei apresentar um resumo de um desses relatórios. Esse Relatório foi feito na disciplina de MLG, ministrado pela Prof. Dra. Michelli Karinne Barros da Silva.</code></p>
+<h2 id="introdução">Introdução</h2>
+<p>O objetivo desse trabalho é saber de que forma os níveis de voltagem e temperatura afetam o tempo médio de resistência dos vidros.</p>
+<p>Primeiramente foi feito uma análise descritiva dos dados, mostrando a influencia dos dados sobre a variável resposta. E logo após, o ajuste do modelo para mostrar que as variáveis voltagem e temperatura interferem na resistência dos vidros.</p>
+<h2 id="análise-de-dados">Análise de Dados</h2>
+<p>Nas tabelas abaixo são apresentados os resultados de um experimento, em que a resistência (em horas) de um determinado tipo de vidro, foi avaliada segundo quatro níveis de voltagem (em kilovolts) e duas temperaturas (em
+graus Celsius).</p>
+<h3 id="dados-do-experimento">Dados do Experimento</h3>
+<p><strong>Voltagens com temperatura  de 170c</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>200kV</th>
+<th>250kV</th>
+<th>300kV</th>
+<th>350kV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>439h</td>
+<td>572h</td>
+<td>315h</td>
+<td>258h</td>
+</tr>
+<tr>
+<td>904h</td>
+<td>690h</td>
+<td>315h</td>
+<td>258h</td>
+</tr>
+<tr>
+<td>1092h</td>
+<td>904h</td>
+<td>439h</td>
+<td>347h</td>
+</tr>
+<tr>
+<td>1105h</td>
+<td>1090h</td>
+<td>628h</td>
+<td>588h</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Voltagens com temperatura  de 180c</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>200kV</th>
+<th>250kV</th>
+<th>300kV</th>
+<th>350kV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>959h</td>
+<td>216h</td>
+<td>241h</td>
+<td>241h</td>
+</tr>
+<tr>
+<td>1065h</td>
+<td>315h</td>
+<td>315h</td>
+<td>241h</td>
+</tr>
+<tr>
+<td>1065h</td>
+<td>455h</td>
+<td>332h</td>
+<td>435h</td>
+</tr>
+<tr>
+<td>1087h</td>
+<td>473h</td>
+<td>380h</td>
+<td>455h</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="análise-descritiva">Análise Descritiva</h2>
+<p>Na tabela abaixo são apresentadas as médias, desvios e coeficiente de variação das variáveis Resistência, voltagem e temperatura. Podemos perceber que a resistência média foi de 569,34 ao passo que a voltagem
+e a temperatura apresentaram médias iguais a 275 e 175, respectivamente. O coeficiente de variação da resistência é próximo de 56%, indicando assim, uma alta dispersão nos dados.</p>
+<p><strong>Algumas estatísticas para cada variável</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Resistência</th>
+<th>Voltagem</th>
+<th>Temperatura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Média</td>
+<td>569,34</td>
+<td>275</td>
+<td>175</td>
+</tr>
+<tr>
+<td>Desvio</td>
+<td>316,98</td>
+<td>56,80</td>
+<td>5,08</td>
+</tr>
+<tr>
+<td>CV</td>
+<td>55,67%</td>
+<td>20,65 %</td>
+<td>2.90 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nas tabelas abaixo, fixando cada uma das co-variáveis, nota-se valores maiores para a resistência média com a menor temperatura (170c) e menor voltagem (200kV). Todavia, o coeficiente de variação apesar de diminuir quando fixa-se as co-variáveis, apresenta uma dispersão média dos dados.</p>
+<p><strong>Resistencia fixando a temperatura</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Resistência à 170c</th>
+<th>Resistência à 180c</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Média</td>
+<td>621,50</td>
+<td>517,19</td>
+</tr>
+<tr>
+<td>Desvio</td>
+<td>309,47</td>
+<td>325,67</td>
+</tr>
+<tr>
+<td>CV</td>
+<td>49,80%</td>
+<td>62,97%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Resistencia fixando as voltagens</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Resistência à 200kv</th>
+<th>Resistência à 250kv</th>
+<th>Resistência à 300kv</th>
+<th>Resistência à 350kv</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Média</td>
+<td>964,50</td>
+<td>589,38</td>
+<td>370,63</td>
+<td>352,88</td>
+</tr>
+<tr>
+<td>Desvio</td>
+<td>223,94</td>
+<td>294,31</td>
+<td>118,67</td>
+<td>128,47</td>
+</tr>
+<tr>
+<td>CV</td>
+<td>23,21%</td>
+<td>49,93%</td>
+<td>32,01%</td>
+<td>36,40%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Percebe-se que as maiores médias da resistência, foram com
+menor voltagem 200kv e temperatura 170c.</p>
+<p>É possível ver também esses dois fatores acontecendo no gráfico abaixo.
+<img alt="/boxplot.png" loading="lazy" src="/boxplot.png"/>
+Nota-se duas observações discrepantes nos dados, uma com voltagem a 200kV e a outra a 300kV.</p>
+<p>Ainda é possível ver a voltagem e temperatura interagindo sobre a resistência do vidro. Como é mostrado no gráfico abaixo</p>
+<p><img alt="/pontos.png" loading="lazy" src="/pontos.png"/></p>
+<p>Ainda, podemos fixar as duas variáveis voltagem e temperatura e ver as estatísticas descritivas para cada uma delas.</p>
+<p><strong>Algumas estatísticas para a resistência fixando a temperatura a 170c e variando a voltagem</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Resistência à 200kv e 170c</th>
+<th>Resistência à 250kv e 170c</th>
+<th>Resistência à 300kv e 170c</th>
+<th>Resistência à 350kv e 170c</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Média</td>
+<td>885,00</td>
+<td>814,00</td>
+<td>424,25</td>
+<td>362,75</td>
+</tr>
+<tr>
+<td>Desvio</td>
+<td>311,20</td>
+<td>229,65</td>
+<td>158,88</td>
+<td>155,92</td>
+</tr>
+<tr>
+<td>CV</td>
+<td>35,16 %</td>
+<td>28,21%</td>
+<td>34,85%</td>
+<td>42,98 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Algumas estatísticas para a resistência fixando a temperatura a 180c e variando a voltagem</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Resistência à 200kv e 180c</th>
+<th>Resistência à 250kv e 180c</th>
+<th>Resistência à 300kv e 180c</th>
+<th>Resistência à 350kv e 180c</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Média</td>
+<td>1,04</td>
+<td>364,75</td>
+<td>317,00</td>
+<td>343,00</td>
+</tr>
+<tr>
+<td>Desvio</td>
+<td>5,76</td>
+<td>121,74</td>
+<td>57,66</td>
+<td>118,06</td>
+</tr>
+<tr>
+<td>CV</td>
+<td>5,52%</td>
+<td>33,38%</td>
+<td>18,19%</td>
+<td>34,42%</td>
+</tr>
+</tbody>
+</table></div>
+<p>O mesmo acontece com a análise anterior, a maior média da resistência se
+da pela temperatura a 170c e voltagem 200kV, sendo ela 885,00.</p>
+<p>Já no gráfico de interação, indica-se uma redução da resistência média à medida que aumenta o nível de voltagem. Além disso, há indicação de interação entre voltagem e temperatura.</p>
+<p><img alt="/interacao.png" loading="lazy" src="/interacao.png"/></p>
+<h2 id="ajuste-do-modelo">Ajuste do Modelo</h2>
+<p>Para fazer o ajuste do modelo precisamos saber qual distribuição melhor
+se encaixa com os dados. Para isso o gráfico abaixo mostra se
+existe algum tipo de simetria.</p>
+<p><img alt="/densidade.png" loading="lazy" src="/densidade.png"/></p>
+<p>Como o interesse principal desse estudo é comparar as resistências
+médias, é usual neste tipo de estudo, assumir respostas com alguma distribuição assimétrica. Isso foi comprovado na figura acima, que mostrou possuir assimetria a esquerda. Assim, vamos propor que a variável resposta tenha distribuição gama.</p>
+<p>Foram considerado dois ajustes, sem e com interação da voltagem e temperatura.</p>
+<p>Na tabela abaixo são apresentados as estimativas do ajuste sem a
+interação. Todas as estimativas foram bastante significativas.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variável</th>
+<th>Estimativas</th>
+<th>P-valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intercepto</td>
+<td>1039,94</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>Voltagem (250kV)</td>
+<td>-426,49</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>Voltagem (300kV)</td>
+<td>-608,81</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>Voltagem (350kV)</td>
+<td>-612,89</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>Temperatura (180c)</td>
+<td>-117,78</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>phi</td>
+<td>9.49 (2,33)</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<p>No ajuste com interação, algumas variáveis da interação foram significativas a 5%.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variável</th>
+<th>Estimativas</th>
+<th>P-valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intercepto</td>
+<td>885,00</td>
+<td>0,00</td>
+</tr>
+<tr>
+<td>Voltagem (250kV)</td>
+<td>-71,00</td>
+<td>0,71</td>
+</tr>
+<tr>
+<td>Voltagem (300kV)</td>
+<td>-460,75</td>
+<td>0,01</td>
+</tr>
+<tr>
+<td>Voltagem (350kV)</td>
+<td>-522,25</td>
+<td>0,00</td>
+</tr>
+<tr>
+<td>Temperatura (180c)</td>
+<td>159,00</td>
+<td>0,46</td>
+</tr>
+<tr>
+<td>Voltagem (250kV) : Temperatura (180c)</td>
+<td>-608,25</td>
+<td>0,03</td>
+</tr>
+<tr>
+<td>Voltagem (300kV) : Temperatura (180c)</td>
+<td>-266,25</td>
+<td>0,26</td>
+</tr>
+<tr>
+<td>Voltagem (350kV) : Temperatura (180c)</td>
+<td>-178,75</td>
+<td>0,44</td>
+</tr>
+<tr>
+<td>phi</td>
+<td>13,35 (3,30)</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para decidir qual ajuste usar, foi feito um teste F utilizando os dois
+ajustes. As hipóteses do teste F são:</p>
+<p>$H_0$: Teste sem interação;</p>
+<p>$H_1$: Teste com interação</p>
+<p>As estimativas do teste F foram:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Teste F</th>
+<th>P-valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.45</td>
+<td>0.0325</td>
+</tr>
+</tbody>
+</table></div>
+<p>No qual, foi mostrado que o ajuste com interação é mais apropriado ao
+nível de significância a 5%. Porém a 1% o mesmo deixa de ser
+significativo, nos mostrando que não a diferença de escolha.</p>
+<p>Inicialmente foi feito uma seleção de variáveis através do método
+AKAIKE. Contudo, nenhuma variável deixou de ser significativa, nos
+mostrando que a resistência depende da voltagem e temperatura.</p>
+<p>Na Figura abaixo são apresentados alguns gráficos de diagnóstico, notamos uma discrepância da observação 16, que aparece
+como ponto influente e aberrante. Além disso, notamos indícios de
+heteroscedasticidade, ou seja, uma diminuição da variabilidade com o
+aumento do valor ajustado. Assim, podemos propor um modelo alternativo,
+que ajuste melhor a variância que o modelo Gamma.</p>
+<p><img alt="/2graficos.png" loading="lazy" src="/2graficos.png"/></p>
+<p>A eliminação desses pontos muda as estimativas, embora não mude a
+inferência. As novas estimativas são:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Estimativas sem a obs. 1</th>
+<th>Estimativas sem a obs. 16</th>
+<th>Estimativas sem as obs. 1 e 16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intercepto</td>
+<td>1033,67</td>
+<td>885,00</td>
+<td>1033,67</td>
+</tr>
+<tr>
+<td>Voltagem (250kV)</td>
+<td>-219,67</td>
+<td>-71,00</td>
+<td>-219,67</td>
+</tr>
+<tr>
+<td>Voltagem (300kV)</td>
+<td>-609,42</td>
+<td>-460,80</td>
+<td>-609,42</td>
+</tr>
+<tr>
+<td>Voltagem (350kV)</td>
+<td>-670,92</td>
+<td>-597,30</td>
+<td>-746,00</td>
+</tr>
+<tr>
+<td>Temperatura (180c)</td>
+<td>10,33</td>
+<td>159,00</td>
+<td>10,33</td>
+</tr>
+<tr>
+<td>Voltagem (250kV) e Temperatura (180c)</td>
+<td>-459,58</td>
+<td>-608,20</td>
+<td>-459,58</td>
+</tr>
+<tr>
+<td>Voltagem (300kV) e Temperatura (180c)</td>
+<td>-117,58</td>
+<td>-266,20</td>
+<td>-117,58</td>
+</tr>
+<tr>
+<td>Voltagem (350kV) e Temperatura (180c)</td>
+<td>-30,08</td>
+<td>-103,70</td>
+<td>45,00</td>
+</tr>
+<tr>
+<td>phi</td>
+<td>16,00 (4,023)</td>
+<td>15,65 (3,93)</td>
+<td>19,75 (5,06)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ao verificar o impacto que houve na retirada dessas obs. Temos :</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Impacto sem a obs. 1</th>
+<th>Impacto sem a obs. 16</th>
+<th>Impacto sem as obs.1 e 16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intercepto</td>
+<td>-16,80</td>
+<td>0,00</td>
+<td>-16,80</td>
+</tr>
+<tr>
+<td>Voltagem (250kV)</td>
+<td>-209,39</td>
+<td>0,00</td>
+<td>-209,39</td>
+</tr>
+<tr>
+<td>Voltagem (300kV)</td>
+<td>-32,27</td>
+<td>0,00</td>
+<td>-32,27</td>
+</tr>
+<tr>
+<td>Voltagem (350kV)</td>
+<td>-28,47</td>
+<td>-14,38</td>
+<td>-42,84</td>
+</tr>
+<tr>
+<td>Temperatura (180c)</td>
+<td>93,50</td>
+<td>0,00</td>
+<td>93,50</td>
+</tr>
+<tr>
+<td>Voltagem (250kV) : Temperatura (180c)</td>
+<td>24,44</td>
+<td>0,00</td>
+<td>24,44</td>
+</tr>
+<tr>
+<td>Voltagem (300kV) : Temperatura (180c)</td>
+<td>55,84</td>
+<td>0,00</td>
+<td>55,84</td>
+</tr>
+<tr>
+<td>Voltagem (350kV) : Temperatura (180c)</td>
+<td>83,17</td>
+<td>42,01</td>
+<td>125,18</td>
+</tr>
+</tbody>
+</table></div>
+<p>O impacto é bastante alto, dado que o valor esperado para a retirada das
+duas observações seria de 6,25. Isso acontece pois a adequação do
+modelo e a existência de observações atípicas estão influenciando
+diretamente no ajuste. Essa adequação pode ser vista na figura
+abaixo</p>
+<p><img alt="/envelope.png" loading="lazy" src="/envelope.png"/></p>
+<p>Não observamos pontos muito fora do envelope, porém observamos pontos
+muito fora do alinhamento. Por conseguinte, há indicação de observações
+atípicas, e que o modelo seja inadequado.</p>
+<h2 id="conclusão">Conclusão</h2>
+<p>O que foi visto na análise descritiva se refletiu no ajuste do modelo,
+as variáveis voltagem e temperatura são extremamente significativas para
+a resistência do vidro. Mesmo o ajuste Gamma não sendo o melhor.</p>
+<p>A voltagem 350kV diminui cerca de 522,25 a resistência do vidro, já
+a temperatura $180$c aumenta a resistência do vidro em 159,00. Porem,
+quando fazemos a interação das duas variáveis que é o que realmente
+interessa, ja que a produção de vidro depende dessas duas variáveis,
+temos que a voltagem 250kV e a temperatura 180c diminui cerca de
+608,25 a resistência do vidro em comparação a voltagem 200kV e a
+temperatura 170c.</p>
+<p>O que podemos afirmar, segundo os dados, que, para se obter uma maior
+resistência dos vidros, devemos manter em temperatura a 170c e a
+voltagem 200kV.</p>
+<h2 id="r">R</h2>
+<pre><code class="language-r">library(fBasics)
+library(ggplot2)
+library(MASS)
+dados&lt;-read.table('Documentos/UFCG/2018.2/MLG/ANALISES/7/vidros.dat')
+names(dados)&lt;-c('tresistencia','voltagem','temperatura')
+
+dados$voltagem1&lt;-1:32
+dados$voltagem1[which(dados$voltagem==1)] &lt;-200
+dados$voltagem1[which(dados$voltagem==2)] &lt;- 250
+dados$voltagem1[which(dados$voltagem==3)] &lt;- 300
+dados$voltagem1[which(dados$voltagem==4)] &lt;- 350
+
+dados$temperatura1&lt;-1:32
+dados$temperatura1[which(dados$temperatura==1)]&lt;-170
+dados$temperatura1[which(dados$temperatura==2)]&lt;-180
+dados$temperatura&lt;-factor(dados$temperatura)
+dados$voltagem&lt;-factor(dados$voltagem)
+attach(dados)
+
+(mgr&lt;-mean(tresistencia))
+(mgv&lt;-mean(voltagem1))
+(mgt&lt;-mean(temperatura1))
+
+100*(cv1&lt;-sd(tresistencia)/mean(tresistencia))
+100*(cv2&lt;-sd(voltagem1)/mean(voltagem1))
+100*(cv3&lt;-sd(temperatura1)/mean(temperatura1))
+
+
+(media_fixo_temperatura170&lt;-sd(split(tresistencia,temperatura1)$'170'))/(media_fixo_temperatura170&lt;-mean(split(tresistencia,temperatura1)$'170'))
+
+(media_fixo_temperatura180&lt;-sd(split(tresistencia,temperatura1)$'180'))/(media_fixo_temperatura180&lt;-mean(split(tresistencia,temperatura1)$'180'))
+
+
+
+(media_fixo_voltagem1&lt;-mean(split(tresistencia,voltagem1)$'200'))
+(media_fixo_voltagem2&lt;-mean(split(tresistencia,voltagem1)$'250'))
+(media_fixo_voltagem3&lt;-mean(split(tresistencia,voltagem1)$'300'))
+(media_fixo_voltagem4&lt;-mean(split(tresistencia,voltagem1)$'350'))
+
+sd(split(tresistencia,voltagem1)$'200')/mean(split(tresistencia,voltagem1)$'200')
+sd(split(tresistencia,voltagem1)$'250')/mean(split(tresistencia,voltagem1)$'250')
+sd(split(tresistencia,voltagem1)$'300')/mean(split(tresistencia,voltagem1)$'300')
+sd(split(tresistencia,voltagem1)$'350')/mean(split(tresistencia,voltagem1)$'350')
+
+
+
+
+dados&lt;-as.data.frame(dados)
+par(mfrow=c(1,2))
+plot(factor(voltagem1),tresistencia, xlab=('Voltagem'),ylab=('Resistencia'), col=5)
+plot(factor(temperatura1),tresistencia, xlab=('Temperatura'),ylab=('Resistencia'),col=7)
+
+ggplot(dados,aes(y=tresistencia,x=voltagem1, fill = factor(temperatura1)))+ geom_col() + labs(x = "Voltagem kV",y = "Tempo de Resistência")+ theme_light()
+ggplot(dados,aes(y=tresistencia,x=voltagem1, colour = factor(temperatura1)))+ geom_point(size =5, shape =18) + labs(x = "Voltagem kV",y = "Tempo de Resistência")+ theme_light()
+
+ggplot(dados, aes(x=tresistencia)) + geom_density(fill=5) + xlim(0, 1800)+ theme_light()
+
+modelo&lt;-glm(tresistencia~voltagem + temperatura,family = Gamma(link=identity))
+summary(modelo)
+xtable(summary(modelo))
+with(dados, interaction.plot(voltagem, temperatura, tresistencia, xlab = "Voltagem",
+                             ylab = "Resistência", col=4))
+summary(modelo)
+gamma.shape(modelo)
+(modelo1&lt;-glm(tresistencia~voltagem + temperatura + voltagem*temperatura, family = Gamma(link=identity)))
+summary(modelo1)
+gamma.shape(modelo1)
+
+xtable(anova(modelo,modelo1, test = 'F'))
+
+library(MASS)
+(modelo2&lt;-stepAIC(modelo1))
+summary(modelo2)
+gamma.shape(modelo2)
+fit.model&lt;-modelo2
+X &lt;- model.matrix(fit.model)
+n &lt;- nrow(X)
+p &lt;- ncol(X)
+w &lt;- fit.model$weights
+W &lt;- diag(w)
+H &lt;- solve(t(X)%*%W%*%X)
+H &lt;- sqrt(W)%*%X%*%H%*%t(X)%*%sqrt(W)
+h &lt;- diag(H)
+library(MASS)
+fi &lt;- gamma.shape(fit.model)$alpha
+ts &lt;- resid(fit.model,type="pearson")*sqrt(fi/(1-h))
+td &lt;- resid(fit.model,type="deviance")*sqrt(fi/(1-h))
+di &lt;- (h/(1-h))*(ts^2)
+a &lt;- max(td)
+b &lt;- min(td)
+
+plot(fitted(fit.model),h,xlab="Valor Ajustado", ylab="Medida h", pch=16,ylim=c(0,0.5))
+#identify(fitted(fit.model), h, n=1)
+#
+par(mfrow=c(1,2))
+plot(di,xlab="Índice", ylab="Distância de Cook", pch=16)
+identify(di, n=1)
+#
+plot(fitted(fit.model),td,xlab="Valor Ajustado", ylab="Resíduo Componente do Desvio",
+     ylim=c(b-1,a+1),pch=16)
+abline(2,0,lty=2)
+abline(-2,0,lty=2)
+identify(fitted(fit.model),td, n=2)
+#
+w &lt;- fit.model$weights
+eta &lt;- predict(fit.model)
+z &lt;- eta + resid(fit.model, type="pearson")/sqrt(w)
+plot(predict(fit.model),z,xlab="Preditor Linear",
+     ylab="Variável z", pch=16)
+
+#------------------------------------------------------------#
+
+
+par(mfrow=c(1,1))
+X &lt;- model.matrix(fit.model)
+n &lt;- nrow(X)
+p &lt;- ncol(X)
+w &lt;- fit.model$weights
+W &lt;- diag(w)
+H &lt;- solve(t(X)%*%W%*%X)
+H &lt;- sqrt(W)%*%X%*%H%*%t(X)%*%sqrt(W)
+h &lt;- diag(H)
+ro &lt;- resid(fit.model,type="response")
+fi &lt;- (n-p)/sum((ro/(fitted(fit.model)))^ 2)
+td &lt;- resid(fit.model,type="deviance")*sqrt(fi/(1-h))
+#
+e &lt;- matrix(0,n,100)
+#
+for(i in 1:100){
+  resp &lt;- rgamma(n,fi)
+  resp &lt;- (fitted(fit.model)/fi)*resp
+  fit &lt;- glm(resp ~ X, family=Gamma(link=log))
+  w &lt;- fit$weights
+  W &lt;- diag(w)
+  H &lt;- solve(t(X)%*%W%*%X)
+  H &lt;- sqrt(W)%*%X%*%H%*%t(X)%*%sqrt(W)
+  h &lt;- diag(H)
+  ro &lt;- resid(fit,type="response")
+  phi &lt;- (n-p)/sum((ro/(fitted(fit)))^ 2)
+  e[,i] &lt;- sort(resid(fit,type="deviance")*sqrt(phi/(1-h)))}
+#
+e1 &lt;- numeric(n)
+e2 &lt;- numeric(n)
+#
+for(i in 1:n){
+  eo &lt;- sort(e[i,])
+  e1[i] &lt;- (eo[2]+eo[3])/2
+  e2[i] &lt;- (eo[97]+eo[98])/2}
+#
+med &lt;- apply(e,1,mean)
+faixa &lt;- range(td,e1,e2)
+par(pty="s")
+qqnorm(td, xlab="Percentil da N(0,1)",
+       ylab="Componente do Desvio", ylim=faixa, pch=16, main="")
+par(new=TRUE)
+#
+qqnorm(e1,axes=F,xlab="",ylab="",type="l",ylim=faixa,lty=1, main="")
+par(new=TRUE)
+qqnorm(e2,axes=F,xlab="",ylab="", type="l",ylim=faixa,lty=1, main="")
+par(new=TRUE)
+qqnorm(med,axes=F,xlab="", ylab="", type="l",ylim=faixa,lty=2, main="")
+#------------------------------------------------------------#                      
+
+
+modelo3&lt;-glm(tresistencia~voltagem + temperatura + voltagem*temperatura, family = Gamma(link=identity), subset = c(-1))
+summary(modelo3)
+gamma.shape(modelo3)
+modelo4&lt;-glm(tresistencia~voltagem + temperatura + voltagem*temperatura, family = Gamma(link=identity), subset = c(-16))
+summary(modelo4)
+gamma.shape(modelo4)
+modelo5&lt;-glm(tresistencia~voltagem + temperatura + voltagem*temperatura, family = Gamma(link=identity), subset = c(-16,-1))
+summary(modelo5)
+gamma.shape(modelo5)
+impacto1 &lt;- 100*(modelo2$coefficients - modelo3$coefficients)/modelo2$coefficients
+
+impacto2 &lt;- 100*(modelo2$coefficients - modelo4$coefficients)/modelo2$coefficients
+
+impacto3 &lt;- 100*(modelo2$coefficients - modelo5$coefficients)/modelo2$coefficients
+
+esperado &lt;-(2/32)*100
+
+round(impacto2,4)</code></pre>
