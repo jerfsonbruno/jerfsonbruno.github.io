@@ -1,12 +1,14 @@
 ---
 import { t, localePath, type Locale } from '../i18n';
 import { buildNav } from '../lib/nav';
+import { book } from '../data';
+import { isBookVisible } from '../lib/visibility';
 import { SITE } from '../lib/site';
 import ThemeToggle from './ThemeToggle.astro';
 import LangSwitcher from './LangSwitcher.astro';
 interface Props { locale: Locale; pathname: string; minimal?: boolean }
 const { locale, pathname, minimal = false } = Astro.props;
-const nav = buildNav(locale);
+const nav = buildNav(locale, { bookVisible: isBookVisible(book) });
 const menu = t(locale, 'common.menu');
 ---
 <div class="prog" id="prog" aria-hidden="true"></div>

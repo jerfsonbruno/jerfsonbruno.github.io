@@ -4,12 +4,14 @@ import BookCover from '../../../components/BookCover.astro';
 import BookProgress from '../../../components/BookProgress.astro';
 import NewsletterForm from '../../../components/NewsletterForm.astro';
 import { book } from '../../../data';
+import { isBookVisible } from '../../../lib/visibility';
 import { LOCALES, t, localePath, type Locale } from '../../../i18n';
 import { listForLocale } from '../../../lib/posts';
 import { publishedChapterCount } from '../../../lib/book';
 import { getBookEntries } from '../../../lib/collections';
 import '../../../styles/page.css';
 export function getStaticPaths() {
+  if (!isBookVisible(book)) return [];
   return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
 }
 const { locale } = Astro.props as { locale: Locale };

@@ -1,3 +1,5 @@
+# Set to true to show the book everywhere again (nav, home, footer-free pages, /livro/ routes, sitemap).
+visible: false
 title:
   pt: "Título provisório"
   en: "Working title"

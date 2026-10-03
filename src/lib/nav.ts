@@ -11,6 +11,7 @@ const SLUGS: Record<(typeof NAV_KEYS)[number], string> = {
   about: 'sobre',
 };
 
-export function buildNav(locale: Locale): { key: string; href: string; label: string }[] {
-  return NAV_KEYS.map((key) => ({ key, href: localePath(locale, SLUGS[key]), label: t(locale, `nav.${key}`) }));
+export function buildNav(locale: Locale, opts: { bookVisible?: boolean } = {}): { key: string; href: string; label: string }[] {
+  const { bookVisible = true } = opts;
+  return NAV_KEYS.filter((key) => bookVisible || key !== 'book').map((key) => ({ key, href: localePath(locale, SLUGS[key]), label: t(locale, `nav.${key}`) }));
 }

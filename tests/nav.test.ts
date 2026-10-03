@@ -3,7 +3,7 @@ import { buildNav } from '../src/lib/nav';
 import { t } from '../src/i18n';
 
 describe('buildNav', () => {
-  it('returns 6 localized items for es', () => {
+  it('returns 6 localized items for es when the book is visible (default)', () => {
     const nav = buildNav('es');
     expect(nav).toHaveLength(6);
     for (const i of nav) {
@@ -11,5 +11,12 @@ describe('buildNav', () => {
       expect(i.label).toBe(t('es', `nav.${i.key}`));
     }
     expect(nav.map((i) => i.key)).toEqual(['research', 'publications', 'teaching', 'blog', 'book', 'about']);
+    expect(buildNav('es', { bookVisible: true })).toHaveLength(6);
+  });
+  it('omits the book when hidden', () => {
+    const nav = buildNav('es', { bookVisible: false });
+    expect(nav).toHaveLength(5);
+    expect(nav.map((i) => i.href)).not.toContain('/es/livro/');
+    expect(nav.map((i) => i.key)).not.toContain('book');
   });
 });

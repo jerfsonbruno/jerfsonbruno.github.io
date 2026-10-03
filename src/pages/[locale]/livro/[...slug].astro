@@ -3,9 +3,12 @@ import { getCollection, render } from 'astro:content';
 import Post from '../../../layouts/Post.astro';
 import { LOCALES, t, localePath, type Locale } from '../../../i18n';
 import { listForLocale, readingMinutes } from '../../../lib/posts';
+import { book } from '../../../data';
+import { isBookVisible } from '../../../lib/visibility';
 import { getBookEntries } from '../../../lib/collections';
 
 export async function getStaticPaths() {
+  if (!isBookVisible(book)) return [];
   const entries = await getBookEntries();
   const docs = await getCollection('livro');
   return LOCALES.flatMap((locale: Locale) => {
