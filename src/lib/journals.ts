@@ -7,8 +7,9 @@ export function findJournal(journals: Journal[], issn: string): Journal | undefi
   return journals.find((j) => j.issns.some((i) => norm(i) === k));
 }
 
-export function formatSjr(s: Sjr): string {
-  return `SJR ${s.value.toFixed(3)} · ${s.quartile} (${s.year})`;
+export function formatSjr(s: Sjr, locale: 'pt' | 'en' | 'es' = 'en'): string {
+  const v = new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(s.value);
+  return `SJR ${v} · ${s.quartile} (${s.year})`;
 }
 
 export function hasMetrics(j?: Journal): boolean {

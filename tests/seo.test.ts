@@ -29,12 +29,14 @@ dist('built output (requires a prior npm run build)', () => {
   it('404.html is noindex', () => {
     expect(readFileSync('dist/404.html', 'utf8')).toContain('name="robots" content="noindex"');
   });
-  it('publications footnote is absent while no journal has metrics', async () => {
+  it('publications footnote present iff any journal has metrics', async () => {
     const { journals } = await import('../src/data');
     const { hasMetrics } = await import('../src/lib/journals');
-    if (journals.some((j) => hasMetrics(j))) return;
     const { default: pt } = await import('../src/i18n/pt.json');
-    expect(readFileSync('dist/pt/publicacoes/index.html', 'utf8')).not.toContain((pt as any).pub.footnote.slice(0, 30));
+    const html = readFileSync('dist/pt/publicacoes/index.html', 'utf8');
+    const frag = (pt as any).pub.footnote.slice(0, 30);
+    if (journals.some((j) => hasMetrics(j))) expect(html).toContain(frag);
+    else expect(html).not.toContain(frag);
   });
   it('contains no private data', () => {
     const files: string[] = [];

@@ -36,7 +36,7 @@ const hasMetaRow = isArticle;
       {pub.details && <span>{pub.details}</span>}
       {pub.issn && <span>{t(locale, 'pub.issnLabel')} {pub.issn}</span>}
       <span>{pub.year}</span>
-      {journal?.sjr && <a class="chip" href={journal.sjr.url} rel="noopener">{formatSjr(journal.sjr)}</a>}
+      {journal?.sjr && <a class="chip" href={journal.sjr.url} rel="noopener">{formatSjr(journal.sjr, locale)}</a>}
       {journal?.qualis && <span class="chip">{t(locale, 'pub.qualis')} {journal.qualis.value} ({journal.qualis.quadrennium})</span>}
       {journal?.jcr && <span class="chip">{t(locale, 'pub.jcr')} {journal.jcr.value} ({journal.jcr.year})</span>}
       {info?.oa?.isOa && <span class="chip">{t(locale, 'pub.oa')}</span>}

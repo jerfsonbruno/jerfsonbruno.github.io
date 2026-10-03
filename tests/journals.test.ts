@@ -13,6 +13,12 @@ describe('journal helpers', () => {
     expect(formatSjr({ value: 0.331, quartile: 'Q3', year: 2024, url: 'https://www.scimagojr.com/x' })).toBe('SJR 0.331 · Q3 (2024)');
     expect(formatSjr({ value: 1.3, quartile: 'Q1', year: 2025, url: 'https://www.scimagojr.com/x' })).toBe('SJR 1.300 · Q1 (2025)');
   });
+  it('formatSjr is locale-aware', () => {
+    const s = { value: 1.333, quartile: 'Q1' as const, year: 2025, url: 'https://www.scimagojr.com/x' };
+    expect(formatSjr(s, 'pt')).toBe('SJR 1,333 · Q1 (2025)');
+    expect(formatSjr(s, 'es')).toBe('SJR 1,333 · Q1 (2025)');
+    expect(formatSjr(s, 'en')).toBe('SJR 1.333 · Q1 (2025)');
+  });
   it('hasMetrics', () => {
     expect(hasMetrics(undefined)).toBe(false);
     expect(hasMetrics(js[0])).toBe(false);
@@ -51,7 +57,7 @@ describe('anyMetrics', () => {
     expect(anyMetrics(js, [{ type: 'article', issn: '1026-597X' }])).toBe(true);
     expect(anyMetrics(js, [{ type: 'chapter', issn: '1026-597X' }])).toBe(false);
   });
-  it('current data: footnote hidden iff no metrics', () => {
-    if (!journals.some((j) => hasMetrics(j))) expect(anyMetrics(journals, publications)).toBe(false);
+  it('current data: footnote shown iff any journal has metrics', () => {
+    expect(anyMetrics(journals, publications)).toBe(journals.some((j) => hasMetrics(j)));
   });
 });

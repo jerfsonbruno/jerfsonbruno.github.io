@@ -1,5 +1,6 @@
 ---
-import { publications } from '../data';
+import { publications, journals } from '../data';
+import { findJournal } from '../lib/journals';
 import { cleanVenue } from '../lib/bibtex';
 import { t, type Locale } from '../i18n';
 interface Props { locale: Locale; limit?: number }
@@ -14,7 +15,7 @@ const items = publications
   <ul>
     {items.map((pub) => (
       <li>
-        <span class="j">{cleanVenue(pub.venue)}</span>
+        <span class="j">{cleanVenue(pub.venue)}{(() => { const sjr = pub.issn ? findJournal(journals, pub.issn)?.sjr : undefined; return sjr ? <> <a class="chip" href={sjr.url} rel="noopener" title={`SJR ${sjr.year}`}>{sjr.quartile}</a></> : null; })()}</span>
         <span class="t">{pub.title}</span>
         <span class="m">
           {pub.year}
@@ -33,5 +34,6 @@ const items = publications
   .t { color: var(--ink); font-size: 15px; font-weight: 500; }
   .m { color: var(--mute); font-size: 13.5px; }
   .m a { color: var(--ink); }
+  .chip { font-family: var(--font-sans, inherit); font-style: normal; font-size: 12px; border: 1px solid var(--line); border-radius: 99px; padding: 0 8px; margin-left: 6px; vertical-align: middle; text-decoration: none; }
   .all { color: var(--ink); }
 </style>
