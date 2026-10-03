@@ -8,4 +8,11 @@ describe('design tokens', () => {
     it(`contains ${c}`, () => expect(css).toContain(c));
   }
   it('does not contain prototype navy', () => expect(css).not.toContain('#0b1020'));
+  it('has distinct dark accents', () => {
+    const get = (n: string) => css.match(new RegExp(`--${n}:\\s*(#[0-9a-f]{6})`))![1];
+    expect(get('acc-research')).toBe('#ffb547');
+    expect(get('acc-blog')).toBe('#6ea8fe');
+    expect(get('acc-book')).toBe('#ff7a8a');
+    expect(new Set([get('acc-research'), get('acc-blog'), get('acc-book')]).size).toBe(3);
+  });
 });
