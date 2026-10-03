@@ -1,0 +1,21 @@
+---
+interface Props { kicker?: string; title: string; text: string; accent: 'research' | 'blog' | 'book'; href?: string; meta?: string }
+const { kicker, title, text, accent, href, meta } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+<Tag class="card" href={href} style={`--c: var(--acc-${accent})`}>
+  {kicker && <small>{kicker}</small>}
+  <h3>{title}</h3>
+  <p>{text}</p>
+  {meta && <p class="meta">{meta}</p>}
+</Tag>
+<style>
+  .card { display: block; background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 22px; text-decoration: none; position: relative; overflow: hidden; transition: transform 0.25s, border-color 0.25s; }
+  .card::after { content: ''; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform 0.35s; }
+  .card:hover { transform: translateY(-5px); border-color: var(--c); }
+  .card:hover::after { transform: scaleX(1); }
+  small { color: var(--mute); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  h3 { font-size: 21px; margin: 8px 0 6px; }
+  p { color: var(--mute); font-size: 14.5px; }
+  .meta { font-size: 13px; margin-top: 10px; }
+</style>

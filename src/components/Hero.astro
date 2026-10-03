@@ -1,0 +1,76 @@
+---
+import { t, localePath, type Locale } from '../i18n';
+import DensityCurves from './DensityCurves.astro';
+import StatStrip from './StatStrip.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const phrases = [0, 1, 2, 3].map((i) => t(locale, `home.typed.${i}`));
+const chips = [0, 1, 2].map((i) => t(locale, `home.chips.${i}`));
+---
+<div class="hero">
+  <DensityCurves />
+  <div class="intro">
+    <div>
+      <div class="eyebrow">{t(locale, 'home.eyebrow')}</div>
+      <h1>{t(locale, 'home.h1a')}<em>{t(locale, 'home.h1b')}</em>{t(locale, 'home.h1c')}</h1>
+      <p class="lead">{t(locale, 'home.lead')}</p>
+      <div class="type" data-phrases={JSON.stringify(phrases)}><span aria-hidden="true">&gt; </span><span class="txt">{phrases[0]}</span><i aria-hidden="true"></i></div>
+      <ul class="facts">{chips.map((c) => <li>{c}</li>)}</ul>
+      <div class="cta">
+        <a class="btn p" href={localePath(locale, 'blog')}>{t(locale, 'home.cta.blog')}</a>
+        <a class="btn s" href={localePath(locale, 'livro')}>{t(locale, 'home.cta.book')}</a>
+        <a class="btn s" href={localePath(locale, 'sobre')}>{t(locale, 'home.cta.about')}</a>
+      </div>
+    </div>
+    <div class="photo">
+      <div class="frame"><img src="/legacy-img/avatar.png" alt={t(locale, 'home.photoAlt')} width="320" height="320" /></div>
+    </div>
+  </div>
+  <StatStrip locale={locale} />
+</div>
+<style>
+  .hero { position: relative; padding: 30px 0; }
+  .intro { position: relative; display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+  .photo { order: -1; max-width: 210px; margin: 10px 14px; position: relative; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--mute); }
+  h1 { font-size: clamp(38px, 6vw, 66px); line-height: 1.03; margin: 14px 0 18px; letter-spacing: -0.02em; }
+  h1 em { font-style: italic; font-weight: 400; color: var(--acc-research); }
+  .lead { color: var(--mute); font-size: 18.5px; max-width: 580px; }
+  .type { color: var(--ink); font-family: ui-monospace, Menlo, monospace; font-size: 15px; margin: 14px 0 4px; min-height: 24px; }
+  .type i { display: inline-block; width: 8px; height: 16px; background: var(--acc-blog); vertical-align: middle; margin-left: 2px; animation: bl 1s steps(1) infinite; }
+  @keyframes bl { 50% { opacity: 0; } }
+  .facts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .facts li { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; font-size: 13px; color: var(--mute); }
+  .cta { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+  .btn { padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; display: inline-block; transition: transform 0.15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.p { background: var(--acc-research); color: #1a1200; }
+  .btn.s { border: 1px solid var(--line); }
+  .frame { position: relative; border-radius: 50% 50% 50% 14%; overflow: hidden; aspect-ratio: 1; border: 1px solid var(--line); background: var(--bg2); }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .photo::before { content: ''; position: absolute; inset: -14px; border-radius: 50% 50% 50% 20%; border: 1.5px dashed var(--acc-blog); opacity: 0.6; animation: spin 40s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (min-width: 821px) {
+    .hero { padding: 50px 0 30px; }
+    .intro { grid-template-columns: 1fr 320px; gap: 48px; }
+    .photo { order: 0; max-width: none; margin: 0; }
+  }
+</style>
+<script>
+  const el = document.querySelector<HTMLElement>('.type');
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ph: string[] = JSON.parse(el.dataset.phrases ?? '[]');
+    const txt = el.querySelector<HTMLElement>('.txt')!;
+    let pi = 0, ci = 0, del = false;
+    const tick = () => {
+      const w = ph[pi];
+      txt.textContent = w.slice(0, ci);
+      if (!del && ci < w.length) ci++;
+      else if (!del) { del = true; return void setTimeout(tick, 1400); }
+      else if (ci > 0) ci--;
+      else { del = false; pi = (pi + 1) % ph.length; }
+      setTimeout(tick, del ? 30 : 70);
+    };
+    tick();
+  }
+</script>

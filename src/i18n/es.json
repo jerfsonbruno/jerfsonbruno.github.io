@@ -1,4 +1,84 @@
 {
-  "nav": { "home": "Inicio", "research": "Investigación", "publications": "Publicaciones", "teaching": "Docencia", "blog": "Blog", "book": "Libro", "about": "Acerca de" },
-  "common": { "toggleTheme": "Cambiar tema", "menu": "Menú", "readMore": "Leer más", "downloadCv": "Descargar CV", "copyCitation": "Copiar cita", "onlyInPt": "Disponible solo en portugués", "noResults": "No se encontraron resultados" }
+  "nav": {
+    "home": "Inicio",
+    "research": "Investigación",
+    "publications": "Publicaciones",
+    "teaching": "Docencia",
+    "blog": "Blog",
+    "book": "Libro",
+    "about": "Acerca de"
+  },
+  "common": {
+    "toggleTheme": "Cambiar tema",
+    "menu": "Menú",
+    "readMore": "Leer más",
+    "downloadCv": "Descargar CV",
+    "copyCitation": "Copiar cita",
+    "onlyInPt": "Disponible solo en portugués",
+    "noResults": "No se encontraron resultados"
+  },
+  "home": {
+    "eyebrow": "Profesor · Investigador",
+    "h1a": "Hola, soy ",
+    "h1b": "Jerfson",
+    "h1c": ".",
+    "lead": "Estadístico y profesor en la Universidad de Pernambuco (Campus Caruaru). Investigo diagnóstico de influencia y visualización estadística para datos con dependencia espacial, y uso IA y aprendizaje automático en estadística. Aquí comparto investigación, tutoriales en R y las ideas de mi próximo libro.",
+    "typed": [
+      "Estadística espacial",
+      "Visualización y diagnóstico de influencia",
+      "Código abierto en R",
+      "Enseñanza e investigación"
+    ],
+    "chips": [
+      "🎓 Doctor en Estadística (UFPE, 2026)",
+      "🏛 UPE Caruaru",
+      "🗣 PT · EN · ES"
+    ],
+    "cta": {
+      "blog": "Leer el blog",
+      "book": "Conocer el libro",
+      "about": "Sobre mí →"
+    },
+    "photoAlt": "Foto de Jerfson Bruno",
+    "stats": {
+      "articles": "artículos publicados",
+      "presentations": "presentaciones",
+      "committees": "tribunales"
+    },
+    "highlight": "1.er lugar en el Concurso de Tesis de la RBras (2023)",
+    "research": {
+      "kicker": "Investigación",
+      "title": "Donde paso la mayor parte del tiempo",
+      "sub": "Las líneas de investigación en las que trabajo.",
+      "area": "Área",
+      "a1": {
+        "title": "Estadística espacial",
+        "text": "Diagnóstico de influencia y visualización estadística para datos con correlación espacial."
+      },
+      "a2": {
+        "title": "Análisis estadístico de formas",
+        "text": "Análisis estadístico de formas y clasificación no supervisada."
+      },
+      "a3": {
+        "title": "IA y aprendizaje automático en estadística",
+        "text": "Aprendizaje automático combinado con modelado estadístico."
+      }
+    },
+    "blog": {
+      "kicker": "Del blog",
+      "title": "Notas, tutoriales y código",
+      "sub": "Los textos más recientes.",
+      "soon": "Los primeros textos llegarán pronto.",
+      "all": "Ver todos los textos →",
+      "min": "min de lectura"
+    },
+    "book": {
+      "kicker": "Libro",
+      "title": "Escrito en público, capítulo a capítulo",
+      "sub": "Cada capítulo está abierto para lectura y comentarios.",
+      "cta": "Conocer el libro →",
+      "cover": "Libro · en construcción",
+      "coverTitle": "Título provisional"
+    }
+  }
 }

@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Card from '../../components/Card.astro';
+import { LOCALES, t, localePath, type Locale } from '../../i18n';
+import { listForLocale, readingMinutes, type Entry } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+
+const toEntry = (e: any): Entry => ({
+  id: e.id, lang: e.data.lang, translationKey: e.data.translationKey, draft: e.data.draft,
+  date: e.data.date, tags: e.data.tags, title: e.data.title, summary: e.data.summary,
+  body: e.body ?? '', chapter: e.data.chapter,
+});
+const blog = (await getCollection('blog')).map(toEntry);
+const latest = listForLocale(blog, locale).slice(0, 3);
+const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+const areas = ['a1', 'a2', 'a3'];
+---
+<Base title={`Jerfson Bruno`} description={t(locale, 'home.lead')} locale={locale}>
+  <div class="wrap">
+    <Hero locale={locale} />
+
+    <section id="pesquisa" class="rv">
+      <div class="kicker k-research">{t(locale, 'home.research.kicker')}</div>
+      <h2>{t(locale, 'home.research.title')}</h2>
+      <p class="sub">{t(locale, 'home.research.sub')}</p>
+      <div class="grid">
+        {areas.map((a, i) => (
+          <Card accent="research" kicker={`${t(locale, 'home.research.area')} 0${i + 1}`}
+            title={t(locale, `home.research.${a}.title`)} text={t(locale, `home.research.${a}.text`)} />
+        ))}
+      </div>
+    </section>
+
+    <section id="blog" class="rv">
+      <div class="kicker k-blog">{t(locale, 'home.blog.kicker')}</div>
+      <h2>{t(locale, 'home.blog.title')}</h2>
+      <p class="sub">{t(locale, 'home.blog.sub')}</p>
+      {latest.length === 0 ? (
+        <p class="soon">{t(locale, 'home.blog.soon')}</p>
+      ) : (
+        <>
+          <div class="grid">
+            {latest.map(({ entry }) => (
+              <Card accent="blog" href={localePath(locale, `blog/${entry.id}`)} title={entry.title} text={entry.summary}
+                meta={`${entry.date ? fmt.format(entry.date) + ' · ' : ''}${readingMinutes(entry.body)} ${t(locale, 'home.blog.min')}`} />
+            ))}
+          </div>
+          <p class="more"><a href={localePath(locale, 'blog')}>{t(locale, 'home.blog.all')}</a></p>
+        </>
+      )}
+    </section>
+
+    <section id="livro" class="rv">
+      <div class="book">
+        <div class="cover"><span>{t(locale, 'home.book.cover')}</span><b>{t(locale, 'home.book.coverTitle')}</b><span>Jerfson Bruno</span></div>
+        <div>
+          <div class="kicker k-book">{t(locale, 'home.book.kicker')}</div>
+          <h2>{t(locale, 'home.book.title')}</h2>
+          <p class="sub">{t(locale, 'home.book.sub')}</p>
+          <a class="btn" href={localePath(locale, 'livro')}>{t(locale, 'home.book.cta')}</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  section { padding: 60px 0; border-top: 1px solid var(--line); }
+  .kicker { font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--mute); }
+  h2 { font-size: 34px; margin: 4px 0 6px; }
+  .sub { color: var(--mute); margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .soon { color: var(--mute); border: 1px dashed var(--line); border-radius: 12px; padding: 20px; }
+  .more { margin-top: 16px; }
+  .more a { text-underline-offset: 4px; }
+  .book { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; background: linear-gradient(135deg, var(--bg2), color-mix(in srgb, var(--acc-book) 10%, var(--bg2))); border: 1px solid var(--line); border-radius: 24px; padding: 28px; }
+  .cover { aspect-ratio: 3/4; max-width: 170px; border-radius: 6px 14px 14px 6px; background: linear-gradient(160deg, var(--acc-book), color-mix(in srgb, var(--acc-book) 35%, #000)); box-shadow: 12px 16px 34px #0007; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; color: #fff; font-family: var(--font-serif); transform: perspective(900px) rotateY(-12deg); transition: transform 0.4s; }
+  .cover:hover { transform: perspective(900px) rotateY(0); }
+  .cover b { font-size: 24px; line-height: 1.05; }
+  .cover span { font-size: 12px; font-family: var(--font-sans); }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 600; border: 1px solid var(--acc-book); text-decoration: none; }
+  @media (min-width: 821px) { .book { grid-template-columns: 230px 1fr; gap: 40px; padding: 36px; } .cover { max-width: none; } }
+  :global(html.js .rv) { opacity: 0; transform: translateY(26px); transition: opacity 0.7s, transform 0.7s; }
+  :global(html.js .rv.in) { opacity: 1; transform: none; }
+</style>
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+</script>
