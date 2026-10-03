@@ -167,7 +167,7 @@
 - Produces: `formatCitation(pub: Pub): string` — `"Autor1, Autor2. Título. Venue, detalhes, ano."` (sem DOI no texto; DOI vira link separado).
 - Consumes: `Pub`, `Talk`, `Committee` (Task 6).
 
-- [ ] **Step 1:** Testes: `formatCitation` para um artigo de exemplo devolve exatamente `"Jerfson Bruno do Nascimento Honório, Getúlio José Amorim do Amaral. Unsupervised methods for size and shape. Communications in Statistics – Simulation and Computation, 53, 5643–5658, 2023."`. `data.test.ts`: carrega os YAML e verifica que nenhum texto contém `98546801`, `@gmail.com` exceto `jerfson35@gmail.com`, `@ufpe.br`, `@uc.cl`, `@uol.com.br`, e que `committees` não têm campo `student`.
+- [ ] **Step 1:** Testes: `formatCitation` para um artigo de exemplo devolve exatamente `"Jerfson Bruno do Nascimento Honório, Getúlio José Amorim do Amaral. Unsupervised methods for size and shape. Communications in Statistics – Simulation and Computation, 53, 5643–5658, 2023."`. `data.test.ts`: carrega os YAML e verifica que nenhum texto contém o número de telefone do autor (detector em `tests/helpers/privacy.ts`), `@gmail.com` exceto `jerfson35@gmail.com`, `@ufpe.br`, `@uc.cl`, `@uol.com.br`, e que `committees` não têm campo `student`.
 - [ ] **Step 2:** Confirme falha; implemente `citation.ts`.
 - [ ] **Step 3:** Preencha os YAML a partir de `/Users/jerfsonbruno/Desktop/cv_en.pdf` (lido na brainstorm): artigos (3 publicados + 1 aceito no JCGS), capítulo de livro, 2 trabalhos completos, resumo CNMAC, propriedade intelectual (Opinform), projetos de pesquisa (3), apresentações em congressos, palestra convidada, curso de R 2018, bancas (só curso, instituição, ano, título), cargos acadêmicos, prêmios (1º lugar RBras 2023; 2º lugar no concurso UPE 2025), atuação profissional (OpinData, OpinForm, institutos, Metanálise), formação. Revisão/edição editorial (Journal of Applied Statistics; conferência em Londres) também.
 - [ ] **Step 4:** Páginas: Pesquisa (linhas + projetos + áreas), Publicações (agrupadas por ano e tipo; botão "copiar citação" com `navigator.clipboard` e feedback "copiado ✓"; DOI quando existir), Ensino (cursos, palestras, bancas por ano), Sobre (trajetória, formação, atuação, contato, botão de currículo placeholder até a Task 11). Datas e rótulos traduzidos via dicionário.
@@ -249,7 +249,7 @@
 - [ ] **Step 2:** Confirme falha; implemente.
 - [ ] **Step 3:** `CvButton` mostra "Baixar currículo · PDF · EN" com tamanho do arquivo; atributo `download`. Ligue nos três lugares.
 - [ ] **Step 4:** Verifique o build **sem** PDF em `public/cv/`: nenhum botão no HTML. Peça ao autor o `cv_en_public.pdf` e, ao receber, copie para `public/cv/` e confirme o botão e o link.
-- [ ] **Step 5:** `npm test` e `npm run build`. Rode `grep -r "98546801" dist/ public/ src/` — Esperado: sem resultados.
+- [ ] **Step 5:** `npm test` e `npm run build`. Rode os testes de privacidade (detector de telefone em `tests/helpers/privacy.ts`) — Esperado: sem resultados.
 - [ ] **Step 6: Commit** `feat: public CV download button`
 
 ---

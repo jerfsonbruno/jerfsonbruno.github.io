@@ -7,7 +7,8 @@ export function getStaticPaths() {
 }
 const { locale } = Astro.props as { locale: Locale };
 import PubItem from '../../components/PubItem.astro';
-import { publications, talks } from '../../data';
+import { publications, talks, journals } from '../../data';
+import { anyMetrics } from '../../lib/journals';
 import { presentationsByYear } from '../../lib/talks';
 import type { Pub } from '../../data/types';
 const order: Pub['type'][] = ['article', 'accepted', 'chapter', 'full-paper', 'abstract', 'ip'];
@@ -16,6 +17,7 @@ const groups = years.map((year) => ({
   year,
   types: order.map((type) => ({ type, items: publications.filter((p) => p.year === year && p.type === type) })).filter((g) => g.items.length),
 }));
+const showFootnote = anyMetrics(journals, publications);
 const talkGroups = presentationsByYear(talks);
 ---
 <Base title={`${t(locale, 'pub.title')} · Jerfson Bruno`} description={t(locale, 'pub.lead')} locale={locale}>
@@ -33,7 +35,7 @@ const talkGroups = presentationsByYear(talks);
         ))}
       </section>
     ))}
-    <p class="footnote">{t(locale, 'pub.footnote')}</p>
+    {showFootnote && <p class="footnote">{t(locale, 'pub.footnote')}</p>}
     <section id="talks">
       <h2>{t(locale, 'pub.talks')}</h2>
       {talkGroups.length === 0 ? <p class="empty">{t(locale, 'pub.talksEmpty')}</p> : talkGroups.map((g) => (

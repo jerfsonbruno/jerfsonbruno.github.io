@@ -1,3 +1,4 @@
+import { hasPhoneLike, visibleText } from './helpers/privacy';
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -28,6 +29,13 @@ dist('built output (requires a prior npm run build)', () => {
   it('404.html is noindex', () => {
     expect(readFileSync('dist/404.html', 'utf8')).toContain('name="robots" content="noindex"');
   });
+  it('publications footnote is absent while no journal has metrics', async () => {
+    const { journals } = await import('../src/data');
+    const { hasMetrics } = await import('../src/lib/journals');
+    if (journals.some((j) => hasMetrics(j))) return;
+    const { default: pt } = await import('../src/i18n/pt.json');
+    expect(readFileSync('dist/pt/publicacoes/index.html', 'utf8')).not.toContain((pt as any).pub.footnote.slice(0, 30));
+  });
   it('contains no private data', () => {
     const files: string[] = [];
     const walk = (d: string) => {
@@ -38,10 +46,11 @@ dist('built output (requires a prior npm run build)', () => {
       }
     };
     walk('dist');
-    const bad = /98546801|@ufpe\.br|@uc\.cl|@uol\.com\.br/;
+    const bad = /@ufpe\.br|@uc\.cl|@uol\.com\.br/;
     for (const f of files) {
       const text = readFileSync(f, 'utf8');
       expect(bad.test(text), f).toBe(false);
+      if (f.endsWith('.html')) expect(hasPhoneLike(visibleText(text)), f).toBe(false);
       const emails = text.match(/[\w.+-]+@[\w-]+\.[\w.-]+/g) ?? [];
       for (const e of emails) {
         if (/\.(png|jpe?g|svg|webp|woff2?)$/i.test(e)) continue; // e.g. image@2x.png

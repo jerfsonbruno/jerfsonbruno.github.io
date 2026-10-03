@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { publications, journals } from '../src/data';
-import { findJournal, formatSjr, hasMetrics } from '../src/lib/journals';
+import { findJournal, formatSjr, hasMetrics, anyMetrics } from '../src/lib/journals';
 
 describe('journal helpers', () => {
   const js = [{ id: 'x', title: 'X', issns: ['1061-8600', '1537-2715'] }];
@@ -41,5 +41,17 @@ describe('journal data', () => {
       if (j.qualis) for (const k of ['value', 'quadrennium', 'source'] as const) expect(j.qualis[k]).toBeTruthy();
       if (j.jcr) { expect(j.jcr.value).toBeGreaterThan(0); expect(j.jcr.year).toBeGreaterThan(2000); expect(j.jcr.source).toBeTruthy(); }
     }
+  });
+});
+
+describe('anyMetrics', () => {
+  const js = [{ id: 'x', title: 'X', issns: ['1061-8600'] }, { id: 'y', title: 'Y', issns: ['1026-597X'], qualis: { value: 'A1', quadrennium: '2017-2020' } }] as any;
+  it('is false without metrics, true with', () => {
+    expect(anyMetrics(js, [{ type: 'article', issn: '1061-8600' }])).toBe(false);
+    expect(anyMetrics(js, [{ type: 'article', issn: '1026-597X' }])).toBe(true);
+    expect(anyMetrics(js, [{ type: 'chapter', issn: '1026-597X' }])).toBe(false);
+  });
+  it('current data: footnote hidden iff no metrics', () => {
+    if (!journals.some((j) => hasMetrics(j))) expect(anyMetrics(journals, publications)).toBe(false);
   });
 });

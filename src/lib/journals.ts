@@ -14,3 +14,8 @@ export function formatSjr(s: Sjr): string {
 export function hasMetrics(j?: Journal): boolean {
   return !!j && !!(j.sjr || j.qualis || j.jcr);
 }
+
+/** True if any journal of the listed article-type pubs has SJR/Qualis/JCR. */
+export function anyMetrics(journals: Journal[], pubs: { type: string; issn?: string }[]): boolean {
+  return pubs.some((p) => (p.type === 'article' || p.type === 'accepted') && !!p.issn && hasMetrics(findJournal(journals, p.issn)));
+}

@@ -1,3 +1,4 @@
+import { hasPhoneLike } from './helpers/privacy';
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { publications, talks, committees, projects, positions, education, awards, work, service } from '../src/data';
@@ -10,7 +11,7 @@ describe('data privacy', () => {
   for (const f of files) {
     const raw = readFileSync(new URL(f, dir), 'utf8');
     it(`${f} has no phone, referee or foreign e-mails`, () => {
-      expect(raw).not.toContain('98546801');
+      expect(hasPhoneLike(raw), f).toBe(false);
       for (const d of ['@ufpe.br', '@uc.cl', '@uol.com.br', '@ufcg.edu.br']) expect(raw).not.toContain(d);
       const emails = raw.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g) ?? [];
       for (const e of emails) expect(e).toBe('jerfson35@gmail.com');
