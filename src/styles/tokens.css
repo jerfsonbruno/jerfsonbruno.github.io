@@ -1,0 +1,57 @@
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bg: #0e0f11;
+  --bg2: #17191c;
+  --ink: #f2f0eb;
+  --mute: #9a9ea6;
+  --line: #2a2d32;
+  --acc-research: #6ea8fe;
+  --acc-blog: #6ea8fe;
+  --acc-book: #6ea8fe;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #f4f3f0;
+    --bg2: #ffffff;
+    --ink: #16171a;
+    --mute: #5d6168;
+    --line: #dcdad4;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light'] {
+  --bg: #f4f3f0;
+  --bg2: #ffffff;
+  --ink: #16171a;
+  --mute: #5d6168;
+  --line: #dcdad4;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0e0f11;
+  --bg2: #17191c;
+  --ink: #f2f0eb;
+  --mute: #9a9ea6;
+  --line: #2a2d32;
+  color-scheme: dark;
+}
