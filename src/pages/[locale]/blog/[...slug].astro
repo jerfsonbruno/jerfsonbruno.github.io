@@ -23,6 +23,7 @@ const { locale, entry, fallback, alternates, doc } = Astro.props;
 const { Content } = await render(doc);
 ---
 <Post title={entry.title} summary={entry.summary} locale={locale} date={entry.date} tags={entry.tags}
-  minutes={readingMinutes(entry.body)} fallback={fallback} alternates={alternates}>
+  minutes={readingMinutes(entry.body)} fallback={fallback} alternates={alternates}
+  canonicalPath={localePath(entry.lang, `blog/${entry.id}`)}>
   <Content />
 </Post>

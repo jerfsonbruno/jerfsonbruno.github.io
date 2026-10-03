@@ -16,11 +16,14 @@ interface Props {
   ogType?: 'website' | 'article';
   /** Language-neutral chrome (brand + language links only); used by the 404, whose language is unknown at build time. */
   minimal?: boolean;
+  /** Absolute-or-site-relative canonical override (PT-only fallback pages point at the PT original). */
+  canonicalPath?: string;
+  noindex?: boolean;
 }
-const { title, description, locale, alternates = true, canonical = true, ogType = 'website', minimal = false } = Astro.props;
+const { title, description, locale, alternates = true, canonical = true, ogType = 'website', minimal = false, canonicalPath, noindex = false } = Astro.props;
 const OG_LOCALE: Record<Locale, string> = { pt: 'pt_BR', en: 'en_US', es: 'es_ES' };
 const abs = (path: string) => new URL(path, Astro.site ?? Astro.url).href;
-const url = abs(Astro.url.pathname);
+const url = abs(canonicalPath ?? Astro.url.pathname);
 // The 404 page has no per-locale counterpart: language switches go to the home pages.
 const navPath = /^\/404\/?$/.test(Astro.url.pathname) ? '/' : Astro.url.pathname;
 ---
@@ -32,6 +35,7 @@ const navPath = /^\/404\/?$/.test(Astro.url.pathname) ? '/' : Astro.url.pathname
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     {canonical && <link rel="canonical" href={url} />}
     {alternates && LOCALES.map((l) => <link rel="alternate" hreflang={l} href={abs(switchLocalePath(Astro.url.pathname, l))} />)}
     {alternates && <link rel="alternate" hreflang="x-default" href={abs(switchLocalePath(Astro.url.pathname, 'pt'))} />}

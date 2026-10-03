@@ -7,10 +7,13 @@ interface Props {
   title: string; summary?: string; locale: Locale; date?: Date; tags?: string[];
   minutes: number; fallback: boolean; alternates?: { lang: Locale; href: string }[];
   backHref?: string; backLabel?: string; kicker?: string; accent?: 'blog' | 'book';
+  /** Path of the original-language page; used as canonical when `fallback` is true. */
+  canonicalPath?: string;
 }
-const { title, summary, locale, date, tags = [], minutes, fallback, alternates = [], backHref, backLabel, kicker, accent = 'blog' } = Astro.props;
+const { title, summary, locale, date, tags = [], minutes, fallback, alternates = [], backHref, backLabel, kicker, accent = 'blog', canonicalPath } = Astro.props;
 ---
-<Base title={`${title} · Jerfson Bruno`} description={summary} locale={locale} alternates={false} ogType="article">
+<Base title={`${title} · Jerfson Bruno`} description={summary} locale={locale} alternates={false} ogType="article"
+  canonicalPath={fallback ? canonicalPath : undefined} noindex={fallback}>
   {alternates.map((a) => <link slot="head" rel="alternate" hreflang={a.lang} href={a.href} />)}
   <article class={`wrap post ${accent}`}>
     <p class="back"><a href={backHref ?? localePath(locale, 'blog')}>{backLabel ?? t(locale, 'blog.back')}</a></p>

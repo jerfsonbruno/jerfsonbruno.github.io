@@ -26,7 +26,7 @@ const { locale, entry, fallback, alternates, doc, prev, next } = Astro.props;
 const { Content } = await render(doc);
 ---
 <Post title={entry.title} summary={entry.summary} locale={locale} minutes={readingMinutes(entry.body)} fallback={fallback}
-  alternates={alternates} backHref={localePath(locale, 'livro')} backLabel={t(locale, 'book.back')}
+  alternates={alternates} canonicalPath={localePath(entry.lang, `livro/${entry.id}`)} backHref={localePath(locale, 'livro')} backLabel={t(locale, 'book.back')}
   kicker={`${t(locale, 'book.chapter')} ${entry.chapter}`} accent="book">
   <Content />
   <nav class="pn" aria-label={t(locale, 'book.chapters')}>
