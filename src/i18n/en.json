@@ -34,7 +34,7 @@
     "h1a": "Hi, I'm ",
     "h1b": "Jerfson",
     "h1c": ".",
-    "lead": "Statistician and professor at the University of Pernambuco (Caruaru Campus). I research influence diagnostics and statistical visualization for spatially dependent data, and I use AI and machine learning in statistics. Here I share research, R tutorials and the ideas behind my next book.",
+    "lead": "Statistician and professor at the University of Pernambuco (Caruaru Campus). I research influence diagnostics and statistical visualization for spatially dependent data, and I use AI and machine learning in statistics. Here I share research and R tutorials.",
     "typed": [
       "Spatial statistics",
       "Visualization and influence diagnostics",
@@ -59,17 +59,15 @@
     },
     "highlight": "1st place, Master's Thesis Contest, RBras (2023)",
     "research": {
-      "kicker": "Research",
-      "title": "Where I spend most of my time",
-      "sub": "The research lines I work on.",
+      "title": "Research",
       "area": "Area",
       "a1": {
         "title": "Spatial statistics",
-        "text": "Influence diagnostics and statistical visualization for spatially correlated data."
+        "text": "Geospatial patterns, spatial correlation and influence diagnostics for spatially dependent data."
       },
       "a2": {
         "title": "Statistical shape analysis",
-        "text": "Statistical shape analysis and unsupervised classification."
+        "text": "Adapting cluster analysis, influence measures and other procedures to non-Euclidean spaces."
       },
       "a3": {
         "title": "AI and machine learning in statistics",
@@ -91,6 +89,9 @@
       "cta": "Meet the book →",
       "cover": "Book · in progress",
       "coverTitle": "Working title"
+    },
+    "publications": {
+      "kicker": "Publications"
     }
   },
   "pub": {
@@ -128,7 +129,40 @@
     "lines": "Research lines",
     "projects": "Research projects",
     "fundedBy": "Funding",
-    "empty": "No projects yet."
+    "empty": "No projects yet.",
+    "line1": {
+      "title": "Spatial Statistics",
+      "text": "Spatial statistics aims to analyze geospatial patterns and identify spatial correlations in data. It is used to understand how phenomena vary across space, detect clusters, analyze spatial autocorrelation and support decisions in areas such as urban planning, geography, ecology and epidemiology. It helps reveal the geographic distribution of the data and the influence of location on statistical patterns."
+    },
+    "line2": {
+      "title": "Statistical Shape Analysis",
+      "text": "Photos of objects can be turned into unit vectors on the complex sphere. Usual statistical procedures, such as confidence regions and hypothesis tests, can be applied to these vectors. The space of these vectors is non-Euclidean, so multivariate analysis methods have to be adapted to this setting. The goal of this line is to adapt procedures such as cluster analysis, influence measures and others to non-Euclidean spaces."
+    },
+    "line3": {
+      "title": "AI and machine learning in statistics",
+      "text": "Machine learning combined with statistical modeling."
+    },
+    "coordinator": "Coordinator",
+    "status": {
+      "ongoing": "Ongoing",
+      "finished": "Finished"
+    },
+    "team": "Team",
+    "groups": "Research groups",
+    "students": {
+      "undergrad": {
+        "one": "undergraduate student",
+        "other": "undergraduate students"
+      },
+      "masters": {
+        "one": "master's student",
+        "other": "master's students"
+      },
+      "phd": {
+        "one": "PhD student",
+        "other": "PhD students"
+      }
+    }
   },
   "teaching": {
     "title": "Teaching",

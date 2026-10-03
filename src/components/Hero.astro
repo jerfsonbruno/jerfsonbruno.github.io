@@ -3,6 +3,8 @@ import { t, localePath, type Locale } from '../i18n';
 import DensityCurves from './DensityCurves.astro';
 import CvButton from './CvButton.astro';
 import StatStrip from './StatStrip.astro';
+import { book } from '../data';
+import { isBookVisible } from '../lib/visibility';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const phrases = [0, 1, 2, 3].map((i) => t(locale, `home.typed.${i}`));
@@ -17,9 +19,10 @@ const chips = [0, 1, 2].map((i) => t(locale, `home.chips.${i}`));
       <p class="lead">{t(locale, 'home.lead')}</p>
       <div class="type" data-phrases={JSON.stringify(phrases)}><span aria-hidden="true">&gt; </span><span class="txt">{phrases[0]}</span><i aria-hidden="true"></i></div>
       <ul class="facts">{chips.map((c) => <li>{c}</li>)}</ul>
+      <p class="award"><span aria-hidden="true">★</span> {t(locale, 'home.highlight')}</p>
       <div class="cta">
         <a class="btn p" href={localePath(locale, 'blog')}>{t(locale, 'home.cta.blog')}</a>
-        <a class="btn s" href={localePath(locale, 'livro')}>{t(locale, 'home.cta.book')}</a>
+        {isBookVisible(book) && <a class="btn s" href={localePath(locale, 'livro')}>{t(locale, 'home.cta.book')}</a>}
         <a class="btn s" href={localePath(locale, 'sobre')}>{t(locale, 'home.cta.about')}</a>
         <CvButton locale={locale} />
       </div>
@@ -43,6 +46,8 @@ const chips = [0, 1, 2].map((i) => t(locale, `home.chips.${i}`));
   @keyframes bl { 50% { opacity: 0; } }
   .facts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .facts li { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; font-size: 13px; color: var(--mute); }
+  .award { margin-top: 10px; font-size: 13px; color: var(--mute); }
+  .award span { color: var(--acc-research); }
   .cta { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
   .btn { padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; display: inline-block; transition: transform 0.15s; }
   .btn:hover { transform: translateY(-2px); }

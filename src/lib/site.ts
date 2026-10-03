@@ -1,4 +1,4 @@
-export const LATTES_URL = ''; // the author will supply the real Lattes URL
+export const LATTES_URL = 'https://lattes.cnpq.br/8620522198353132';
 
 export const SITE = {
   name: 'Jerfson Bruno',

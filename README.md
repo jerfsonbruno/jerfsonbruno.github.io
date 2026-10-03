@@ -62,6 +62,8 @@ summary: "Resumo curto."
 ---
 ```
 
+O livro está escondido por enquanto (`visible: false` em `src/data/book.yaml`): não há menu, seção na home, rotas `/livro/` nem entradas no sitemap. Para mostrá-lo de novo, troque para `visible: true`.
+
 O número total de capítulos (barra de progresso) e a newsletter ficam em `src/data/book.yaml`. Para ligar a newsletter, ponha `enabled: true` e a URL do formulário em `action`.
 
 ## Atualizar publicações, projetos e ensino
@@ -71,7 +73,7 @@ Edite os arquivos YAML em `src/data/`: `publications.yaml`, `projects.yaml`, `te
 ## Currículo em PDF e Lattes
 
 - Coloque somente versões públicas em `public/cv/`: `cv_pt_public.pdf`, `cv_en_public.pdf`, `cv_es_public.pdf`. Nunca o original com telefone ou contatos de referências. O botão de download só aparece quando o PDF existe.
-- A URL do Lattes fica em `src/lib/site.ts` (`LATTES_URL`). Enquanto estiver vazia, o link não aparece.
+- A URL do Lattes fica em `src/lib/site.ts` (`LATTES_URL`) e aparece no rodapé e na página Sobre.
 
 ## Publicar (passos do autor)
 

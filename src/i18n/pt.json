@@ -34,7 +34,7 @@
     "h1a": "Olá, eu sou o ",
     "h1b": "Jerfson",
     "h1c": ".",
-    "lead": "Estatístico e professor na Universidade de Pernambuco (Campus Caruaru). Pesquiso diagnóstico de influência e visualização estatística para dados com dependência espacial, e uso IA e aprendizado de máquina em estatística. Aqui compartilho pesquisa, tutoriais em R e as ideias do meu próximo livro.",
+    "lead": "Estatístico e professor na Universidade de Pernambuco (Campus Caruaru). Pesquiso diagnóstico de influência e visualização estatística para dados com dependência espacial, e uso IA e aprendizado de máquina em estatística. Aqui compartilho pesquisa e tutoriais em R.",
     "typed": [
       "Estatística espacial",
       "Visualização e diagnóstico de influência",
@@ -59,17 +59,15 @@
     },
     "highlight": "1º lugar no Concurso de Teses e Dissertações da RBras (2023)",
     "research": {
-      "kicker": "Pesquisa",
-      "title": "Onde eu gasto a maior parte do tempo",
-      "sub": "Linhas de pesquisa em que trabalho.",
+      "title": "Pesquisa",
       "area": "Área",
       "a1": {
         "title": "Estatística espacial",
-        "text": "Diagnóstico de influência e visualização estatística para dados com correlação espacial."
+        "text": "Padrões geoespaciais, correlação espacial e diagnóstico de influência em dados com dependência espacial."
       },
       "a2": {
         "title": "Análise estatística de formas",
-        "text": "Análise estatística de formas e classificação não supervisionada."
+        "text": "Adaptação de análise de agrupamento, medidas de influência e outros procedimentos a espaços não euclidianos."
       },
       "a3": {
         "title": "IA e aprendizado de máquina em estatística",
@@ -91,6 +89,9 @@
       "cta": "Conhecer o livro →",
       "cover": "Livro · em construção",
       "coverTitle": "Título provisório"
+    },
+    "publications": {
+      "kicker": "Publicações"
     }
   },
   "pub": {
@@ -128,7 +129,40 @@
     "lines": "Linhas de pesquisa",
     "projects": "Projetos de pesquisa",
     "fundedBy": "Financiamento",
-    "empty": "Nenhum projeto cadastrado."
+    "empty": "Nenhum projeto cadastrado.",
+    "line1": {
+      "title": "Estatística Espacial",
+      "text": "A estatística espacial tem como objetivo analisar padrões geoespaciais e identificar correlações espaciais entre dados. É usada para entender como fenômenos variam no espaço, detectar agrupamentos (clusters), analisar autocorrelação espacial e apoiar decisões em áreas como planejamento urbano, geografia, ecologia e epidemiologia. Ajuda a revelar a distribuição geográfica dos dados e a influência da localização nos padrões estatísticos."
+    },
+    "line2": {
+      "title": "Análise Estatística de Formas",
+      "text": "Fotos de objetos podem ser transformadas em vetores unitários na esfera complexa. Procedimentos estatísticos usuais, como regiões de confiança e testes de hipóteses, podem ser aplicados a esses vetores. O espaço desses vetores é não euclidiano e, portanto, os métodos de análise multivariada precisam ser adaptados a esse contexto. O objetivo desta linha é adaptar procedimentos como análise de agrupamento, medidas de influência e outros a espaços não euclidianos."
+    },
+    "line3": {
+      "title": "IA e aprendizado de máquina em estatística",
+      "text": "Aprendizado de máquina combinado com modelagem estatística."
+    },
+    "coordinator": "Coordenação",
+    "status": {
+      "ongoing": "Em andamento",
+      "finished": "Concluído"
+    },
+    "team": "Equipe",
+    "groups": "Grupos de pesquisa",
+    "students": {
+      "undergrad": {
+        "one": "graduando",
+        "other": "graduandos"
+      },
+      "masters": {
+        "one": "mestrando",
+        "other": "mestrandos"
+      },
+      "phd": {
+        "one": "doutorando",
+        "other": "doutorandos"
+      }
+    }
   },
   "teaching": {
     "title": "Ensino",

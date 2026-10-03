@@ -34,7 +34,7 @@
     "h1a": "Hola, soy ",
     "h1b": "Jerfson",
     "h1c": ".",
-    "lead": "Estadístico y profesor en la Universidad de Pernambuco (Campus Caruaru). Investigo diagnóstico de influencia y visualización estadística para datos con dependencia espacial, y uso IA y aprendizaje automático en estadística. Aquí comparto investigación, tutoriales en R y las ideas de mi próximo libro.",
+    "lead": "Estadístico y profesor en la Universidad de Pernambuco (Campus Caruaru). Investigo diagnóstico de influencia y visualización estadística para datos con dependencia espacial, y uso IA y aprendizaje automático en estadística. Aquí comparto investigación, tutoriales en R.",
     "typed": [
       "Estadística espacial",
       "Visualización y diagnóstico de influencia",
@@ -59,17 +59,15 @@
     },
     "highlight": "1.er lugar en el Concurso de Tesis de la RBras (2023)",
     "research": {
-      "kicker": "Investigación",
-      "title": "Donde paso la mayor parte del tiempo",
-      "sub": "Las líneas de investigación en las que trabajo.",
+      "title": "Investigación",
       "area": "Área",
       "a1": {
         "title": "Estadística espacial",
-        "text": "Diagnóstico de influencia y visualización estadística para datos con correlación espacial."
+        "text": "Patrones geoespaciales, correlación espacial y diagnóstico de influencia en datos con dependencia espacial."
       },
       "a2": {
         "title": "Análisis estadístico de formas",
-        "text": "Análisis estadístico de formas y clasificación no supervisada."
+        "text": "Adaptación del análisis de conglomerados, las medidas de influencia y otros procedimientos a espacios no euclidianos."
       },
       "a3": {
         "title": "IA y aprendizaje automático en estadística",
@@ -91,6 +89,9 @@
       "cta": "Conocer el libro →",
       "cover": "Libro · en construcción",
       "coverTitle": "Título provisional"
+    },
+    "publications": {
+      "kicker": "Publicaciones"
     }
   },
   "pub": {
@@ -128,7 +129,40 @@
     "lines": "Líneas de investigación",
     "projects": "Proyectos de investigación",
     "fundedBy": "Financiamiento",
-    "empty": "Aún no hay proyectos."
+    "empty": "Aún no hay proyectos.",
+    "line1": {
+      "title": "Estadística Espacial",
+      "text": "La estadística espacial tiene como objetivo analizar patrones geoespaciales e identificar correlaciones espaciales entre datos. Se usa para entender cómo varían los fenómenos en el espacio, detectar agrupamientos (clusters), analizar la autocorrelación espacial y apoyar decisiones en áreas como la planificación urbana, la geografía, la ecología y la epidemiología. Ayuda a revelar la distribución geográfica de los datos y la influencia de la ubicación en los patrones estadísticos."
+    },
+    "line2": {
+      "title": "Análisis Estadístico de Formas",
+      "text": "Las fotos de objetos pueden transformarse en vectores unitarios en la esfera compleja. Los procedimientos estadísticos habituales, como las regiones de confianza y las pruebas de hipótesis, pueden aplicarse a esos vectores. El espacio de estos vectores no es euclidiano y, por lo tanto, los métodos de análisis multivariado deben adaptarse a este contexto. El objetivo de esta línea es adaptar procedimientos como el análisis de conglomerados, las medidas de influencia y otros a espacios no euclidianos."
+    },
+    "line3": {
+      "title": "IA y aprendizaje automático en estadística",
+      "text": "Aprendizaje automático combinado con modelado estadístico."
+    },
+    "coordinator": "Coordinación",
+    "status": {
+      "ongoing": "En curso",
+      "finished": "Concluido"
+    },
+    "team": "Equipo",
+    "groups": "Grupos de investigación",
+    "students": {
+      "undergrad": {
+        "one": "estudiante de grado",
+        "other": "estudiantes de grado"
+      },
+      "masters": {
+        "one": "estudiante de maestría",
+        "other": "estudiantes de maestría"
+      },
+      "phd": {
+        "one": "estudiante de doctorado",
+        "other": "estudiantes de doctorado"
+      }
+    }
   },
   "teaching": {
     "title": "Docencia",

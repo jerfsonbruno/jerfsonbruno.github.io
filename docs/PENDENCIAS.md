@@ -6,8 +6,7 @@ Coisas que só você pode fazer ou decidir. Nada aqui impede o site de funcionar
 
 - [ ] **Currículo público.** O `cv_en.pdf` original tem seu telefone e os e-mails das referências, então ele **não** foi copiado para o site. Gere uma versão sem telefone e sem a seção *References* e salve em `public/cv/cv_en_public.pdf` (também `cv_pt_public.pdf` e `cv_es_public.pdf`, se quiser). Enquanto não houver arquivo, o botão "Baixar currículo" fica escondido.
 - [ ] **Foto real.** A foto atual (`public/img/avatar.png`) é o avatar do site antigo.
-- [ ] **Lattes.** Preencher `LATTES_URL` em `src/lib/site.ts` (hoje o link fica oculto).
-- [ ] **Livro.** Título e número de capítulos em `src/data/book.yaml` (hoje "Título provisório", 10). Trocar ou apagar os capítulos de exemplo em `src/content/livro/` (`01-introducao.md`, `02-conceitos.md`).
+- [ ] **Livro (escondido por enquanto).** Para mostrar o livro de novo (menu, home, rotas `/livro/` e sitemap), troque `visible: false` por `visible: true` em `src/data/book.yaml`. Antes disso, defina o título e número de capítulos em `src/data/book.yaml` (hoje "Título provisório", 10). Trocar ou apagar os capítulos de exemplo em `src/content/livro/` (`01-introducao.md`, `02-conceitos.md`).
 - [ ] **Revisar os textos em inglês e espanhol** (home, páginas fixas e descrições do currículo). Foram escritos por IA a partir do português e do currículo.
 
 ## Dados do currículo que ficaram de fora

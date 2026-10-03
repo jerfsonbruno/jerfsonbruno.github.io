@@ -15,17 +15,12 @@ const items = [
   {items.map((i) => (
     <div class="stat"><b data-n={i.n}>{i.n}</b><span>{i.label}</span></div>
   ))}
-  <div class="stat hl"><b aria-hidden="true">★</b><span>{t(locale, 'home.highlight')}</span></div>
 </div>
 <style>
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 40px 0 10px; position: relative; }
   .stat { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
   .stat b { font-family: var(--font-serif); font-size: 34px; font-weight: 600; display: block; line-height: 1.1; }
   .stat span { color: var(--mute); font-size: 13px; }
-  .hl { grid-column: span 2; border-color: var(--acc-research); }
-  .hl b { color: var(--acc-research); font-size: 26px; }
-  .hl span { color: var(--ink); font-size: 14px; }
-  @media (max-width: 420px) { .hl { grid-column: auto; } }
 </style>
 <script>
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

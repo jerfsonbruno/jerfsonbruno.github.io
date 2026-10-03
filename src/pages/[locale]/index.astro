@@ -6,6 +6,9 @@ import { LOCALES, t, localePath, type Locale } from '../../i18n';
 import { listForLocale, readingMinutes } from '../../lib/posts';
 import { formatDate } from '../../lib/date';
 import { getBlogEntries, getBookEntries } from '../../lib/collections';
+import SelectedPubs from '../../components/SelectedPubs.astro';
+import { book } from '../../data';
+import { isBookVisible } from '../../lib/visibility';
 import BookCover from '../../components/BookCover.astro';
 import BookProgress from '../../components/BookProgress.astro';
 import { publishedChapterCount } from '../../lib/book';
@@ -17,17 +20,21 @@ const { locale } = Astro.props as { locale: Locale };
 
 const blog = await getBlogEntries();
 const latest = listForLocale(blog, locale).slice(0, 3);
-const published = publishedChapterCount(await getBookEntries());
+const showBook = isBookVisible(book);
+const published = showBook ? publishedChapterCount(await getBookEntries()) : 0;
 const areas = ['a1', 'a2', 'a3'];
 ---
 <Base title={`Jerfson Bruno`} description={t(locale, 'home.lead')} locale={locale}>
   <div class="wrap">
     <Hero locale={locale} />
 
+    <section id="publicacoes" class="rv">
+      <div class="kicker k-research">{t(locale, 'home.publications.kicker')}</div>
+      <SelectedPubs locale={locale} limit={4} />
+    </section>
+
     <section id="pesquisa" class="rv">
-      <div class="kicker k-research">{t(locale, 'home.research.kicker')}</div>
       <h2>{t(locale, 'home.research.title')}</h2>
-      <p class="sub">{t(locale, 'home.research.sub')}</p>
       <div class="grid">
         {areas.map((a, i) => (
           <Card accent="research" kicker={`${t(locale, 'home.research.area')} 0${i + 1}`}
@@ -55,7 +62,7 @@ const areas = ['a1', 'a2', 'a3'];
       )}
     </section>
 
-    <section id="livro" class="rv">
+    {showBook && <section id="livro" class="rv">
       <div class="book">
         <BookCover locale={locale} size="sm" />
         <div>
@@ -66,7 +73,7 @@ const areas = ['a1', 'a2', 'a3'];
           <a class="btn" href={localePath(locale, 'livro')}>{t(locale, 'home.book.cta')}</a>
         </div>
       </div>
-    </section>
+    </section>}
   </div>
 </Base>
 
