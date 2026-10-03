@@ -24,6 +24,7 @@
   --acc-research: #ffb547;
   --acc-blog: #6ea8fe;
   --acc-book: #ff7a8a;
+  --on-accent: #1a1200;
   color-scheme: dark;
 }
 
@@ -37,6 +38,7 @@
     --acc-research: #c46a00;
     --acc-blog: #2f6fd0;
     --acc-book: #d23a55;
+    --on-accent: #1a1200;
     color-scheme: light;
   }
 }
@@ -50,6 +52,7 @@
   --acc-research: #c46a00;
   --acc-blog: #2f6fd0;
   --acc-book: #d23a55;
+  --on-accent: #1a1200;
   color-scheme: light;
 }
 
@@ -62,5 +65,6 @@
   --acc-research: #ffb547;
   --acc-blog: #6ea8fe;
   --acc-book: #ff7a8a;
+  --on-accent: #1a1200;
   color-scheme: dark;
 }

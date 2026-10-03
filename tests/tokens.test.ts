@@ -15,4 +15,12 @@ describe('design tokens', () => {
     expect(get('acc-book')).toBe('#ff7a8a');
     expect(new Set([get('acc-research'), get('acc-blog'), get('acc-book')]).size).toBe(3);
   });
+  it('defines --on-accent in every theme block (4.5:1 on amber)', () => {
+    expect(css.match(/--on-accent:\s*#1a1200/g)?.length).toBe(4);
+  });
+  it('Hero uses no blue accent and no hard-coded on-accent colour', () => {
+    const hero = readFileSync('src/components/Hero.astro', 'utf8');
+    expect(hero).not.toContain('--acc-blog');
+    expect(hero.toLowerCase()).not.toContain('#1a1200');
+  });
 });
