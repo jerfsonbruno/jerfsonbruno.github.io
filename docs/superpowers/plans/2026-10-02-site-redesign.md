@@ -280,3 +280,15 @@
 - **Spec coverage:** páginas (Tasks 6–9), idiomas e fallback (3, 4, 8), paleta (2), currículo (11), privacidade (7, 11), migração e redirects (10), deploy (12), verificação (12). Sem "Na mídia" nem newsletter ativa, conforme o fora de escopo.
 - **Consistência de tipos:** `Locale`, `Listed`, `Entry`, `Pub`/`Talk`/`Committee` são definidos uma vez (Tasks 3, 4, 6) e referenciados pelas demais. `cvFor`, `bookProgress`, `computeStats`, `formatCitation` têm uma única definição cada.
 - **Pontos que dependem do autor:** foto real (Task 6 usa provisória), `cv_en_public.pdf` (Task 11), título do livro (Task 9), revisão EN/ES (Tasks 6–7), repositório remoto e Pages (Task 12).
+
+---
+
+### Task 13 (added during execution): Polimento pós-revisão
+
+Itens recolhidos pelas revisões das Tasks 1-12 e pelo controlador, todos pequenos e sem mudar o design aprovado:
+1. Mostrar as apresentações em congressos (talks `oral`/`poster`) na página Publicações (seção "Apresentações em congressos"), já que a home as conta.
+2. Datas e períodos do currículo localizados (hoje "Aug/2026", "May/2026–Aug/2026", "Jun–Dec/2019" ficam em inglês em PT/ES).
+3. Feed RSS do blog (`/pt/rss.xml`, `/en/rss.xml`, `/es/rss.xml` ou um único `/rss.xml`) com `@astrojs/rss`, `<link rel="alternate" type="application/rss+xml">` no head e redirecionamento dos feeds antigos `/index.xml` e `/posts/index.xml`.
+4. Menu da 404 no idioma da URL (ou links neutros).
+5. Resumo do post `visualizacao-de-dados-ggplot2` (começa com "- ").
+6. Workflow: rodar `npm run build` antes de `npm test` para o teste de dist contar.
