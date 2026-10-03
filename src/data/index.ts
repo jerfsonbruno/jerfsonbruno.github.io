@@ -10,8 +10,9 @@ import workRaw from './work.yaml';
 import awardsRaw from './awards.yaml';
 import educationRaw from './education.yaml';
 import serviceRaw from './service.yaml';
-import type { Project, Position, Education, Award, WorkEntry, Service, Book } from './types';
+import type { Project, Position, Education, Award, WorkEntry, Service, Book, Group } from './types';
 import bookRaw from './book.yaml';
+import groupsRaw from './groups.yaml';
 
 export const projects: Project[] = projectsRaw as Project[];
 export const positions: Position[] = (teaching as { positions: Position[] }).positions;
@@ -23,3 +24,4 @@ export const book: Book = bookRaw as Book;
 import journalsRaw from './journals.yaml';
 import type { Journal } from './types';
 export const journals: Journal[] = journalsRaw as Journal[];
+export const groups: Group[] = (groupsRaw ?? []) as Group[];

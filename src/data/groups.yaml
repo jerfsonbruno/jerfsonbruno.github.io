@@ -1,0 +1,8 @@
+# Research groups. Leave as [] to hide the section on the research page.
+# Each entry:
+#   name: {pt, en, es}        group name
+#   institution: string
+#   role: {pt, en, es}        e.g. member / leader
+#   url: optional link
+#   leader: optional name
+[]

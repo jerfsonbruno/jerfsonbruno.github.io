@@ -1,15 +1,37 @@
-- title: {pt: 'Diagnóstico de influência e ferramentas visuais para dados com correlação espacial', en: 'Influence diagnostics and visual tools for spatially correlated data', es: 'Diagnóstico de influencia y herramientas visuales para datos con correlación espacial'}
+- title: {pt: 'Ferramentas gráficas para identificar observações influentes em dados espacialmente correlacionados', en: 'Graphical tools for identifying influential observations in spatially correlated data', es: 'Herramientas gráficas para identificar observaciones influyentes en datos espacialmente correlacionados'}
   institution: Federal University of Pernambuco
   period: 2023–present
+  status: ongoing
+  startYear: 2023
   funding: CNPq (Universal)
+  support: {pt: Bolsa, en: Scholarship, es: Beca}
+  coordinator: Fernanda De Bastiani
   role: {pt: 'Membro da equipe', en: 'Team member', es: 'Miembro del equipo'}
-- title: {pt: 'Ferramentas gráficas para identificar observações influentes em dados com correlação espacial', en: 'Graphical tools for identifying influential observations in spatially correlated data', es: 'Herramientas gráficas para identificar observaciones influyentes en datos con correlación espacial'}
+  students: {masters: 1, phd: 2}
+  # Names below are other people's; they are shown only when showTeam is true.
+  showTeam: false
+  team: [Fernanda De Bastiani, Manuel Galea, Marcelo dos Santos, Isabel Soares Diniz de Oliveira, Miguel Ángel Uribe Opazo, Marc Genton, Camila Ferreira da Silva]
+- title: {pt: 'Diagnósticos de influência e ferramentas visuais para dados espacialmente correlacionados', en: 'Influence diagnostics and visual tools for spatially correlated data', es: 'Diagnósticos de influencia y herramientas visuales para datos espacialmente correlacionados'}
   institution: Federal University of Pernambuco
   period: 2023–present
-  funding: CNPq (scholarship)
+  status: ongoing
+  startYear: 2023
+  funding: CNPq
+  support: {pt: Auxílio financeiro, en: Research grant, es: Auxilio financiero}
+  coordinator: Fernanda De Bastiani
   role: {pt: 'Membro da equipe', en: 'Team member', es: 'Miembro del equipo'}
-- title: {pt: 'Gráficos para identificar observações influentes em dados com correlação espacial', en: 'Graphics for identifying influential observations in spatially correlated data', es: 'Gráficos para identificar observaciones influyentes en datos con correlación espacial'}
+  students: {undergrad: 1, masters: 1, phd: 4}
+  showTeam: false
+  team: [Getúlio José Amorim do Amaral, Fernanda De Bastiani, Manuel Galea, Marcelo dos Santos, Isabel Soares Diniz de Oliveira, Miguel Ángel Uribe Opazo, Camila Ferreira da Silva, Alisson de Lima Brito, Daniel Matos de Carvalho, Dimitrius Mikis Stasinopoulos, Luis Gonzaga Pinheiro Felix, Jose Lucas da Silva Melo, Cristiano Ferraz, Luciana Pagliosa Carvalho Guedes]
+- title: {pt: 'Gráficos para identificação de observações influentes em dados espacialmente correlacionados', en: 'Graphics for identifying influential observations in spatially correlated data', es: 'Gráficos para identificar observaciones influyentes en datos espacialmente correlacionados'}
   institution: Federal University of Pernambuco
   period: 2022–present
-  funding: FACEPE (scholarship)
+  status: ongoing
+  startYear: 2022
+  funding: FACEPE
+  support: {pt: Bolsa, en: Scholarship, es: Beca}
+  coordinator: Fernanda De Bastiani
   role: {pt: 'Membro da equipe', en: 'Team member', es: 'Miembro del equipo'}
+  students: {phd: 1}
+  showTeam: false
+  team: [Fernanda De Bastiani]

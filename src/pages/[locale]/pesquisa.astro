@@ -8,8 +8,10 @@ export function getStaticPaths() {
 }
 const { locale } = Astro.props as { locale: Locale };
 import Card from '../../components/Card.astro';
-import { projects } from '../../data';
-const areas = ['a1', 'a2', 'a3'];
+import { projects, groups } from '../../data';
+import { visibleTeam, visibleGroups, studentCounts } from '../../lib/research';
+const lines = ['line1', 'line2', 'line3'];
+const shownGroups = visibleGroups(groups);
 ---
 <Base title={`${t(locale, 'research.title')} · Jerfson Bruno`} description={t(locale, 'research.lead')} locale={locale}>
   <div class="wrap page">
@@ -18,9 +20,9 @@ const areas = ['a1', 'a2', 'a3'];
     <section>
       <h2>{t(locale, 'research.lines')}</h2>
       <div class="grid">
-        {areas.map((a, i) => (
+        {lines.map((a, i) => (
           <Card accent="research" kicker={`${t(locale, 'home.research.area')} 0${i + 1}`}
-            title={t(locale, `home.research.${a}.title`)} text={t(locale, `home.research.${a}.text`)} />
+            title={t(locale, `research.${a}.title`)} text={t(locale, `research.${a}.text`)} />
         ))}
       </div>
     </section>
@@ -31,12 +33,33 @@ const areas = ['a1', 'a2', 'a3'];
           {projects.map((p) => (
             <li class="row">
               <b>{p.title[locale]}</b>
-              <span class="meta">{p.institution} · {formatPeriod(p.period, locale)}</span>
-              <span class="meta">{p.role[locale]}{p.funding ? ` · ${t(locale, 'research.fundedBy')}: ${p.funding}` : ''}</span>
+              <span class="meta">{t(locale, 'research.coordinator')}: {p.coordinator}</span>
+              <span class="meta">{p.funding ? `${p.funding} · ` : ''}{p.support[locale]} · {formatPeriod(p.period, locale)} · <span class={`chip ${p.status}`}>{t(locale, `research.status.${p.status}`)}</span></span>
+              {studentCounts(p.students).length > 0 && (
+                <span class="meta">{studentCounts(p.students).map(([lv, n]) => `${n} ${t(locale, `research.students.${lv}.${n === 1 ? 'one' : 'other'}`)}`).join(', ')}</span>
+              )}
+              {visibleTeam(p).length > 0 && <span class="meta">{t(locale, 'research.team')}: {visibleTeam(p).join(', ')}</span>}
             </li>
           ))}
         </ul>
       )}
     </section>
+    {shownGroups.length > 0 && (
+      <section>
+        <h2>{t(locale, 'research.groups')}</h2>
+        <ul class="rows">
+          {shownGroups.map((g) => (
+            <li class="row">
+              <b>{g.url ? <a href={g.url} rel="noopener">{g.name[locale]}</a> : g.name[locale]}</b>
+              <span class="meta">{g.institution} · {g.role[locale]}{g.leader ? ` · ${g.leader}` : ''}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
   </div>
 </Base>
+<style>
+  .chip { border: 1px solid var(--line); border-radius: 99px; padding: 0 8px; font-size: 12px; color: var(--ink); }
+  .chip.ongoing { border-color: var(--acc-research); }
+</style>
