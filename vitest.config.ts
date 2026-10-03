@@ -1,2 +1,3 @@
 import { defineConfig } from 'vitest/config';
-export default defineConfig({ test: { include: ['tests/**/*.test.ts'] } });
+import yaml from '@rollup/plugin-yaml';
+export default defineConfig({ plugins: [yaml()], test: { include: ['tests/**/*.test.ts'] } });

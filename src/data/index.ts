@@ -5,3 +5,16 @@ import type { Pub, Talk, Committee } from './types';
 export const publications: Pub[] = pubs as Pub[];
 export const talks: Talk[] = (teaching as { talks: Talk[] }).talks;
 export const committees: Committee[] = (teaching as { committees: Committee[] }).committees;
+import projectsRaw from './projects.yaml';
+import workRaw from './work.yaml';
+import awardsRaw from './awards.yaml';
+import educationRaw from './education.yaml';
+import serviceRaw from './service.yaml';
+import type { Project, Position, Education, Award, WorkEntry, Service } from './types';
+
+export const projects: Project[] = projectsRaw as Project[];
+export const positions: Position[] = (teaching as { positions: Position[] }).positions;
+export const work: WorkEntry[] = workRaw as WorkEntry[];
+export const awards: Award[] = awardsRaw as Award[];
+export const education: Education[] = educationRaw as Education[];
+export const service: Service[] = serviceRaw as Service[];

@@ -8,3 +8,12 @@ export interface Talk {
   kind: 'oral' | 'poster' | 'keynote' | 'course';
 }
 export interface Committee { course: string; institution: string; year: number; title: string }
+
+import type { Locale } from '../i18n';
+export type L10n = Record<Locale, string>;
+export interface Project { title: L10n; institution: string; period: string; funding?: string; role: L10n }
+export interface Position { institution: string; role: L10n; period: string; place: string; note?: L10n }
+export interface Education { institution: string; degree: L10n; period: string; place: string; thesis?: string; note?: L10n }
+export interface Award { title: L10n; org: string; year: number; note?: L10n }
+export interface WorkEntry { org: string; role: L10n; place: string; period: string; description: L10n }
+export interface Service { role: L10n; org: string; period: string; note?: L10n }

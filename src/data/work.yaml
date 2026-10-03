@@ -1,0 +1,55 @@
+- org: OpinData
+  place: Macaparana/PE
+  period: '2025'
+  role: {pt: 'Estatístico e fundador', en: 'Statistician and Founder', es: 'Estadístico y fundador'}
+  description: {pt: 'Fundador e estatístico responsável pelo instituto. Análise e ponderação de dados, relatórios em RMarkdown, registro de pesquisas eleitorais no TSE, apoio a defesas jurídicas e planejamento estratégico de pesquisas.', en: 'Founder and lead statistician of the institute. Data analysis and weighting, RMarkdown reports, registration of polls with the Superior Electoral Court (TSE), support for legal defenses and strategic planning of electoral polls.', es: 'Fundador y estadístico responsable del instituto. Análisis y ponderación de datos, informes en RMarkdown, registro de encuestas en el Tribunal Superior Electoral (TSE), apoyo a defensas jurídicas y planificación estratégica de encuestas electorales.'}
+- org: OpinForm
+  place: Macaparana/PE
+  period: '2025'
+  role: {pt: 'Estatístico e desenvolvedor', en: 'Statistician and Developer', es: 'Estadístico y desarrollador'}
+  description: {pt: 'Proprietário e desenvolvedor do sistema de coleta de dados Opinform, plataforma com questionários personalizados, coleta multicanal (WhatsApp, web e presencial), armazenamento seguro e relatórios automáticos em RMarkdown.', en: 'Owner and developer of the Opinform data collection system, a platform with custom questionnaires, multichannel collection (WhatsApp, web and in person), secure storage and automatic RMarkdown reports.', es: 'Propietario y desarrollador del sistema de recolección de datos Opinform, plataforma con cuestionarios personalizados, recolección multicanal (WhatsApp, web y presencial), almacenamiento seguro e informes automáticos en RMarkdown.'}
+- org: Conecta Pesquisas
+  place: Recife/PE
+  period: '2024'
+  role: {pt: 'Estatístico', en: 'Statistician', es: 'Estadístico'}
+  description: {pt: 'Análise e ponderação de dados, relatórios em RMarkdown, registro de pesquisas eleitorais no TSE, defesas jurídicas e definição de estratégias de pesquisa.', en: 'Data analysis and weighting, RMarkdown reports, registration of electoral polls with the TSE, legal defenses and definition of research strategies.', es: 'Análisis y ponderación de datos, informes en RMarkdown, registro de encuestas electorales en el TSE, defensas jurídicas y definición de estrategias de investigación.'}
+- org: Foco Pesquisas
+  place: Goiânia/GO
+  period: '2024'
+  role: {pt: 'Estatístico', en: 'Statistician', es: 'Estadístico'}
+  description: {pt: 'Análise e ponderação de dados, relatórios em RMarkdown e definição de estratégias de pesquisa.', en: 'Data analysis and weighting, RMarkdown reports and definition of research strategies.', es: 'Análisis y ponderación de datos, informes en RMarkdown y definición de estrategias de investigación.'}
+- org: Foco Bahia
+  place: Salvador/BA
+  period: '2024'
+  role: {pt: 'Estatístico', en: 'Statistician', es: 'Estadístico'}
+  description: {pt: 'Análise e ponderação de dados, relatórios em RMarkdown e definição de estratégias de pesquisa.', en: 'Data analysis and weighting, RMarkdown reports and definition of research strategies.', es: 'Análisis y ponderación de datos, informes en RMarkdown y definición de estrategias de investigación.'}
+- org: Pitagoras
+  place: Mossoró/RN
+  period: '2024'
+  role: {pt: 'Estatístico', en: 'Statistician', es: 'Estadístico'}
+  description: {pt: 'Análise e ponderação de dados, relatórios em RMarkdown, registro de pesquisas eleitorais no TSE, defesas jurídicas e definição de estratégias de pesquisa.', en: 'Data analysis and weighting, RMarkdown reports, registration of electoral polls with the TSE, legal defenses and definition of research strategies.', es: 'Análisis y ponderación de datos, informes en RMarkdown, registro de encuestas electorales en el TSE, defensas jurídicas y definición de estrategias de investigación.'}
+- org: Datatrends
+  place: Recife/PE
+  period: '2023'
+  role: {pt: 'Estatístico', en: 'Statistician', es: 'Estadístico'}
+  description: {pt: 'Análise e ponderação de dados, relatórios em RMarkdown, registro de pesquisas eleitorais no TSE, defesas jurídicas e definição de estratégias de pesquisa.', en: 'Data analysis and weighting, RMarkdown reports, registration of electoral polls with the TSE, legal defenses and definition of research strategies.', es: 'Análisis y ponderación de datos, informes en RMarkdown, registro de encuestas electorales en el TSE, defensas jurídicas y definición de estrategias de investigación.'}
+- org: IBRAPE Pesquisas
+  place: Maceió/AL
+  period: '2022'
+  role: {pt: 'Estatístico', en: 'Statistician', es: 'Estadístico'}
+  description: {pt: 'Análise e ponderação de dados, registro de pesquisas eleitorais no TSE, defesas jurídicas e definição de estratégias de pesquisa.', en: 'Data analysis and weighting, registration of electoral polls with the TSE, legal defenses and definition of research strategies.', es: 'Análisis y ponderación de datos, registro de encuestas electorales en el TSE, defensas jurídicas y definición de estrategias de investigación.'}
+- org: IMAPE Pesquisas
+  place: Conceição/PB
+  period: '2020'
+  role: {pt: 'Estatístico', en: 'Statistician', es: 'Estadístico'}
+  description: {pt: 'Análise e ponderação de dados, registro de pesquisas eleitorais no TSE, defesas jurídicas e definição de estratégias de pesquisa.', en: 'Data analysis and weighting, registration of electoral polls with the TSE, legal defenses and definition of research strategies.', es: 'Análisis y ponderación de datos, registro de encuestas electorales en el TSE, defensas jurídicas y definición de estrategias de investigación.'}
+- org: Metanálise Estatísticas
+  place: Campina Grande/PB
+  period: '2020'
+  role: {pt: 'Estatístico', en: 'Statistician', es: 'Estadístico'}
+  description: {pt: 'Estatístico especializado em metanálise para o cliente TSE-TO, com treinamento, pesquisa aprofundada e análise do cenário eleitoral durante a COVID-19.', en: 'Statistician specialized in meta-analysis for the TSE-TO client, with training, in-depth research and analysis of the electoral scenario during COVID-19.', es: 'Estadístico especializado en metaanálisis para el cliente TSE-TO, con capacitación, investigación profunda y análisis del escenario electoral durante la COVID-19.'}
+- org: Metanálise Estatísticas
+  place: Campina Grande/PB
+  period: Jun–Dec/2019
+  role: {pt: 'Estagiário (cientista de dados)', en: 'Intern (Data Scientist)', es: 'Pasante (científico de datos)'}
+  description: {pt: 'Estágio em projetos para o SEBRAE-RS e o Senado Federal, com grandes bases de dados em R, estruturação de bancos no Excel, modelos estatísticos e relatórios mensais em LaTeX.', en: 'Internship with projects for SEBRAE-RS and the Brazilian Federal Senate, handling large datasets in R, structuring databases in Excel, developing statistical models and monthly reports in LaTeX.', es: 'Pasantía en proyectos para SEBRAE-RS y el Senado Federal, con grandes bases de datos en R, estructuración de bases en Excel, modelos estadísticos e informes mensuales en LaTeX.'}

@@ -1,1 +1,50 @@
-[]
+- type: article
+  year: 2026
+  authors: [Jerfson Bruno do Nascimento Honório, Isabel Soares Diniz de Oliveira, Fernanda De Bastiani, Manuel Galea]
+  title: Visual tools for detecting influential observations in bivariate geostatistical data
+  venue: Austrian Journal of Statistics
+  details: 55, 16–36
+- type: article
+  year: 2026
+  authors: [Jerfson Bruno do Nascimento Honório, Amanda dos Santos Gomes, Jorge Alves de Sousa]
+  title: Performance and agreement between some normality tests under the presence and lack of outliers
+  venue: Revista Colombiana de Estadística
+  details: 49, 275–291
+- type: article
+  year: 2023
+  authors: [Jerfson Bruno do Nascimento Honório, Getúlio José Amorim do Amaral]
+  title: Unsupervised methods for size and shape
+  venue: Communications in Statistics – Simulation and Computation
+  details: 53, 5643–5658
+- type: accepted
+  year: 2026
+  authors: [J. B. N. Honório, F. De Bastiani, M. Galea, M. Á. Uribe Opazo]
+  title: Visualizing Influential Observations in Multivariate Dependent Structures
+  venue: Journal of Computational and Graphical Statistics (accepted)
+- type: chapter
+  year: 2018
+  authors: [Jerfson Bruno do Nascimento Honório, Amanda dos Santos Gomes]
+  title: Abraham de moivre e seus trabalhos de distribuição normal (aproximação normal pela binomial)
+  venue: 'In M. R. Luiz et al. (eds.), III ENECT Encontro de Educação, Ciência e Tecnologia "Inovação Científica ao Alcance de Todos". EDUEPB-Editora da Universidade Estadual da Paraíba, Campina Grande'
+  details: v. 1, 301–305
+- type: full-paper
+  year: 2022
+  authors: [Jerfson Bruno do Nascimento Honório, Getúlio José Amorim do Amaral]
+  title: Uma introdução à análise estatística de forma e classificação não supervisionada no contexto não euclidiano
+  venue: Anais do VII CONAPESC, Campina Grande, Realize Editora
+- type: full-paper
+  year: 2019
+  authors: [Jerfson Bruno do Nascimento Honório, Amanda dos Santos Gomes]
+  title: Desempenho e concordância entre alguns testes de normalidade sob a presença e ausência de outliers
+  venue: Anais do IV CONAPESC, Campina Grande, Realize Editora
+- type: abstract
+  year: 2022
+  authors: [Jerfson Bruno do Nascimento Honório, Getúlio José Amorim do Amaral]
+  title: Novos métodos de agrupamento para formas planas
+  venue: Congresso Nacional de Matemática Aplicada e Computacional (CNMAC). Proceeding Series of the Brazilian Society of Computational and Applied Mathematics, Campinas/SP
+  details: v. 9
+- type: ip
+  year: 2025
+  authors: [Jerfson Bruno do Nascimento Honório, Gileade Kelvin da Silva]
+  title: Opinform – Plataforma Inteligente para Coleta e Análise de Dados de Pesquisa
+  venue: Registered trademark (service mark), INPI, Brazil
