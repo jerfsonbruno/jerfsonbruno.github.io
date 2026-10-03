@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { LOCALES, t, type Locale } from '../../i18n';
 import '../../styles/page.css';
 import { formatPeriod } from '../../lib/period';
+import { localizeName, localizePlace } from '../../lib/names';
 export function getStaticPaths() {
   return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
 }
@@ -51,7 +52,7 @@ const shownGroups = visibleGroups(groups);
           {shownGroups.map((g) => (
             <li class="row">
               <b>{g.url ? <a href={g.url} rel="noopener">{g.name[locale]}</a> : g.name[locale]}</b>
-              <span class="meta">{g.institution} · {g.role[locale]}{g.leader ? ` · ${g.leader}` : ''}</span>
+              <span class="meta">{localizeName(g.institution, locale)} · {g.role[locale]}{g.leader ? ` · ${g.leader}` : ''}</span>
             </li>
           ))}
         </ul>

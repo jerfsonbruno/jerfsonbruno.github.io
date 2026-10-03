@@ -1,0 +1,41 @@
+# Localized names. Keys are the English names used in the other data files.
+# Unmapped names are shown as written (proper names such as "Pontificia Universidad Católica de Chile").
+names:
+  Federal University of Pernambuco:
+    {pt: Universidade Federal de Pernambuco (UFPE), en: Federal University of Pernambuco, es: Universidad Federal de Pernambuco}
+  Federal University of Pernambuco (UFPE):
+    {pt: Universidade Federal de Pernambuco (UFPE), en: Federal University of Pernambuco (UFPE), es: Universidad Federal de Pernambuco (UFPE)}
+  Federal University of Campina Grande:
+    {pt: Universidade Federal de Campina Grande (UFCG), en: Federal University of Campina Grande, es: Universidad Federal de Campina Grande}
+  Federal University of Campina Grande (UFCG):
+    {pt: Universidade Federal de Campina Grande (UFCG), en: Federal University of Campina Grande (UFCG), es: Universidad Federal de Campina Grande (UFCG)}
+  University of Pernambuco:
+    {pt: Universidade de Pernambuco (UPE), en: University of Pernambuco, es: Universidad de Pernambuco}
+  University of Pernambuco (UPE):
+    {pt: Universidade de Pernambuco (UPE), en: University of Pernambuco (UPE), es: Universidad de Pernambuco (UPE)}
+  University of Pernambuco (UPE), Recife:
+    {pt: 'Universidade de Pernambuco (UPE), Recife', en: 'University of Pernambuco (UPE), Recife', es: 'Universidad de Pernambuco (UPE), Recife'}
+  State University of Paraíba (UEPB):
+    {pt: Universidade Estadual da Paraíba (UEPB), en: State University of Paraíba (UEPB), es: Universidad Estatal de Paraíba (UEPB)}
+  Virtual University of the State of São Paulo (UNIVESP):
+    {pt: Universidade Virtual do Estado de São Paulo (UNIVESP), en: Virtual University of the State of São Paulo (UNIVESP), es: Universidad Virtual del Estado de São Paulo (UNIVESP)}
+  Brazilian Region of the International Biometric Society (RBras):
+    {pt: Região Brasileira da Sociedade Internacional de Biometria (RBras), en: Brazilian Region of the International Biometric Society (RBras), es: Región Brasileña de la Sociedad Internacional de Biometría (RBras)}
+  International Conference on Statistical Methods for Analyzing Engineering Data (London, United Kingdom):
+    {pt: 'International Conference on Statistical Methods for Analyzing Engineering Data (Londres, Reino Unido)', en: 'International Conference on Statistical Methods for Analyzing Engineering Data (London, United Kingdom)', es: 'International Conference on Statistical Methods for Analyzing Engineering Data (Londres, Reino Unido)'}
+  'Federal University of Campina Grande (three-day extension course with PET Mathematics and Statistics)':
+    {pt: 'Universidade Federal de Campina Grande (curso de extensão de três dias com o PET Matemática e Estatística)', en: 'Federal University of Campina Grande (three-day extension course with PET Mathematics and Statistics)', es: 'Universidad Federal de Campina Grande (curso de extensión de tres días con el PET Matemática y Estadística)'}
+  B.Sc. in Statistics:
+    {pt: Bacharelado em Estatística, en: B.Sc. in Statistics, es: Licenciatura en Estadística}
+  Mathematics Teaching Degree:
+    {pt: Licenciatura em Matemática, en: Mathematics Teaching Degree, es: Profesorado en Matemática}
+  Data Science:
+    {pt: Ciência de Dados, en: Data Science, es: Ciencia de Datos}
+  'Registered trademark (service mark), INPI, Brazil':
+    {pt: 'Marca registrada (marca de serviço), INPI, Brasil', en: 'Registered trademark (service mark), INPI, Brazil', es: 'Marca registrada (marca de servicio), INPI, Brasil'}
+# Country and city tokens used inside place strings ("Recife, Brazil").
+places:
+  Brazil: {pt: Brasil, en: Brazil, es: Brasil}
+  London: {pt: Londres, en: London, es: Londres}
+  United Kingdom: {pt: Reino Unido, en: United Kingdom, es: Reino Unido}
+  Chile: {pt: Chile, en: Chile, es: Chile}

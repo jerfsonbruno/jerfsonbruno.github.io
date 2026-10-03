@@ -2,7 +2,7 @@
   degree: {pt: 'Doutorado em Estatística', en: 'Ph.D. in Statistics', es: 'Doctorado en Estadística'}
   period: 2022–2026
   place: Recife, Brazil
-  thesis: Graphics for identifying influential observations in spatially correlated data
+  thesis: {pt: 'Gráficos para identificação de observações influentes em dados espacialmente correlacionados', en: 'Graphics for identifying influential observations in spatially correlated data', es: 'Gráficos para identificar observaciones influyentes en datos espacialmente correlacionados'}
   note: {pt: 'Orientadora Fernanda De Bastiani. Bolsista FACEPE.', en: 'Advisor Fernanda De Bastiani. FACEPE scholar.', es: 'Orientadora Fernanda De Bastiani. Becaria FACEPE.'}
 - institution: Pontificia Universidad Católica de Chile
   degree: {pt: 'Doutorado sanduíche', en: 'Sandwich Doctorate', es: 'Doctorado sándwich'}
@@ -13,11 +13,11 @@
   degree: {pt: 'Mestrado em Estatística', en: 'M.Sc. in Statistics', es: 'Maestría en Estadística'}
   period: 2020–2022
   place: Recife, Brazil
-  thesis: Unsupervised classification in the context of size and shape
+  thesis: {pt: 'Classificação não supervisionada no contexto de tamanho e forma', en: 'Unsupervised classification in the context of size and shape', es: 'Clasificación no supervisada en el contexto de tamaño y forma'}
   note: {pt: 'Orientador Getúlio José Amorim do Amaral. Bolsista FACEPE.', en: 'Advisor Getúlio José Amorim do Amaral. FACEPE scholar.', es: 'Orientador Getúlio José Amorim do Amaral. Becario FACEPE.'}
 - institution: Federal University of Campina Grande
   degree: {pt: 'Bacharelado em Estatística', en: 'B.Sc. in Statistics', es: 'Licenciatura en Estadística'}
   period: 2014–2019
   place: Campina Grande, Brazil
-  thesis: A study on autoregressive neural network models AR-NN(p)
+  thesis: {pt: 'Um estudo sobre modelos de redes neurais autorregressivas AR-NN(p)', en: 'A study on autoregressive neural network models AR-NN(p)', es: 'Un estudio sobre modelos de redes neuronales autorregresivas AR-NN(p)'}
   note: {pt: 'Orientadora Amanda Santos Gomes.', en: 'Advisor Amanda Santos Gomes.', es: 'Orientadora Amanda Santos Gomes.'}

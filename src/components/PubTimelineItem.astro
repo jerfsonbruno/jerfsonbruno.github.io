@@ -7,6 +7,7 @@ import { t, type Locale } from '../i18n';
 import { journals, openalex } from '../data';
 import { findJournal, formatSjr } from '../lib/journals';
 import { infoForDoi } from '../lib/openalex';
+import { localizeName } from '../lib/names';
 import { formatMonthYear } from '../lib/date';
 interface Props { pub: Pub; locale: Locale }
 const { pub, locale } = Astro.props;
@@ -17,7 +18,7 @@ const info = isArticle ? infoForDoi(openalex, pub.doi) : undefined;
 const authors = highlightAuthor(pub.authors, ME);
 const citation = formatCitation(pub);
 const bibtex = formatBibtex(pub);
-const venue = isArticle ? cleanVenue(pub.venue) : pub.venue;
+const venue = isArticle ? cleanVenue(pub.venue) : localizeName(pub.venue, locale);
 const cited = info?.citedBy && info.citedBy > 0 && info.openalexId ? info.citedBy : 0;
 const citedText = cited
   ? t(locale, `pub.citedBy.${cited === 1 ? 'one' : 'other'}`).replace('{n}', String(cited)).replace('{date}', formatMonthYear(info!.fetchedAt, locale))

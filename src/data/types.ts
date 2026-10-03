@@ -21,7 +21,7 @@ export interface Project {
 }
 export interface Group { name: L10n; institution: string; role: L10n; url?: string; leader?: string }
 export interface Position { institution: string; role: L10n; period: string; place: string; note?: L10n }
-export interface Education { institution: string; degree: L10n; period: string; place: string; thesis?: string; note?: L10n }
+export interface Education { institution: string; degree: L10n; period: string; place: string; thesis?: L10n; note?: L10n }
 export interface Award { title: L10n; org: string; year: number; note?: L10n }
 export interface WorkEntry { org: string; role: L10n; place: string; period: string; description: L10n }
 export interface Service { role: L10n; org: string; period: string; note?: L10n }
