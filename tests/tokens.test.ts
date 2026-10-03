@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 
 const css = readFileSync('src/styles/tokens.css', 'utf8').toLowerCase();
@@ -22,5 +22,12 @@ describe('design tokens', () => {
     const hero = readFileSync('src/components/Hero.astro', 'utf8');
     expect(hero).not.toContain('--acc-blog');
     expect(hero.toLowerCase()).not.toContain('#1a1200');
+  });
+  it('declares a true italic Fraunces face and ships the file', () => {
+    expect(css).toMatch(/@font-face\s*\{[^}]*fraunces-latin-wght-italic\.woff2[^}]*font-style:\s*italic[^}]*\}/);
+    expect(existsSync('public/fonts/fraunces-latin-wght-italic.woff2')).toBe(true);
+  });
+  it('disables synthesized font styles on body', () => {
+    expect(readFileSync('src/styles/global.css', 'utf8')).toMatch(/font-synthesis:\s*none/);
   });
 });
