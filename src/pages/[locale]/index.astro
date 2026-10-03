@@ -26,7 +26,7 @@ const published = showBook ? publishedChapterCount(await getBookEntries()) : 0;
 const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], limit: 4 });
 const areas = ['a1', 'a2', 'a3'];
 ---
-<Base title={`Jerfson Bruno`} description={t(locale, 'home.lead')} locale={locale}>
+<Base title={`Jerfson Bruno`} description={t(locale, 'home.metaDescription')} locale={locale}>
   <div class="wrap">
     <Hero locale={locale} />
 

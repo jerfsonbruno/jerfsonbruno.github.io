@@ -1,0 +1,18 @@
+import { describe, it, expect } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+
+const has = existsSync('dist/pt/index.html');
+describe.skipIf(!has)('formal hero (dist)', () => {
+  for (const l of ['pt', 'en', 'es']) {
+    it(`${l}: name-only h1, no greeting, no emoji, no typewriter`, () => {
+      const html = readFileSync(`dist/${l}/index.html`, 'utf8');
+      const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1].replace(/<[^>]+>/g, '').trim();
+      expect(h1).toBe('Jerfson Bruno');
+      expect(html).not.toMatch(/Olá|Hi, I'm|Hola, soy/);
+      const hero = html.match(/<div class="hero[\s\S]*?<div class="stats|<div class="hero[\s\S]*?<\/ul>[\s\S]*?<\/div>\s*<\/div>/)?.[0] ?? '';
+      expect(hero.length).toBeGreaterThan(200);
+      expect(hero).not.toMatch(/\p{Extended_Pictographic}/u);
+      expect(html).not.toMatch(/class="type"|data-phrases|typewriter/);
+    });
+  }
+});

@@ -30,27 +30,13 @@
     "min": "min de lectura"
   },
   "home": {
-    "eyebrow": "Profesor · Investigador",
-    "h1a": "Hola, soy ",
-    "h1b": "Jerfson",
-    "h1c": ".",
-    "lead": "Estadístico y profesor en la Universidad de Pernambuco (Campus Caruaru). Investigo diagnóstico de influencia y visualización estadística para datos con dependencia espacial, y uso IA y aprendizaje automático en estadística. Aquí comparto investigación, tutoriales en R.",
-    "typed": [
-      "Estadística espacial",
-      "Visualización y diagnóstico de influencia",
-      "Código abierto en R",
-      "Enseñanza e investigación"
-    ],
+    "eyebrow": "Universidad de Pernambuco · Campus Caruaru · Sistemas de Información",
+    "lead": "Doctor en Estadística por la UFPE, con una estancia de cotutela en la Pontificia Universidad Católica de Chile. Mi investigación trata sobre diagnóstico de influencia y visualización estadística para datos espacialmente correlacionados, y sobre aplicaciones de la inteligencia artificial en estadística.",
     "chips": [
-      "🎓 Doctor en Estadística (UFPE, 2026)",
-      "🏛 UPE Caruaru",
-      "🗣 PT · EN · ES"
+      "Doctor en Estadística · UFPE, 2026",
+      "UPE Caruaru",
+      "PT · EN · ES"
     ],
-    "cta": {
-      "blog": "Leer el blog",
-      "book": "Conocer el libro",
-      "about": "Sobre mí →"
-    },
     "photoAlt": "Foto de Jerfson Bruno",
     "stats": {
       "articles": "artículos publicados",
@@ -92,7 +78,9 @@
     },
     "publications": {
       "kicker": "Publicaciones"
-    }
+    },
+    "role": "Estadístico · Profesor de planta",
+    "metaDescription": "Estadístico y profesor de planta de la Universidad de Pernambuco (Campus Caruaru), doctor en Estadística por la UFPE, con investigación en diagnóstico de influencia, visualización estadística e inteligencia artificial."
   },
   "pub": {
     "title": "Publicaciones",

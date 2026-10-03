@@ -30,27 +30,13 @@
     "min": "min read"
   },
   "home": {
-    "eyebrow": "Professor · Researcher",
-    "h1a": "Hi, I'm ",
-    "h1b": "Jerfson",
-    "h1c": ".",
-    "lead": "Statistician and professor at the University of Pernambuco (Caruaru Campus). I research influence diagnostics and statistical visualization for spatially dependent data, and I use AI and machine learning in statistics. Here I share research and R tutorials.",
-    "typed": [
-      "Spatial statistics",
-      "Visualization and influence diagnostics",
-      "Open source in R",
-      "Teaching and research"
-    ],
+    "eyebrow": "University of Pernambuco · Caruaru Campus · Information Systems",
+    "lead": "PhD in Statistics from UFPE, with a joint-supervision (cotutelle) period at the Pontificia Universidad Católica de Chile. My research addresses influence diagnostics and statistical visualization for spatially correlated data, and applications of artificial intelligence in statistics.",
     "chips": [
-      "🎓 PhD in Statistics (UFPE, 2026)",
-      "🏛 UPE Caruaru",
-      "🗣 PT · EN · ES"
+      "PhD in Statistics · UFPE, 2026",
+      "UPE Caruaru",
+      "PT · EN · ES"
     ],
-    "cta": {
-      "blog": "Read the blog",
-      "book": "Meet the book",
-      "about": "About me →"
-    },
     "photoAlt": "Photo of Jerfson Bruno",
     "stats": {
       "articles": "published articles",
@@ -92,7 +78,9 @@
     },
     "publications": {
       "kicker": "Publications"
-    }
+    },
+    "role": "Statistician · Tenured Professor",
+    "metaDescription": "Statistician and tenured professor at the University of Pernambuco (Caruaru Campus), PhD in Statistics from UFPE, researching influence diagnostics, statistical visualization and artificial intelligence."
   },
   "pub": {
     "title": "Publications",
