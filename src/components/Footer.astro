@@ -1,0 +1,26 @@
+---
+import { SITE } from '../lib/site';
+const year = new Date().getFullYear();
+const links = [
+  { label: 'GitHub', href: SITE.github },
+  { label: 'LinkedIn', href: SITE.linkedin },
+  { label: 'Lattes', href: SITE.lattes },
+  { label: 'ORCID', href: SITE.orcid },
+  { label: 'E-mail', href: `mailto:${SITE.email}` },
+].filter((l) => l.href);
+---
+<footer class="site-footer">
+  <div class="wrap row">
+    <span>© {year} {SITE.name}</span>
+    <ul class="social">
+      {links.map((l) => <li><a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>{l.label}</a></li>)}
+      <slot name="cv" />
+    </ul>
+  </div>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 28px 0; font-size: 14px; color: var(--mute); }
+  .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; }
+  .social { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .social a { color: var(--ink); }
+</style>

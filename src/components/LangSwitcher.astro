@@ -1,0 +1,25 @@
+---
+import { LOCALES, switchLocalePath, type Locale } from '../i18n';
+interface Props { locale: Locale; pathname: string }
+const { locale, pathname } = Astro.props;
+const NAMES: Record<Locale, string> = { pt: 'Português', en: 'English', es: 'Español' };
+---
+<ul class="lang">
+  {LOCALES.map((l) => (
+    <li>
+      <a
+        href={switchLocalePath(pathname, l)}
+        hreflang={l}
+        lang={l}
+        aria-label={NAMES[l]}
+        aria-current={l === locale ? 'true' : undefined}
+      >{l.toUpperCase()}</a>
+    </li>
+  ))}
+</ul>
+<style>
+  .lang { list-style: none; padding: 0; display: flex; gap: 2px; font-size: 12px; }
+  .lang a { text-decoration: none; padding: 4px 7px; border-radius: 99px; color: var(--mute); border: 1px solid transparent; }
+  .lang a:hover { color: var(--ink); }
+  .lang a[aria-current='true'] { color: var(--ink); border-color: var(--line); }
+</style>

@@ -1,0 +1,68 @@
+---
+import { t, localePath, type Locale } from '../i18n';
+import { buildNav } from '../lib/nav';
+import { SITE } from '../lib/site';
+import ThemeToggle from './ThemeToggle.astro';
+import LangSwitcher from './LangSwitcher.astro';
+interface Props { locale: Locale; pathname: string }
+const { locale, pathname } = Astro.props;
+const nav = buildNav(locale);
+const menu = t(locale, 'common.menu');
+---
+<div class="prog" id="prog" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={localePath(locale, '')}>{SITE.name}</a>
+    <nav aria-label={menu}>
+      <ul id="nav-list" class="links">
+        {nav.map((i) => (
+          <li><a href={i.href} aria-current={pathname.startsWith(i.href) ? 'page' : undefined}>{i.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="tools">
+      <LangSwitcher locale={locale} pathname={pathname} />
+      <ThemeToggle locale={locale} />
+      <button type="button" class="pill menu-btn" aria-label={menu} aria-expanded="false" aria-controls="nav-list">☰</button>
+    </div>
+  </div>
+</header>
+<script is:inline>
+  (function () {
+    document.documentElement.classList.add('js');
+    var btn = document.querySelector('.menu-btn');
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+    var prog = document.getElementById('prog');
+    function upd() {
+      var d = document.documentElement;
+      var max = d.scrollHeight - d.clientHeight;
+      prog.style.width = (max > 0 ? (d.scrollTop / max) * 100 : 0) + '%';
+    }
+    addEventListener('scroll', upd, { passive: true });
+    upd();
+  })();
+</script>
+<style>
+  .prog { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 20; background: linear-gradient(90deg, var(--acc-research), var(--acc-blog), var(--acc-book)); }
+  .site-header { position: relative; z-index: 5; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px; font-size: 14px; }
+  .brand { font-family: var(--font-serif); font-size: 20px; font-weight: 600; text-decoration: none; }
+  nav .links { list-style: none; padding: 0; display: flex; gap: 22px; }
+  nav .links a { color: var(--mute); text-decoration: none; }
+  nav .links a:hover, nav .links a[aria-current='page'] { color: var(--ink); }
+  nav .links a[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; }
+  .tools { display: flex; align-items: center; gap: 8px; }
+  .menu-btn { display: none; border: 1px solid var(--line); border-radius: 99px; padding: 4px 11px; font-size: 13px; cursor: pointer; background: none; color: var(--ink); }
+  @media (max-width: 820px) {
+    .bar { flex-wrap: wrap; }
+    nav { order: 3; width: 100%; }
+    nav .links { flex-direction: column; gap: 4px; padding: 8px 0; }
+    nav .links a { display: block; padding: 8px 0; }
+    :global(html.js) .menu-btn { display: inline-block; }
+    :global(html.js) nav .links { display: none; }
+    :global(html.js) .bar:has(.menu-btn[aria-expanded='true']) nav .links { display: flex; }
+  }
+</style>
