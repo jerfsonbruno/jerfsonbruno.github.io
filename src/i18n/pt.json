@@ -106,7 +106,13 @@
     },
     "doi": "DOI",
     "pdf": "PDF",
-    "empty": "Nenhuma publicação cadastrada."
+    "empty": "Nenhuma publicação cadastrada.",
+    "talks": "Apresentações em congressos",
+    "talkKind": {
+      "oral": "Oral",
+      "poster": "Pôster"
+    },
+    "talksEmpty": "Nenhuma apresentação cadastrada."
   },
   "research": {
     "title": "Pesquisa",
@@ -166,5 +172,9 @@
       "email": "Seu e-mail",
       "submit": "Assinar"
     }
+  },
+  "rss": {
+    "description": "Blog de Jerfson Bruno: estatística, ciência de dados e pesquisa.",
+    "title": "Feed RSS"
   }
 }

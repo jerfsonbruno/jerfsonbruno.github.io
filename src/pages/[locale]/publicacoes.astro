@@ -7,7 +7,8 @@ export function getStaticPaths() {
 }
 const { locale } = Astro.props as { locale: Locale };
 import PubItem from '../../components/PubItem.astro';
-import { publications } from '../../data';
+import { publications, talks } from '../../data';
+import { presentationsByYear } from '../../lib/talks';
 import type { Pub } from '../../data/types';
 const order: Pub['type'][] = ['article', 'accepted', 'chapter', 'full-paper', 'abstract', 'ip'];
 const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
@@ -15,6 +16,7 @@ const groups = years.map((year) => ({
   year,
   types: order.map((type) => ({ type, items: publications.filter((p) => p.year === year && p.type === type) })).filter((g) => g.items.length),
 }));
+const talkGroups = presentationsByYear(talks);
 ---
 <Base title={`${t(locale, 'pub.title')} · Jerfson Bruno`} description={t(locale, 'pub.lead')} locale={locale}>
   <div class="wrap page">
@@ -31,5 +33,24 @@ const groups = years.map((year) => ({
         ))}
       </section>
     ))}
+    <section id="talks">
+      <h2>{t(locale, 'pub.talks')}</h2>
+      {talkGroups.length === 0 ? <p class="empty">{t(locale, 'pub.talksEmpty')}</p> : talkGroups.map((g) => (
+        <>
+          <h3>{g.year}</h3>
+          <ul class="rows">
+            {g.items.map((x) => (
+              <li class="row talk">
+                <b>{x.title}</b>
+                <span class="meta">{x.event} · {x.city} · <span class="badge">{t(locale, `pub.talkKind.${x.kind}`)}</span></span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+    </section>
   </div>
 </Base>
+<style>
+  .badge { border: 1px solid var(--line); border-radius: 99px; padding: 0 8px; font-size: 12px; color: var(--ink); white-space: nowrap; }
+</style>

@@ -106,7 +106,13 @@
     },
     "doi": "DOI",
     "pdf": "PDF",
-    "empty": "No publications yet."
+    "empty": "No publications yet.",
+    "talks": "Conference presentations",
+    "talkKind": {
+      "oral": "Oral",
+      "poster": "Poster"
+    },
+    "talksEmpty": "No presentations yet."
   },
   "research": {
     "title": "Research",
@@ -166,5 +172,9 @@
       "email": "Your email",
       "submit": "Subscribe"
     }
+  },
+  "rss": {
+    "description": "Jerfson Bruno's blog: statistics, data science and research.",
+    "title": "RSS feed"
   }
 }
