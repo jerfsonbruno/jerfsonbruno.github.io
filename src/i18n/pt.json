@@ -19,6 +19,16 @@
     "copied": "copiado ✓",
     "present": "atual"
   },
+  "blog": {
+    "title": "Blog",
+    "lead": "Notas, tutoriais em R e ideias sobre estatística.",
+    "search": "Buscar textos",
+    "placeholder": "Buscar por título ou resumo",
+    "tags": "Filtrar por tema",
+    "all": "Todos",
+    "back": "← Voltar ao blog",
+    "min": "min de leitura"
+  },
   "home": {
     "eyebrow": "Professor · Pesquisador",
     "h1a": "Olá, eu sou o ",

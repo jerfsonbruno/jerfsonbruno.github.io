@@ -1,0 +1,53 @@
+---
+import { t, type Locale } from '../i18n';
+interface Props { tags: string[]; locale: Locale }
+const { tags, locale } = Astro.props;
+---
+<div class="filter" id="post-filter">
+  <label for="post-search">{t(locale, 'blog.search')}</label>
+  <input id="post-search" type="search" placeholder={t(locale, 'blog.placeholder')} autocomplete="off" />
+  {tags.length > 0 && (
+    <div class="chips" role="group" aria-label={t(locale, 'blog.tags')}>
+      <button type="button" class="chip" data-tag="" aria-pressed="true">{t(locale, 'blog.all')}</button>
+      {tags.map((tag) => <button type="button" class="chip" data-tag={tag} aria-pressed="false">{tag}</button>)}
+    </div>
+  )}
+</div>
+<style>
+  .filter { display: none; margin: 24px 0 8px; }
+  :global(html.js) .filter { display: block; }
+  label { display: block; font-size: 14px; color: var(--mute); margin-bottom: 6px; }
+  input { width: 100%; max-width: 480px; padding: 11px 14px; font: inherit; color: var(--ink); background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; }
+  input:focus-visible { outline: 2px solid var(--acc-blog); outline-offset: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { font: inherit; font-size: 14px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+  .chip:hover { border-color: var(--acc-blog); }
+  .chip[aria-pressed='true'] { border-color: var(--acc-blog); background: color-mix(in srgb, var(--acc-blog) 18%, transparent); }
+  .chip:focus-visible { outline: 2px solid var(--acc-blog); outline-offset: 2px; }
+</style>
+<script>
+  import { matchesPost } from '../lib/clientFilter';
+  const input = document.getElementById('post-search') as HTMLInputElement | null;
+  const items = Array.from(document.querySelectorAll<HTMLElement>('#post-list .post'));
+  const none = document.getElementById('no-results');
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
+  let tag = '';
+  const parse = (s: string | undefined): string[] => { try { return JSON.parse(s ?? '[]'); } catch { return []; } };
+  function apply() {
+    let shown = 0;
+    for (const li of items) {
+      const ok = matchesPost(
+        { title: li.dataset.title ?? '', summary: li.dataset.summary ?? '', tags: parse(li.dataset.tags) },
+        { query: input?.value ?? '', tag });
+      li.hidden = !ok;
+      if (ok) shown++;
+    }
+    if (none) none.hidden = shown > 0;
+  }
+  input?.addEventListener('input', apply);
+  for (const c of chips) c.addEventListener('click', () => {
+    tag = c.dataset.tag ?? '';
+    chips.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
+    apply();
+  });
+</script>

@@ -19,6 +19,16 @@
     "copied": "copied ✓",
     "present": "present"
   },
+  "blog": {
+    "title": "Blog",
+    "lead": "Notes, R tutorials and ideas about statistics.",
+    "search": "Search posts",
+    "placeholder": "Search by title or summary",
+    "tags": "Filter by topic",
+    "all": "All",
+    "back": "← Back to blog",
+    "min": "min read"
+  },
   "home": {
     "eyebrow": "Professor · Researcher",
     "h1a": "Hi, I'm ",

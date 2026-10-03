@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import Post from '../../../layouts/Post.astro';
+import { LOCALES, localePath, type Locale } from '../../../i18n';
+import { listForLocale, readingMinutes } from '../../../lib/posts';
+import { getBlogEntries } from '../../../lib/collections';
+
+export async function getStaticPaths() {
+  const entries = await getBlogEntries();
+  const docs = await getCollection('blog');
+  return LOCALES.flatMap((locale: Locale) =>
+    listForLocale(entries, locale).map(({ entry, fallback }) => {
+      const alternates = entries
+        .filter((e) => !e.draft && e.translationKey === entry.translationKey)
+        .map((e) => ({ lang: e.lang, href: new URL(localePath(e.lang, `blog/${e.id}`), 'https://jerfsonbruno.github.io').href }));
+      return {
+        params: { locale, slug: entry.id },
+        props: { locale, entry, fallback, alternates, doc: docs.find((d) => d.id === entry.id)! },
+      };
+    }));
+}
+const { locale, entry, fallback, alternates, doc } = Astro.props;
+const { Content } = await render(doc);
+---
+<Post title={entry.title} summary={entry.summary} locale={locale} date={entry.date} tags={entry.tags}
+  minutes={readingMinutes(entry.body)} fallback={fallback} alternates={alternates}>
+  <Content />
+</Post>

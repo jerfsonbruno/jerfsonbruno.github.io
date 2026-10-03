@@ -1,0 +1,41 @@
+---
+import 'katex/dist/katex.min.css';
+import Base from './Base.astro';
+import { t, localePath, type Locale } from '../i18n';
+interface Props {
+  title: string; summary?: string; locale: Locale; date?: Date; tags?: string[];
+  minutes: number; fallback: boolean; alternates?: { lang: Locale; href: string }[];
+}
+const { title, summary, locale, date, tags = [], minutes, fallback, alternates = [] } = Astro.props;
+const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
+---
+<Base title={`${title} · Jerfson Bruno`} description={summary} locale={locale}>
+  {alternates.map((a) => <link slot="head" rel="alternate" hreflang={a.lang} href={a.href} />)}
+  <article class="wrap post">
+    <p class="back"><a href={localePath(locale, 'blog')}>{t(locale, 'blog.back')}</a></p>
+    {fallback && <p class="notice" role="note">{t(locale, 'common.onlyInPt')}</p>}
+    <h1>{title}</h1>
+    <p class="meta">
+      {date && <time datetime={date.toISOString()}>{fmt.format(date)}</time>}
+      <span>{minutes} {t(locale, 'blog.min')}</span>
+      {tags.map((tag) => <span class="tag">{tag}</span>)}
+    </p>
+    <div class="prose"><slot /></div>
+  </article>
+</Base>
+<style>
+  .post { padding: 48px 0 24px; max-width: 70ch; }
+  .back a { color: var(--ink); text-underline-offset: 3px; font-size: 14.5px; }
+  h1 { font-size: clamp(32px, 6vw, 46px); margin: 18px 0 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--mute); font-size: 14px; margin-bottom: 28px; }
+  .tag { border: 1px solid var(--acc-blog); border-radius: 999px; padding: 0 8px; }
+  .notice { border: 1px dashed var(--acc-blog); border-radius: 10px; padding: 10px 14px; color: var(--ink); margin: 18px 0 0; }
+  .prose { line-height: 1.7; overflow-wrap: break-word; }
+  .prose :global(img) { max-width: 100%; height: auto; }
+  .prose :global(pre) { overflow-x: auto; max-width: 100%; padding: 14px; background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; }
+  .prose :global(table) { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; }
+  .prose :global(th), .prose :global(td) { border: 1px solid var(--line); padding: 6px 10px; }
+  .prose :global(.katex-display) { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+  .prose :global(a) { text-underline-offset: 3px; }
+  .prose :global(h2) { margin-top: 36px; }
+</style>
