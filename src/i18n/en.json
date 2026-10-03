@@ -31,7 +31,7 @@
   },
   "home": {
     "eyebrow": "University of Pernambuco · Caruaru Campus · Information Systems",
-    "lead": "Professor in the Department of Information Systems at the University of Pernambuco (UPE), Caruaru Campus. PhD in Statistics from UFPE, with a joint-supervision (cotutelle) period at the Pontificia Universidad Católica de Chile. My research addresses influence diagnostics and statistical visualization for spatially correlated data, and applications of artificial intelligence in statistics.",
+    "lead": "Professor in the Department of Information Systems at the University of Pernambuco (UPE), Caruaru Campus. PhD in Statistics from UFPE, with a joint-supervision (cotutelle) period at the Pontificia Universidad Católica de Chile. My research addresses influence diagnostics and statistical visualization for spatially correlated data, statistical analysis of size and shape, image analysis and applications of artificial intelligence in statistics.",
     "chips": [
       "PhD in Statistics · UFPE, 2026",
       "UPE Caruaru",
@@ -52,7 +52,7 @@
         "text": "Geospatial patterns, spatial correlation and influence diagnostics for spatially dependent data."
       },
       "a2": {
-        "title": "Statistical shape analysis",
+        "title": "Size-and-shape and image analysis",
         "text": "Adapting cluster analysis, influence measures and other procedures to non-Euclidean spaces."
       },
       "a3": {
@@ -79,8 +79,8 @@
     "publications": {
       "kicker": "Publications"
     },
-    "role": "Statistician · Professor at UPE",
-    "metaDescription": "Professor at the University of Pernambuco (UPE), Caruaru Campus, with a PhD in Statistics from UFPE, researching influence diagnostics, statistical visualization for spatially correlated data and applications of artificial intelligence in statistics."
+    "role": "Statistician · Professor at UPE · Entrepreneur",
+    "metaDescription": "Professor at the University of Pernambuco (UPE), Caruaru Campus, with a PhD in Statistics from UFPE, researching influence diagnostics, statistical visualization for spatially correlated data, statistical analysis of size and shape, image analysis and applications of artificial intelligence in statistics."
   },
   "pub": {
     "title": "Publications",
@@ -138,7 +138,7 @@
       "text": "Spatial statistics aims to analyze geospatial patterns and identify spatial correlations in data. It is used to understand how phenomena vary across space, detect clusters, analyze spatial autocorrelation and support decisions in areas such as urban planning, geography, ecology and epidemiology. It helps reveal the geographic distribution of the data and the influence of location on statistical patterns."
     },
     "line2": {
-      "title": "Statistical Shape Analysis",
+      "title": "Size-and-shape and image analysis",
       "text": "Photos of objects can be turned into unit vectors on the complex sphere. Usual statistical procedures, such as confidence regions and hypothesis tests, can be applied to these vectors. The space of these vectors is non-Euclidean, so multivariate analysis methods have to be adapted to this setting. The goal of this line is to adapt procedures such as cluster analysis, influence measures and others to non-Euclidean spaces."
     },
     "line3": {

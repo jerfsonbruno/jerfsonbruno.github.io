@@ -31,7 +31,7 @@
   },
   "home": {
     "eyebrow": "Universidad de Pernambuco · Campus Caruaru · Sistemas de Información",
-    "lead": "Profesor del Departamento de Sistemas de Información de la Universidad de Pernambuco (UPE), Campus Caruaru. Doctor en Estadística por la UFPE, con una estancia de cotutela en la Pontificia Universidad Católica de Chile. Mi investigación se centra en el diagnóstico de influencia y la visualización estadística para datos espacialmente correlacionados, y en aplicaciones de inteligencia artificial en estadística.",
+    "lead": "Profesor del Departamento de Sistemas de Información de la Universidad de Pernambuco (UPE), Campus Caruaru. Doctor en Estadística por la UFPE, con una estancia de cotutela en la Pontificia Universidad Católica de Chile. Mi investigación se centra en el diagnóstico de influencia y la visualización estadística para datos espacialmente correlacionados, el análisis estadístico de tamaño y forma, el análisis de imágenes y aplicaciones de inteligencia artificial en estadística.",
     "chips": [
       "Doctor en Estadística · UFPE, 2026",
       "UPE Caruaru",
@@ -52,7 +52,7 @@
         "text": "Patrones geoespaciales, correlación espacial y diagnóstico de influencia en datos con dependencia espacial."
       },
       "a2": {
-        "title": "Análisis estadístico de formas",
+        "title": "Análisis de tamaño y forma y de imágenes",
         "text": "Adaptación del análisis de conglomerados, las medidas de influencia y otros procedimientos a espacios no euclidianos."
       },
       "a3": {
@@ -79,8 +79,8 @@
     "publications": {
       "kicker": "Publicaciones"
     },
-    "role": "Estadístico · Profesor en la UPE",
-    "metaDescription": "Profesor de la Universidad de Pernambuco (UPE), Campus Caruaru, doctor en Estadística por la UFPE, con investigación en diagnóstico de influencia, visualización estadística para datos espacialmente correlacionados y aplicaciones de inteligencia artificial en estadística."
+    "role": "Estadístico · Profesor en la UPE · Empresario",
+    "metaDescription": "Profesor de la Universidad de Pernambuco (UPE), Campus Caruaru, doctor en Estadística por la UFPE, con investigación en diagnóstico de influencia, visualización estadística para datos espacialmente correlacionados, análisis estadístico de tamaño y forma, análisis de imágenes y aplicaciones de inteligencia artificial en estadística."
   },
   "pub": {
     "title": "Publicaciones",
@@ -138,7 +138,7 @@
       "text": "La estadística espacial tiene como objetivo analizar patrones geoespaciales e identificar correlaciones espaciales entre datos. Se usa para entender cómo varían los fenómenos en el espacio, detectar agrupamientos (clusters), analizar la autocorrelación espacial y apoyar decisiones en áreas como la planificación urbana, la geografía, la ecología y la epidemiología. Ayuda a revelar la distribución geográfica de los datos y la influencia de la ubicación en los patrones estadísticos."
     },
     "line2": {
-      "title": "Análisis Estadístico de Formas",
+      "title": "Análisis de tamaño y forma y de imágenes",
       "text": "Las fotos de objetos pueden transformarse en vectores unitarios en la esfera compleja. Los procedimientos estadísticos habituales, como las regiones de confianza y las pruebas de hipótesis, pueden aplicarse a esos vectores. El espacio de estos vectores no es euclidiano y, por lo tanto, los métodos de análisis multivariado deben adaptarse a este contexto. El objetivo de esta línea es adaptar procedimientos como el análisis de conglomerados, las medidas de influencia y otros a espacios no euclidianos."
     },
     "line3": {
