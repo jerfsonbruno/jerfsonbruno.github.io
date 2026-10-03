@@ -3,9 +3,9 @@ import { SITE } from '../lib/site';
 import type { Locale } from '../i18n';
 import { cvFor, listAvailableCvs } from '../lib/cv';
 import CvButton from './CvButton.astro';
-interface Props { locale: Locale }
-const { locale } = Astro.props;
-const hasCv = cvFor(locale, listAvailableCvs()) !== null;
+interface Props { locale: Locale; minimal?: boolean }
+const { locale, minimal = false } = Astro.props;
+const hasCv = !minimal && cvFor(locale, listAvailableCvs()) !== null;
 const year = new Date().getFullYear();
 const links = [
   { label: 'GitHub', href: SITE.github },

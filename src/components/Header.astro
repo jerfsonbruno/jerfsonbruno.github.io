@@ -4,8 +4,8 @@ import { buildNav } from '../lib/nav';
 import { SITE } from '../lib/site';
 import ThemeToggle from './ThemeToggle.astro';
 import LangSwitcher from './LangSwitcher.astro';
-interface Props { locale: Locale; pathname: string }
-const { locale, pathname } = Astro.props;
+interface Props { locale: Locale; pathname: string; minimal?: boolean }
+const { locale, pathname, minimal = false } = Astro.props;
 const nav = buildNav(locale);
 const menu = t(locale, 'common.menu');
 ---
@@ -13,17 +13,17 @@ const menu = t(locale, 'common.menu');
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href={localePath(locale, '')}>{SITE.name}</a>
-    <nav aria-label={menu}>
+    {!minimal && <nav aria-label={menu}>
       <ul id="nav-list" class="links">
         {nav.map((i) => (
           <li><a href={i.href} aria-current={pathname.startsWith(i.href) ? 'page' : undefined}>{i.label}</a></li>
         ))}
       </ul>
-    </nav>
+    </nav>}
     <div class="tools">
       <LangSwitcher locale={locale} pathname={pathname} />
-      <ThemeToggle locale={locale} />
-      <button type="button" class="pill menu-btn" aria-label={menu} aria-expanded="false" aria-controls="nav-list">☰</button>
+      {!minimal && <ThemeToggle locale={locale} />}
+      {!minimal && <button type="button" class="pill menu-btn" aria-label={menu} aria-expanded="false" aria-controls="nav-list">☰</button>}
     </div>
   </div>
 </header>
@@ -31,7 +31,7 @@ const menu = t(locale, 'common.menu');
   (function () {
     document.documentElement.classList.add('js');
     var btn = document.querySelector('.menu-btn');
-    btn.addEventListener('click', function () {
+    if (btn) btn.addEventListener('click', function () {
       var open = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!open));
     });
