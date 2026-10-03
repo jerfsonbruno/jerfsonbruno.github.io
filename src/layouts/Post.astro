@@ -10,7 +10,7 @@ interface Props {
 }
 const { title, summary, locale, date, tags = [], minutes, fallback, alternates = [], backHref, backLabel, kicker, accent = 'blog' } = Astro.props;
 ---
-<Base title={`${title} · Jerfson Bruno`} description={summary} locale={locale}>
+<Base title={`${title} · Jerfson Bruno`} description={summary} locale={locale} alternates={false} ogType="article">
   {alternates.map((a) => <link slot="head" rel="alternate" hreflang={a.lang} href={a.href} />)}
   <article class={`wrap post ${accent}`}>
     <p class="back"><a href={backHref ?? localePath(locale, 'blog')}>{backLabel ?? t(locale, 'blog.back')}</a></p>

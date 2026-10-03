@@ -2,15 +2,24 @@
 import '../styles/tokens.css';
 import '../styles/global.css';
 
-import type { Locale } from '../i18n';
+import { LOCALES, switchLocalePath, type Locale } from '../i18n';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description?: string;
   locale: Locale;
+  /** Emit canonical + hreflang alternates. Pages that provide their own set (posts) or none (404) pass false. */
+  alternates?: boolean;
+  canonical?: boolean;
+  ogType?: 'website' | 'article';
 }
-const { title, description, locale } = Astro.props;
+const { title, description, locale, alternates = true, canonical = true, ogType = 'website' } = Astro.props;
+const OG_LOCALE: Record<Locale, string> = { pt: 'pt_BR', en: 'en_US', es: 'es_ES' };
+const abs = (path: string) => new URL(path, Astro.site ?? Astro.url).href;
+const url = abs(Astro.url.pathname);
+// The 404 page has no per-locale counterpart: language switches go to the home pages.
+const navPath = /^\/404\/?$/.test(Astro.url.pathname) ? '/' : Astro.url.pathname;
 ---
 <!doctype html>
 <html lang={locale}>
@@ -19,8 +28,15 @@ const { title, description, locale } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {canonical && <link rel="canonical" href={url} />}
+    {alternates && LOCALES.map((l) => <link rel="alternate" hreflang={l} href={abs(switchLocalePath(Astro.url.pathname, l))} />)}
+    {alternates && <link rel="alternate" hreflang="x-default" href={abs(switchLocalePath(Astro.url.pathname, 'pt'))} />}
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={OG_LOCALE[locale]} />
+    <meta property="og:url" content={url} />
     <script is:inline>
       try {
         var t = localStorage.theme;
@@ -31,7 +47,7 @@ const { title, description, locale } = Astro.props;
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <Header locale={locale} pathname={Astro.url.pathname} />
+    <Header locale={locale} pathname={navPath} />
     <main><slot /></main>
     <Footer locale={locale} />
   </body>
