@@ -1,0 +1,36 @@
+---
+import { publications, journals } from '../data';
+import { findJournal } from '../lib/journals';
+import { t, type Locale } from '../i18n';
+interface Props { locale: Locale; limit?: number }
+const { locale, limit = 4 } = Astro.props;
+const items = publications
+  .filter((p) => p.type === 'article' || p.type === 'accepted')
+  .sort((a, b) => b.year - a.year)
+  .slice(0, limit)
+  .map((p) => ({ pub: p, journal: p.issn ? findJournal(journals, p.issn) : undefined }));
+---
+<div class="selected">
+  <h2>{t(locale, 'pub.selectedTitle')}</h2>
+  <ul>
+    {items.map(({ pub, journal }) => (
+      <li>
+        <span class="t">{pub.doi ? <a href={`https://doi.org/${pub.doi}`} rel="noopener">{pub.title}</a> : pub.title}</span>
+        <span class="m">
+          {journal?.title ?? pub.venue} · {pub.year}
+          {journal?.sjr && <span class="q" title={`SJR ${journal.sjr.value.toFixed(3)} (${journal.sjr.year})`}>{journal.sjr.quartile}</span>}
+          {pub.type === 'accepted' && <span class="st"> · {t(locale, 'pub.accepted')}</span>}
+        </span>
+      </li>
+    ))}
+  </ul>
+  <a class="all" href={`/${locale}/publicacoes/`}>{t(locale, 'pub.seeAll')}</a>
+</div>
+<style>
+  .selected ul { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 12px; }
+  li { display: grid; gap: 2px; }
+  .t a { color: var(--ink); }
+  .m { color: var(--mute); font-size: 14px; }
+  .q { margin-left: 6px; border: 1px solid var(--line); border-radius: 99px; padding: 0 7px; font-size: 12px; color: var(--mute); }
+  .all { color: var(--ink); }
+</style>

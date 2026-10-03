@@ -1,7 +1,7 @@
 export interface Pub {
   type: 'article' | 'accepted' | 'chapter' | 'full-paper' | 'abstract' | 'ip';
   year: number; authors: string[]; title: string; venue: string;
-  details?: string; doi?: string; pdf?: string;
+  details?: string; doi?: string; issn?: string; pdf?: string;
 }
 export interface Talk {
   title: string; event: string; city: string; year: number;
@@ -18,3 +18,8 @@ export interface Award { title: L10n; org: string; year: number; note?: L10n }
 export interface WorkEntry { org: string; role: L10n; place: string; period: string; description: L10n }
 export interface Service { role: L10n; org: string; period: string; note?: L10n }
 export interface Book { title: L10n; subtitle: L10n; totalChapters: number; newsletter: { enabled: boolean; action: string } }
+
+export interface Sjr { value: number; quartile: 'Q1' | 'Q2' | 'Q3' | 'Q4'; year: number; url: string }
+export interface Qualis { value: string; quadrennium: string; source: string }
+export interface Jcr { value: number; year: number; source: string }
+export interface Journal { id: string; title: string; issns: string[]; sjr?: Sjr; qualis?: Qualis; jcr?: Jcr }

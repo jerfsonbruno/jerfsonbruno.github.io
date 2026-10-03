@@ -112,7 +112,15 @@
       "oral": "Oral",
       "poster": "Poster"
     },
-    "talksEmpty": "No presentations yet."
+    "talksEmpty": "No presentations yet.",
+    "issnLabel": "ISSN",
+    "metrics": "Journal metrics",
+    "qualis": "Qualis",
+    "jcr": "JCR",
+    "footnote": "SJR comes from SCImago for the stated year; values change every year. Qualis and JCR are shown when available.",
+    "selectedTitle": "Selected publications",
+    "seeAll": "See all publications →",
+    "accepted": "accepted for publication"
   },
   "research": {
     "title": "Research",

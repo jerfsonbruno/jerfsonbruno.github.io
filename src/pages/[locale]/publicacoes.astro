@@ -33,6 +33,7 @@ const talkGroups = presentationsByYear(talks);
         ))}
       </section>
     ))}
+    <p class="footnote">{t(locale, 'pub.footnote')}</p>
     <section id="talks">
       <h2>{t(locale, 'pub.talks')}</h2>
       {talkGroups.length === 0 ? <p class="empty">{t(locale, 'pub.talksEmpty')}</p> : talkGroups.map((g) => (
@@ -52,5 +53,6 @@ const talkGroups = presentationsByYear(talks);
   </div>
 </Base>
 <style>
+  .footnote { color: var(--mute); font-size: 13.5px; max-width: 70ch; margin-top: 28px; }
   .badge { border: 1px solid var(--line); border-radius: 99px; padding: 0 8px; font-size: 12px; color: var(--ink); white-space: nowrap; }
 </style>

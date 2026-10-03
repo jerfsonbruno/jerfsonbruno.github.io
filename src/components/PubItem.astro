@@ -2,14 +2,31 @@
 import type { Pub } from '../data/types';
 import { formatCitation } from '../lib/citation';
 import { t, type Locale } from '../i18n';
+import { journals } from '../data';
+import { findJournal, formatSjr } from '../lib/journals';
 interface Props { pub: Pub; locale: Locale }
 const { pub, locale } = Astro.props;
 const citation = formatCitation(pub);
+const isArticle = pub.type === 'article' || pub.type === 'accepted';
+const journal = isArticle && pub.issn ? findJournal(journals, pub.issn) : undefined;
 ---
 <li class="pub">
   <p class="cite">{citation}</p>
+  {isArticle && (pub.doi || pub.issn) && (
+    <p class="ids">
+      {pub.doi && <a href={`https://doi.org/${pub.doi}`} rel="noopener">doi:{pub.doi}</a>}
+      {pub.issn && <span>{t(locale, 'pub.issnLabel')} {pub.issn}</span>}
+    </p>
+  )}
+  {journal && (journal.sjr || journal.qualis || journal.jcr) && (
+    <p class="metrics" aria-label={t(locale, 'pub.metrics')}>
+      {journal.sjr && <a href={journal.sjr.url} rel="noopener">{formatSjr(journal.sjr)}</a>}
+      {journal.qualis && <span>{t(locale, 'pub.qualis')} {journal.qualis.value} ({journal.qualis.quadrennium})</span>}
+      {journal.jcr && <span>{t(locale, 'pub.jcr')} {journal.jcr.value} ({journal.jcr.year})</span>}
+    </p>
+  )}
   <div class="actions">
-    {pub.doi && <a href={`https://doi.org/${pub.doi}`} rel="noopener">{t(locale, 'pub.doi')}</a>}
+    {pub.doi && !isArticle && <a href={`https://doi.org/${pub.doi}`} rel="noopener">{t(locale, 'pub.doi')}</a>}
     {pub.pdf && <a href={pub.pdf} rel="noopener">{t(locale, 'pub.pdf')}</a>}
     <button type="button" class="copy" data-citation={citation} data-copied={t(locale, 'common.copied')}>{t(locale, 'common.copyCitation')}</button>
   </div>
@@ -17,6 +34,8 @@ const citation = formatCitation(pub);
 <style>
   .pub { padding: 14px 16px; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; list-style: none; }
   .cite { margin: 0 0 8px; color: var(--ink); font-size: 15px; }
+  .ids, .metrics { margin: 0 0 8px; display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 13.5px; color: var(--mute); }
+  .ids a, .metrics a { color: var(--ink); }
   .actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 13.5px; }
   .actions a { color: var(--ink); }
   .copy { display: none; font: inherit; font-size: 13.5px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }

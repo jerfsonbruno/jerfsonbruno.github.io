@@ -1,0 +1,15 @@
+# SJR (SCImago) is intentionally absent until verified on the scimagojr.com page
+# (automated fetch is blocked by Cloudflare). Add `sjr: {value, quartile, year, url}`
+# (quartile = best category) and optional `qualis` / `jcr` per journal.
+- id: rce
+  title: Revista Colombiana de Estadística
+  issns: ['2389-8976', '0120-1751']
+- id: ajs
+  title: Austrian Journal of Statistics
+  issns: ['1026-597X', '2791-4852']
+- id: csda-sc
+  title: Communications in Statistics – Simulation and Computation
+  issns: ['1532-4141', '0361-0918']
+- id: jcgs
+  title: Journal of Computational and Graphical Statistics
+  issns: ['1061-8600', '1537-2715']

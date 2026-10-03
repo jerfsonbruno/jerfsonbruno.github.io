@@ -20,3 +20,6 @@ export const awards: Award[] = awardsRaw as Award[];
 export const education: Education[] = educationRaw as Education[];
 export const service: Service[] = serviceRaw as Service[];
 export const book: Book = bookRaw as Book;
+import journalsRaw from './journals.yaml';
+import type { Journal } from './types';
+export const journals: Journal[] = journalsRaw as Journal[];

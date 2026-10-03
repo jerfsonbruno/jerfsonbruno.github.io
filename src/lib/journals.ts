@@ -1,0 +1,16 @@
+import type { Journal, Sjr } from '../data/types';
+
+const norm = (s: string) => s.replace(/-/g, '').toUpperCase();
+
+export function findJournal(journals: Journal[], issn: string): Journal | undefined {
+  const k = norm(issn);
+  return journals.find((j) => j.issns.some((i) => norm(i) === k));
+}
+
+export function formatSjr(s: Sjr): string {
+  return `SJR ${s.value.toFixed(3)} · ${s.quartile} (${s.year})`;
+}
+
+export function hasMetrics(j?: Journal): boolean {
+  return !!j && !!(j.sjr || j.qualis || j.jcr);
+}
