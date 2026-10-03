@@ -34,8 +34,8 @@ const msgs = {
       const home = document.getElementById('nf-home') as HTMLAnchorElement;
       home.textContent = t.home;
       home.href = `/${lang}/`;
-      const house = document.querySelector<HTMLAnchorElement>('.home-link');
-      if (house) { house.href = `/${lang}/`; house.setAttribute('aria-label', t.home); house.title = t.home; }
+      const brand = document.querySelector<HTMLAnchorElement>('.brand');
+      if (brand) { brand.href = `/${lang}/`; brand.setAttribute('aria-label', `Jerfson Bruno — ${t.home}`); brand.title = t.home; }
     }
   }
 </script>
