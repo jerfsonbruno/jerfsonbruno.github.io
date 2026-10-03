@@ -1,13 +1,13 @@
 ---
 import 'katex/dist/katex.min.css';
 import Base from './Base.astro';
+import { formatDate } from '../lib/date';
 import { t, localePath, type Locale } from '../i18n';
 interface Props {
   title: string; summary?: string; locale: Locale; date?: Date; tags?: string[];
   minutes: number; fallback: boolean; alternates?: { lang: Locale; href: string }[];
 }
 const { title, summary, locale, date, tags = [], minutes, fallback, alternates = [] } = Astro.props;
-const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
 ---
 <Base title={`${title} · Jerfson Bruno`} description={summary} locale={locale}>
   {alternates.map((a) => <link slot="head" rel="alternate" hreflang={a.lang} href={a.href} />)}
@@ -16,7 +16,7 @@ const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
     {fallback && <p class="notice" role="note">{t(locale, 'common.onlyInPt')}</p>}
     <h1>{title}</h1>
     <p class="meta">
-      {date && <time datetime={date.toISOString()}>{fmt.format(date)}</time>}
+      {date && <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, locale)}</time>}
       <span>{minutes} {t(locale, 'blog.min')}</span>
       {tags.map((tag) => <span class="tag">{tag}</span>)}
     </p>
@@ -24,7 +24,7 @@ const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
   </article>
 </Base>
 <style>
-  .post { padding: 48px 0 24px; max-width: 70ch; }
+  .post { padding-block: 48px 24px; max-width: 70ch; }
   .back a { color: var(--ink); text-underline-offset: 3px; font-size: 14.5px; }
   h1 { font-size: clamp(32px, 6vw, 46px); margin: 18px 0 10px; }
   .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--mute); font-size: 14px; margin-bottom: 28px; }

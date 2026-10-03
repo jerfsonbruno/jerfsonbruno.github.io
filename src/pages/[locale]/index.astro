@@ -4,6 +4,7 @@ import Hero from '../../components/Hero.astro';
 import Card from '../../components/Card.astro';
 import { LOCALES, t, localePath, type Locale } from '../../i18n';
 import { listForLocale, readingMinutes } from '../../lib/posts';
+import { formatDate } from '../../lib/date';
 import { getBlogEntries } from '../../lib/collections';
 
 export function getStaticPaths() {
@@ -13,7 +14,6 @@ const { locale } = Astro.props as { locale: Locale };
 
 const blog = await getBlogEntries();
 const latest = listForLocale(blog, locale).slice(0, 3);
-const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
 const areas = ['a1', 'a2', 'a3'];
 ---
 <Base title={`Jerfson Bruno`} description={t(locale, 'home.lead')} locale={locale}>
@@ -43,7 +43,7 @@ const areas = ['a1', 'a2', 'a3'];
           <div class="grid">
             {latest.map(({ entry }) => (
               <Card accent="blog" href={localePath(locale, `blog/${entry.id}`)} title={entry.title} text={entry.summary}
-                meta={`${entry.date ? fmt.format(entry.date) + ' · ' : ''}${readingMinutes(entry.body)} ${t(locale, 'home.blog.min')}`} />
+                meta={`${entry.date ? formatDate(entry.date, locale) + ' · ' : ''}${readingMinutes(entry.body)} ${t(locale, 'home.blog.min')}`} />
             ))}
           </div>
           <p class="more"><a href={localePath(locale, 'blog')}>{t(locale, 'home.blog.all')}</a></p>

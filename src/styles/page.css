@@ -1,4 +1,4 @@
-.page { padding: 56px 0 24px; }
+.page { padding-block: 56px 24px; }
 .page h1 { font-size: clamp(34px, 6vw, 48px); margin: 0 0 8px; }
 .page .lead { color: var(--mute); max-width: 62ch; margin-bottom: 8px; }
 .page section { padding: 36px 0; border-top: 1px solid var(--line); margin-top: 28px; }
