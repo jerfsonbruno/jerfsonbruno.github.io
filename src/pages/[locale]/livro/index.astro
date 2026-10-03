@@ -1,0 +1,61 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BookCover from '../../../components/BookCover.astro';
+import BookProgress from '../../../components/BookProgress.astro';
+import NewsletterForm from '../../../components/NewsletterForm.astro';
+import { book } from '../../../data';
+import { LOCALES, t, localePath, type Locale } from '../../../i18n';
+import { listForLocale } from '../../../lib/posts';
+import { publishedChapterCount } from '../../../lib/book';
+import { getBookEntries } from '../../../lib/collections';
+import '../../../styles/page.css';
+export function getStaticPaths() {
+  return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const all = await getBookEntries();
+const items = listForLocale(all, locale);
+const published = publishedChapterCount(all);
+const byNum = new Map(items.map((i) => [i.entry.chapter ?? 0, i]));
+const numbers = Array.from({ length: Math.max(book.totalChapters, ...byNum.keys()) }, (_, i) => i + 1);
+---
+<Base title={`${book.title[locale]} · Jerfson Bruno`} description={book.subtitle[locale]} locale={locale}>
+  <div class="wrap page">
+    <div class="hero">
+      <BookCover locale={locale} />
+      <div>
+        <h1>{book.title[locale]}</h1>
+        <p class="lead">{book.subtitle[locale]}</p>
+        <BookProgress locale={locale} published={published} />
+      </div>
+    </div>
+    <section>
+      <h2>{t(locale, 'book.chapters')}</h2>
+      <ul class="chs">
+        {numbers.map((n) => {
+          const it = byNum.get(n);
+          return it ? (
+            <li><a class="ch" href={localePath(locale, `livro/${it.entry.id}`)}>
+              <small>{t(locale, 'book.chapter')} {n}</small><b>{it.entry.title}</b>
+              {it.fallback && <em>{t(locale, 'common.onlyInPt')}</em>}
+            </a></li>
+          ) : (
+            <li><div class="ch soon"><small>{t(locale, 'book.chapter')} {n}</small><b>{t(locale, 'book.soon')}</b></div></li>
+          );
+        })}
+      </ul>
+    </section>
+    <NewsletterForm locale={locale} />
+  </div>
+</Base>
+<style>
+  .hero { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+  .chs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .ch { display: grid; gap: 4px; height: 100%; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--acc-book); border-radius: 12px; background: var(--bg2); color: var(--ink); text-decoration: none; }
+  a.ch:hover { background: color-mix(in srgb, var(--acc-book) 10%, var(--bg2)); }
+  .ch small { color: var(--mute); }
+  .ch em { color: var(--mute); font-size: 13px; }
+  .ch.soon { border-style: dashed; border-left-style: dashed; border-left-color: var(--line); }
+  .ch.soon b { color: var(--mute); font-weight: 500; }
+  @media (min-width: 821px) { .hero { grid-template-columns: 230px 1fr; gap: 40px; } }
+</style>

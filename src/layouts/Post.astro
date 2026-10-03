@@ -6,14 +6,16 @@ import { t, localePath, type Locale } from '../i18n';
 interface Props {
   title: string; summary?: string; locale: Locale; date?: Date; tags?: string[];
   minutes: number; fallback: boolean; alternates?: { lang: Locale; href: string }[];
+  backHref?: string; backLabel?: string; kicker?: string; accent?: 'blog' | 'book';
 }
-const { title, summary, locale, date, tags = [], minutes, fallback, alternates = [] } = Astro.props;
+const { title, summary, locale, date, tags = [], minutes, fallback, alternates = [], backHref, backLabel, kicker, accent = 'blog' } = Astro.props;
 ---
 <Base title={`${title} · Jerfson Bruno`} description={summary} locale={locale}>
   {alternates.map((a) => <link slot="head" rel="alternate" hreflang={a.lang} href={a.href} />)}
-  <article class="wrap post">
-    <p class="back"><a href={localePath(locale, 'blog')}>{t(locale, 'blog.back')}</a></p>
+  <article class={`wrap post ${accent}`}>
+    <p class="back"><a href={backHref ?? localePath(locale, 'blog')}>{backLabel ?? t(locale, 'blog.back')}</a></p>
     {fallback && <p class="notice" role="note">{t(locale, 'common.onlyInPt')}</p>}
+    {kicker && <p class="kick">{kicker}</p>}
     <h1>{title}</h1>
     <p class="meta">
       {date && <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, locale)}</time>}
@@ -30,6 +32,10 @@ const { title, summary, locale, date, tags = [], minutes, fallback, alternates =
   .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--mute); font-size: 14px; margin-bottom: 28px; }
   .tag { border: 1px solid var(--acc-blog); border-radius: 999px; padding: 0 8px; }
   .notice { border: 1px dashed var(--acc-blog); border-radius: 10px; padding: 10px 14px; color: var(--ink); margin: 18px 0 0; }
+  .book .notice { border-color: var(--acc-book); }
+  .book .tag { border-color: var(--acc-book); }
+  .kick { margin: 18px 0 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); }
+  .kick + h1 { margin-top: 4px; }
   .prose { line-height: 1.7; overflow-wrap: break-word; }
   .prose :global(img) { max-width: 100%; height: auto; }
   .prose :global(pre) { overflow-x: auto; max-width: 100%; padding: 14px; background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; }

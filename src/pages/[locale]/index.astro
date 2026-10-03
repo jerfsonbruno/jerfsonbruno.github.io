@@ -5,7 +5,10 @@ import Card from '../../components/Card.astro';
 import { LOCALES, t, localePath, type Locale } from '../../i18n';
 import { listForLocale, readingMinutes } from '../../lib/posts';
 import { formatDate } from '../../lib/date';
-import { getBlogEntries } from '../../lib/collections';
+import { getBlogEntries, getBookEntries } from '../../lib/collections';
+import BookCover from '../../components/BookCover.astro';
+import BookProgress from '../../components/BookProgress.astro';
+import { publishedChapterCount } from '../../lib/book';
 
 export function getStaticPaths() {
   return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
@@ -14,6 +17,7 @@ const { locale } = Astro.props as { locale: Locale };
 
 const blog = await getBlogEntries();
 const latest = listForLocale(blog, locale).slice(0, 3);
+const published = publishedChapterCount(await getBookEntries());
 const areas = ['a1', 'a2', 'a3'];
 ---
 <Base title={`Jerfson Bruno`} description={t(locale, 'home.lead')} locale={locale}>
@@ -53,11 +57,12 @@ const areas = ['a1', 'a2', 'a3'];
 
     <section id="livro" class="rv">
       <div class="book">
-        <div class="cover"><span>{t(locale, 'home.book.cover')}</span><b>{t(locale, 'home.book.coverTitle')}</b><span>Jerfson Bruno</span></div>
+        <BookCover locale={locale} size="sm" />
         <div>
           <div class="kicker k-book">{t(locale, 'home.book.kicker')}</div>
           <h2>{t(locale, 'home.book.title')}</h2>
           <p class="sub">{t(locale, 'home.book.sub')}</p>
+          <BookProgress locale={locale} published={published} />
           <a class="btn" href={localePath(locale, 'livro')}>{t(locale, 'home.book.cta')}</a>
         </div>
       </div>
@@ -75,12 +80,8 @@ const areas = ['a1', 'a2', 'a3'];
   .more { margin-top: 16px; }
   .more a { text-underline-offset: 4px; }
   .book { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; background: linear-gradient(135deg, var(--bg2), color-mix(in srgb, var(--acc-book) 10%, var(--bg2))); border: 1px solid var(--line); border-radius: 24px; padding: 28px; }
-  .cover { aspect-ratio: 3/4; max-width: 170px; border-radius: 6px 14px 14px 6px; background: linear-gradient(160deg, var(--acc-book), color-mix(in srgb, var(--acc-book) 35%, #000)); box-shadow: 12px 16px 34px #0007; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; color: #fff; font-family: var(--font-serif); transform: perspective(900px) rotateY(-12deg); transition: transform 0.4s; }
-  .cover:hover { transform: perspective(900px) rotateY(0); }
-  .cover b { font-size: 24px; line-height: 1.05; }
-  .cover span { font-size: 12px; font-family: var(--font-sans); }
-  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 600; border: 1px solid var(--acc-book); text-decoration: none; }
-  @media (min-width: 821px) { .book { grid-template-columns: 230px 1fr; gap: 40px; padding: 36px; } .cover { max-width: none; } }
+  .btn { margin-top: 20px; display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 600; border: 1px solid var(--acc-book); text-decoration: none; }
+  @media (min-width: 821px) { .book { grid-template-columns: 230px 1fr; gap: 40px; padding: 36px; } }
   :global(html.js .rv) { opacity: 0; transform: translateY(26px); transition: opacity 0.7s, transform 0.7s; }
   :global(html.js .rv.in) { opacity: 1; transform: none; }
 </style>

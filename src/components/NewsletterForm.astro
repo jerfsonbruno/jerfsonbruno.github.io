@@ -1,0 +1,24 @@
+---
+import { book } from '../data';
+import { t, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { enabled, action } = book.newsletter;
+---
+{enabled && (
+  <form class="nl" method="post" action={action}>
+    <label for="nl-email">{t(locale, 'book.newsletter.title')}</label>
+    <div class="f">
+      <input id="nl-email" type="email" name="email" required autocomplete="email" placeholder={t(locale, 'book.newsletter.email')} />
+      <button type="submit">{t(locale, 'book.newsletter.submit')}</button>
+    </div>
+  </form>
+)}
+<style>
+  .nl { margin-top: 28px; }
+  .nl label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--ink); }
+  .f { display: flex; flex-wrap: wrap; gap: 10px; }
+  input { flex: 1 1 220px; min-width: 0; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); color: var(--ink); font: inherit; }
+  button { padding: 11px 20px; border-radius: 10px; border: 1px solid var(--acc-book); background: transparent; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+  input:focus-visible, button:focus-visible { outline: 2px solid var(--acc-book); outline-offset: 2px; }
+</style>

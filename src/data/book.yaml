@@ -1,0 +1,13 @@
+title:
+  pt: "Título provisório"
+  en: "Working title"
+  es: "Título provisional"
+subtitle:
+  pt: "Um livro escrito em público, capítulo a capítulo"
+  en: "A book written in public, one chapter at a time"
+  es: "Un libro escrito en público, capítulo a capítulo"
+# Provisional: the author will set the real number of chapters.
+totalChapters: 10
+newsletter:
+  enabled: false
+  action: ''

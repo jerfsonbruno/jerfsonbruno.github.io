@@ -17,3 +17,4 @@ export interface Education { institution: string; degree: L10n; period: string; 
 export interface Award { title: L10n; org: string; year: number; note?: L10n }
 export interface WorkEntry { org: string; role: L10n; place: string; period: string; description: L10n }
 export interface Service { role: L10n; org: string; period: string; note?: L10n }
+export interface Book { title: L10n; subtitle: L10n; totalChapters: number; newsletter: { enabled: boolean; action: string } }

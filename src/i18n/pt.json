@@ -149,5 +149,22 @@
     "contact": "Contato",
     "email": "E-mail",
     "links": "Perfis"
+  },
+  "book": {
+    "title": "Livro",
+    "lead": "Escrito em público: cada capítulo sai aberto para leitura.",
+    "chapter": "Capítulo",
+    "soon": "em breve",
+    "progress": "Progresso",
+    "published": "capítulos publicados",
+    "back": "← Voltar ao livro",
+    "prev": "← Capítulo anterior",
+    "next": "Próximo capítulo →",
+    "chapters": "Capítulos",
+    "newsletter": {
+      "title": "Receba os novos capítulos",
+      "email": "Seu e-mail",
+      "submit": "Assinar"
+    }
   }
 }

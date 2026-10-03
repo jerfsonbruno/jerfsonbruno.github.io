@@ -1,0 +1,27 @@
+---
+import { book } from '../data';
+import { t, type Locale } from '../i18n';
+import { bookProgress } from '../lib/book';
+interface Props { locale: Locale; published: number }
+const { locale, published } = Astro.props;
+const { percent, label } = bookProgress(book.totalChapters, published);
+---
+<div class="bp rv-bar" style={`--w:${percent}%`}>
+  <div class="row"><span>{t(locale, 'book.progress')}</span><b>{label} {t(locale, 'book.published')}</b></div>
+  <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={percent} aria-label={t(locale, 'book.progress')}><i></i></div>
+</div>
+<style>
+  .bp .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 14px; color: var(--mute); margin-bottom: 8px; }
+  .bp .row b { color: var(--ink); font-weight: 600; }
+  .track { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .track i { display: block; height: 100%; width: var(--w); background: var(--acc-book); border-radius: 999px; }
+  :global(html.js .bp:not(.in) .track i) { width: 0; }
+  :global(html.js .bp .track i) { transition: width 1s ease; }
+  @media (prefers-reduced-motion: reduce) { :global(html.js .bp .track i) { transition: none; } }
+</style>
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.bp').forEach((el) => io.observe(el));
+</script>

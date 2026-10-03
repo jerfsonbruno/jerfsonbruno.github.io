@@ -8,3 +8,10 @@ export async function getBlogEntries(): Promise<Entry[]> {
     body: e.body ?? '',
   }));
 }
+
+export async function getBookEntries(): Promise<Entry[]> {
+  return (await getCollection('livro')).map((e) => ({
+    id: e.id, lang: e.data.lang, translationKey: e.data.translationKey, draft: e.data.draft,
+    title: e.data.title, summary: e.data.summary, chapter: e.data.chapter, body: e.body ?? '',
+  }));
+}

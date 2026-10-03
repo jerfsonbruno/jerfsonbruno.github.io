@@ -149,5 +149,22 @@
     "contact": "Contact",
     "email": "E-mail",
     "links": "Profiles"
+  },
+  "book": {
+    "title": "Book",
+    "lead": "Written in public: each chapter is released open for reading.",
+    "chapter": "Chapter",
+    "soon": "coming soon",
+    "progress": "Progress",
+    "published": "chapters published",
+    "back": "← Back to the book",
+    "prev": "← Previous chapter",
+    "next": "Next chapter →",
+    "chapters": "Chapters",
+    "newsletter": {
+      "title": "Get new chapters",
+      "email": "Your email",
+      "submit": "Subscribe"
+    }
   }
 }

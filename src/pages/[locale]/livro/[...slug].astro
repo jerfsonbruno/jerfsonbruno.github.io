@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import Post from '../../../layouts/Post.astro';
+import { LOCALES, t, localePath, type Locale } from '../../../i18n';
+import { listForLocale, readingMinutes } from '../../../lib/posts';
+import { getBookEntries } from '../../../lib/collections';
+
+export async function getStaticPaths() {
+  const entries = await getBookEntries();
+  const docs = await getCollection('livro');
+  return LOCALES.flatMap((locale: Locale) => {
+    const list = listForLocale(entries, locale);
+    return list.map(({ entry, fallback }, i) => {
+      const alternates = entries
+        .filter((e) => !e.draft && e.translationKey === entry.translationKey)
+        .map((e) => ({ lang: e.lang, href: new URL(localePath(e.lang, `livro/${e.id}`), 'https://jerfsonbruno.github.io').href }));
+      const nav = (l?: { entry: { id: string; title: string } }) => l && { href: localePath(locale, `livro/${l.entry.id}`), title: l.entry.title };
+      return {
+        params: { locale, slug: entry.id },
+        props: { locale, entry, fallback, alternates, doc: docs.find((d) => d.id === entry.id)!, prev: nav(list[i - 1]) ?? null, next: nav(list[i + 1]) ?? null },
+      };
+    });
+  });
+}
+const { locale, entry, fallback, alternates, doc, prev, next } = Astro.props;
+const { Content } = await render(doc);
+---
+<Post title={entry.title} summary={entry.summary} locale={locale} minutes={readingMinutes(entry.body)} fallback={fallback}
+  alternates={alternates} backHref={localePath(locale, 'livro')} backLabel={t(locale, 'book.back')}
+  kicker={`${t(locale, 'book.chapter')} ${entry.chapter}`} accent="book">
+  <Content />
+  <nav class="pn" aria-label={t(locale, 'book.chapters')}>
+    {prev ? <a href={prev.href} rel="prev">{t(locale, 'book.prev')}<b>{prev.title}</b></a> : <span></span>}
+    {next ? <a href={next.href} rel="next">{t(locale, 'book.next')}<b>{next.title}</b></a> : <span></span>}
+  </nav>
+</Post>
+<style>
+  .pn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .pn a { display: grid; gap: 2px; color: var(--ink); text-underline-offset: 3px; max-width: 100%; }
+  .pn b { font-weight: 600; }
+</style>
