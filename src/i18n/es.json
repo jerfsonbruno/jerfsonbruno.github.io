@@ -1,0 +1,4 @@
+{
+  "nav": { "home": "Inicio", "research": "Investigación", "publications": "Publicaciones", "teaching": "Docencia", "blog": "Blog", "book": "Libro", "about": "Acerca de" },
+  "common": { "readMore": "Leer más", "downloadCv": "Descargar CV", "copyCitation": "Copiar cita", "onlyInPt": "Disponible solo en portugués", "noResults": "No se encontraron resultados" }
+}

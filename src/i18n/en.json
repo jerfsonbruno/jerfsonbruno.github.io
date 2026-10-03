@@ -1,0 +1,4 @@
+{
+  "nav": { "home": "Home", "research": "Research", "publications": "Publications", "teaching": "Teaching", "blog": "Blog", "book": "Book", "about": "About" },
+  "common": { "readMore": "Read more", "downloadCv": "Download CV", "copyCitation": "Copy citation", "onlyInPt": "Available only in Portuguese", "noResults": "No results found" }
+}
