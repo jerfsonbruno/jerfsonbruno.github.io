@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { LOCALES, t, type Locale } from '../../i18n';
 import '../../styles/page.css';
+import { formatPeriod } from '../../lib/period';
 export function getStaticPaths() {
   return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
 }
@@ -50,7 +51,7 @@ const years = [...new Set(committees.map((c) => c.year))].sort((a, b) => b - a);
         {positions.map((p) => (
           <li class="row">
             <b>{p.role[locale]} · {p.institution}</b>
-            <span class="meta">{p.place} · {p.period}</span>
+            <span class="meta">{p.place} · {formatPeriod(p.period, locale)}</span>
             {p.note && <p>{p.note[locale]}</p>}
           </li>
         ))}

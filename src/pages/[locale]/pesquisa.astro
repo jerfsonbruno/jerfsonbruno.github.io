@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { LOCALES, t, type Locale } from '../../i18n';
 import '../../styles/page.css';
+import { formatPeriod } from '../../lib/period';
 export function getStaticPaths() {
   return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
 }
@@ -30,7 +31,7 @@ const areas = ['a1', 'a2', 'a3'];
           {projects.map((p) => (
             <li class="row">
               <b>{p.title[locale]}</b>
-              <span class="meta">{p.institution} · {p.period}</span>
+              <span class="meta">{p.institution} · {formatPeriod(p.period, locale)}</span>
               <span class="meta">{p.role[locale]}{p.funding ? ` · ${t(locale, 'research.fundedBy')}: ${p.funding}` : ''}</span>
             </li>
           ))}

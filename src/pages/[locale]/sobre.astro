@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import CvButton from '../../components/CvButton.astro';
 import { LOCALES, t, type Locale } from '../../i18n';
 import '../../styles/page.css';
+import { formatPeriod } from '../../lib/period';
 export function getStaticPaths() {
   return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
 }
@@ -10,7 +11,6 @@ const { locale } = Astro.props as { locale: Locale };
 import { education, positions, awards, work, service } from '../../data';
 import { SITE } from '../../lib/site';
 const links = [['GitHub', SITE.github], ['LinkedIn', SITE.linkedin], ['ORCID', SITE.orcid], ['Lattes', SITE.lattes]].filter(([, u]) => u);
-const present = (p: string) => p.replace('present', t(locale, 'common.present'));
 ---
 <Base title={`${t(locale, 'about.title')} · Jerfson Bruno`} description={t(locale, 'about.lead')} locale={locale}>
   <div class="wrap page">
@@ -24,7 +24,7 @@ const present = (p: string) => p.replace('present', t(locale, 'common.present'))
         {education.map((e) => (
           <li class="row">
             <b>{e.degree[locale]} · {e.institution}</b>
-            <span class="meta">{e.place} · {e.period}</span>
+            <span class="meta">{e.place} · {formatPeriod(e.period, locale)}</span>
             {e.thesis && <p>{t(locale, 'about.thesis')}: {e.thesis}</p>}
             {e.note && <p>{e.note[locale]}</p>}
           </li>
@@ -37,7 +37,7 @@ const present = (p: string) => p.replace('present', t(locale, 'common.present'))
         {positions.map((p) => (
           <li class="row">
             <b>{p.role[locale]} · {p.institution}</b>
-            <span class="meta">{p.place} · {present(p.period)}</span>
+            <span class="meta">{p.place} · {formatPeriod(p.period, locale)}</span>
             {p.note && <p>{p.note[locale]}</p>}
           </li>
         ))}
@@ -61,7 +61,7 @@ const present = (p: string) => p.replace('present', t(locale, 'common.present'))
         {work.map((w) => (
           <li class="row">
             <b>{w.org} · {w.role[locale]}</b>
-            <span class="meta">{w.place} · {w.period}</span>
+            <span class="meta">{w.place} · {formatPeriod(w.period, locale)}</span>
             <p>{w.description[locale]}</p>
           </li>
         ))}
@@ -73,7 +73,7 @@ const present = (p: string) => p.replace('present', t(locale, 'common.present'))
         {service.map((s) => (
           <li class="row">
             <b>{s.role[locale]}</b>
-            <span class="meta">{s.org} · {present(s.period)}</span>
+            <span class="meta">{s.org} · {formatPeriod(s.period, locale)}</span>
             {s.note && <p>{s.note[locale]}</p>}
           </li>
         ))}
