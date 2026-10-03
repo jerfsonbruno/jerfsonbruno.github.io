@@ -1,0 +1,19 @@
+---
+import { t, type Locale } from '../i18n';
+import { cvFor, listAvailableCvs, cvSize } from '../lib/cv';
+interface Props { locale: Locale; variant?: 'button' | 'link' }
+const { locale, variant = 'button' } = Astro.props;
+const cv = cvFor(locale, listAvailableCvs());
+const size = cv ? cvSize(cv.href) : '';
+const label = cv ? [t(locale, 'common.downloadCv'), 'PDF', cv.lang.toUpperCase(), size].filter(Boolean).join(' · ') : '';
+---
+{cv && (
+  <a class={variant === 'button' ? 'btn s' : 'cv-link'} href={cv.href} download
+     {...(cv.lang !== locale ? { hreflang: cv.lang, lang: cv.lang } : {})}>{label}</a>
+)}
+<style>
+  .btn { padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; display: inline-block; transition: transform 0.15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.s { border: 1px solid var(--line); }
+  .cv-link { color: var(--ink); }
+</style>

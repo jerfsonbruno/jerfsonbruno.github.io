@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CvButton from '../../components/CvButton.astro';
 import { LOCALES, t, type Locale } from '../../i18n';
 import '../../styles/page.css';
 export function getStaticPaths() {
@@ -16,7 +17,7 @@ const present = (p: string) => p.replace('present', t(locale, 'common.present'))
     <h1>{t(locale, 'about.title')}</h1>
     <p class="lead">{t(locale, 'about.bio')}</p>
     <p class="lead">{t(locale, 'about.bio2')}</p>
-    <!-- CvButton: Task 11 -->
+    <p><CvButton locale={locale} /></p>
     <section>
       <h2>{t(locale, 'about.education')}</h2>
       <ul class="rows">

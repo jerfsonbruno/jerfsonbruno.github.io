@@ -1,6 +1,7 @@
 ---
 import { t, localePath, type Locale } from '../i18n';
 import DensityCurves from './DensityCurves.astro';
+import CvButton from './CvButton.astro';
 import StatStrip from './StatStrip.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -20,6 +21,7 @@ const chips = [0, 1, 2].map((i) => t(locale, `home.chips.${i}`));
         <a class="btn p" href={localePath(locale, 'blog')}>{t(locale, 'home.cta.blog')}</a>
         <a class="btn s" href={localePath(locale, 'livro')}>{t(locale, 'home.cta.book')}</a>
         <a class="btn s" href={localePath(locale, 'sobre')}>{t(locale, 'home.cta.about')}</a>
+        <CvButton locale={locale} />
       </div>
     </div>
     <div class="photo">

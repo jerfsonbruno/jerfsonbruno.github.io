@@ -33,6 +33,6 @@ const { title, description, locale } = Astro.props;
   <body>
     <Header locale={locale} pathname={Astro.url.pathname} />
     <main><slot /></main>
-    <Footer />
+    <Footer locale={locale} />
   </body>
 </html>

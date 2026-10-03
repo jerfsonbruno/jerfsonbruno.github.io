@@ -1,5 +1,11 @@
 ---
 import { SITE } from '../lib/site';
+import type { Locale } from '../i18n';
+import { cvFor, listAvailableCvs } from '../lib/cv';
+import CvButton from './CvButton.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const hasCv = cvFor(locale, listAvailableCvs()) !== null;
 const year = new Date().getFullYear();
 const links = [
   { label: 'GitHub', href: SITE.github },
@@ -14,7 +20,7 @@ const links = [
     <span>© {year} {SITE.name}</span>
     <ul class="social">
       {links.map((l) => <li><a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>{l.label}</a></li>)}
-      <slot name="cv" />
+      {hasCv && <li><CvButton locale={locale} variant="link" /></li>}
     </ul>
   </div>
 </footer>
