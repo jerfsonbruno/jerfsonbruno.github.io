@@ -5,7 +5,7 @@ tags: ["R", "IA", "Saúde"]
 lang: pt
 translationKey: deteccao-cancer-de-mama
 draft: false
-summary: "O principal objetivo deste texto é mostrar como é possível, utilizando apenas recursos gratuitos da internet, realizar um projeto de data science do início ao fim. Vamos treinar um algoritmo de..."
+summary: "O principal objetivo deste texto é mostrar como realizar um projeto de data science do início ao fim usando apenas recursos gratuitos da internet."
 ---
 
 Introdução

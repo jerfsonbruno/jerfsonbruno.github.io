@@ -5,7 +5,7 @@ tags: ["R", "Saúde", "Visualização"]
 lang: pt
 translationKey: coronavirus-no-mundo
 draft: false
-summary: "Um vírus que foi relatado pela primeira vez na cidade chinesa de Wuhan, agora se espalhou para mais de uma dúzia de países em todo o mundo, provocando uma crise econômica e de saúde sem..."
+summary: "Um vírus relatado pela primeira vez em Wuhan, na China, se espalhou por mais de uma dúzia de países e provocou uma crise econômica e de saúde sem precedentes."
 ---
 
 Um vírus que foi relatado pela primeira vez na cidade chinesa de Wuhan,

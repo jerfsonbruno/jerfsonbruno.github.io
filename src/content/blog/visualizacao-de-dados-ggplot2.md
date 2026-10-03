@@ -5,7 +5,7 @@ tags: ["R", "Visualização"]
 lang: pt
 translationKey: visualizacao-de-dados-ggplot2
 draft: false
-summary: "- Mostrar um forma de pensar a construção de graficos a partir do gramática do ggplot;"
+summary: "Mostrar uma forma de pensar a construção de gráficos a partir da gramática do ggplot e aplicá-la com o pacote ggplot2 e suas extensões no R."
 ---
 
 Objetivo

@@ -5,7 +5,7 @@ tags: ["R", "Estatística"]
 lang: pt
 translationKey: resistencia-dos-vidros
 draft: false
-summary: "Na minha graduação fiz vários relatórios, das mais diversas disciplinas. Aqui, irei apresentar um resumo de um desses relatórios. Esse Relatório foi feito na disciplina de MLG, ministrado pela..."
+summary: "Resumo de um relatório de graduação da disciplina de MLG sobre como voltagem e temperatura afetam o tempo médio de resistência dos vidros."
 ---
 
 `Na minha graduação fiz vários relatórios, das mais diversas disciplinas. Aqui, irei apresentar um resumo de um desses relatórios. Esse Relatório foi feito na disciplina de MLG, ministrado pela Prof. Dra. Michelli Karinne Barros da Silva.`
