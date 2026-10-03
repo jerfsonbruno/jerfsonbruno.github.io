@@ -1,0 +1,26 @@
+---
+import PubTimelineItem from './PubTimelineItem.astro';
+import type { PubGroup } from '../lib/pubs';
+import type { Locale } from '../i18n';
+interface Props { groups: PubGroup[]; locale: Locale; headingLevel?: 'h2' | 'h3' }
+const { groups, locale, headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
+---
+{groups.map((g) => (
+  <section class="yr" data-yr>
+    <Heading class="year">{g.year}</Heading>
+    <ol class="items">{g.items.map((pub) => <PubTimelineItem pub={pub} locale={locale} />)}</ol>
+  </section>
+))}
+<style is:global>
+  .yr, .page section.yr { display: grid; grid-template-columns: 96px 1fr; gap: 0 20px; padding: 26px 0 0; margin-top: 0; border-top: 0; }
+  .yr[hidden] { display: none; }
+  .yr .year { margin: 0; font-family: var(--font-serif); font-size: 2.2rem; line-height: 1; font-weight: 600; color: var(--acc-research); }
+  .yr h3.year { font-size: 1.8rem; }
+  .yr .items { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); min-width: 0; }
+  .yr .items > .item:last-child { padding-bottom: 8px; }
+  @media (max-width: 600px) {
+    .yr, .page section.yr { grid-template-columns: 1fr; gap: 14px 0; }
+    .yr .items { margin-left: 5px; }
+  }
+</style>

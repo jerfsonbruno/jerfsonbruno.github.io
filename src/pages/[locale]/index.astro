@@ -6,8 +6,9 @@ import { LOCALES, t, localePath, type Locale } from '../../i18n';
 import { listForLocale, readingMinutes } from '../../lib/posts';
 import { formatDate } from '../../lib/date';
 import { getBlogEntries, getBookEntries } from '../../lib/collections';
-import SelectedPubs from '../../components/SelectedPubs.astro';
-import { book } from '../../data';
+import PubTimeline from '../../components/PubTimeline.astro';
+import { groupByYear } from '../../lib/pubs';
+import { book, publications } from '../../data';
 import { isBookVisible } from '../../lib/visibility';
 import BookCover from '../../components/BookCover.astro';
 import BookProgress from '../../components/BookProgress.astro';
@@ -22,6 +23,7 @@ const blog = await getBlogEntries();
 const latest = listForLocale(blog, locale).slice(0, 3);
 const showBook = isBookVisible(book);
 const published = showBook ? publishedChapterCount(await getBookEntries()) : 0;
+const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], limit: 4 });
 const areas = ['a1', 'a2', 'a3'];
 ---
 <Base title={`Jerfson Bruno`} description={t(locale, 'home.lead')} locale={locale}>
@@ -30,7 +32,9 @@ const areas = ['a1', 'a2', 'a3'];
 
     <section id="publicacoes" class="rv">
       <div class="kicker k-research">{t(locale, 'home.publications.kicker')}</div>
-      <SelectedPubs locale={locale} limit={4} />
+      <h2>{t(locale, 'pub.selectedTitle')}</h2>
+      <PubTimeline groups={pubGroups} locale={locale} headingLevel="h3" />
+      <p class="more"><a href={localePath(locale, 'publicacoes')}>{t(locale, 'pub.seeAll')}</a></p>
     </section>
 
     <section id="pesquisa" class="rv">

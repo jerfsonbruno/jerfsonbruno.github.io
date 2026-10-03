@@ -6,17 +6,12 @@ export function getStaticPaths() {
   return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
 }
 const { locale } = Astro.props as { locale: Locale };
-import PubTimelineItem from '../../components/PubTimelineItem.astro';
+import PubTimeline from '../../components/PubTimeline.astro';
+import { groupByYear } from '../../lib/pubs';
 import { publications, talks, journals } from '../../data';
 import { anyMetrics } from '../../lib/journals';
 import { presentationsByYear } from '../../lib/talks';
-import type { Pub } from '../../data/types';
-const order: Pub['type'][] = ['article', 'accepted', 'chapter', 'full-paper', 'abstract', 'ip'];
-const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
-const groups = years.map((year) => ({
-  year,
-  items: order.flatMap((type) => publications.filter((p) => p.year === year && p.type === type)),
-}));
+const groups = groupByYear(publications);
 const showFootnote = anyMetrics(journals, publications);
 const talkGroups = presentationsByYear(talks);
 const filters = [['all', 'pub.filter.all'], ['articles', 'pub.filter.articles'], ['conf', 'pub.filter.conferences']] as const;
@@ -30,12 +25,7 @@ const filters = [['all', 'pub.filter.all'], ['articles', 'pub.filter.articles'],
         {filters.map(([id, key], i) => <button type="button" class="fchip" data-filter={id} aria-pressed={i === 0 ? 'true' : 'false'}>{t(locale, key)}</button>)}
       </div>
     )}
-    {groups.length === 0 ? <p class="empty">{t(locale, 'pub.empty')}</p> : groups.map((g) => (
-      <section class="yr" data-yr>
-        <h2>{g.year}</h2>
-        <ol class="items">{g.items.map((pub) => <PubTimelineItem pub={pub} locale={locale} />)}</ol>
-      </section>
-    ))}
+    {groups.length === 0 ? <p class="empty">{t(locale, 'pub.empty')}</p> : <PubTimeline groups={groups} locale={locale} />}
     {showFootnote && <p class="footnote">{t(locale, 'pub.footnote')}</p>}
     <section id="talks" class="talks">
       <h2 class="talks-title">{t(locale, 'pub.talks')}</h2>
@@ -64,22 +54,12 @@ const filters = [['all', 'pub.filter.all'], ['articles', 'pub.filter.articles'],
   .fchip:hover { border-color: var(--acc-research); }
   .fchip[aria-pressed='true'] { border-color: var(--acc-research); background: color-mix(in srgb, var(--acc-research) 18%, transparent); }
   .fchip:focus-visible { outline: 2px solid var(--acc-research); outline-offset: 2px; }
-  .yr, .page section.yr { display: grid; grid-template-columns: 96px 1fr; gap: 0 20px; padding: 26px 0 0; margin-top: 0; border-top: 0; }
-  .yr[hidden] { display: none; }
-  .yr h2, .yr .year { margin: 0; font-family: var(--font-serif); font-size: 2.2rem; line-height: 1; font-weight: 600; color: var(--acc-research); }
-  .yr .year { font-size: 1.8rem; }
-  .items { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
   .talks { margin-top: 40px; }
   .talks-title { margin: 0 0 6px; }
   .talk { position: relative; padding: 0 0 20px 26px; }
   .talk::before { content: ''; position: absolute; left: -6px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--acc-research); box-shadow: 0 0 0 4px var(--bg); }
   .tt { margin: 0; font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 1.1rem; line-height: 1.3; color: var(--ink); }
   .tm { margin: 4px 0 0; font-size: 14px; color: var(--mute); }
-  .items > :global(.item:last-child) { padding-bottom: 8px; }
-  @media (max-width: 600px) {
-    .yr, .page section.yr { grid-template-columns: 1fr; gap: 14px 0; }
-    .items { margin-left: 5px; }
-  }
 </style>
 <script>
   const root = document.querySelector('.pubfilter');
