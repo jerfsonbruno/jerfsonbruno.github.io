@@ -1,0 +1,105 @@
+---
+import type { Pub } from '../data/types';
+import { formatCitation } from '../lib/citation';
+import { formatBibtex, cleanVenue } from '../lib/bibtex';
+import { highlightAuthor, ME } from '../lib/authors';
+import { t, type Locale } from '../i18n';
+import { journals, openalex } from '../data';
+import { findJournal, formatSjr } from '../lib/journals';
+import { infoForDoi } from '../lib/openalex';
+import { formatMonthYear } from '../lib/date';
+interface Props { pub: Pub; locale: Locale }
+const { pub, locale } = Astro.props;
+const isArticle = pub.type === 'article' || pub.type === 'accepted';
+const group = isArticle ? 'articles' : 'conf';
+const journal = isArticle && pub.issn ? findJournal(journals, pub.issn) : undefined;
+const info = isArticle ? infoForDoi(openalex, pub.doi) : undefined;
+const authors = highlightAuthor(pub.authors, ME);
+const citation = formatCitation(pub);
+const bibtex = formatBibtex(pub);
+const venue = isArticle ? cleanVenue(pub.venue) : pub.venue;
+const cited = info?.citedBy && info.citedBy > 0 && info.openalexId ? info.citedBy : 0;
+const citedText = cited
+  ? t(locale, `pub.citedBy.${cited === 1 ? 'one' : 'other'}`).replace('{n}', String(cited)).replace('{date}', formatMonthYear(info!.fetchedAt, locale))
+  : '';
+const hasMetaRow = isArticle;
+---
+<li class={`item ${isArticle ? 'is-article' : 'is-other'}`} data-group={group}>
+  <div class="head">
+    <p class="venue">{venue}</p>
+    <span class="kind">{t(locale, `pub.kind.${pub.type}`)}</span>
+  </div>
+  <h3 class="title">{pub.title}</h3>
+  <p class="authors">{authors.map((a, i) => (<>{i > 0 && ', '}{a.me ? <b>{a.name}</b> : a.name}</>))}</p>
+  {hasMetaRow && (
+    <p class="metaRow">
+      {pub.details && <span>{pub.details}</span>}
+      {pub.issn && <span>{t(locale, 'pub.issnLabel')} {pub.issn}</span>}
+      <span>{pub.year}</span>
+      {journal?.sjr && <a class="chip" href={journal.sjr.url} rel="noopener">{formatSjr(journal.sjr)}</a>}
+      {journal?.qualis && <span class="chip">{t(locale, 'pub.qualis')} {journal.qualis.value} ({journal.qualis.quadrennium})</span>}
+      {journal?.jcr && <span class="chip">{t(locale, 'pub.jcr')} {journal.jcr.value} ({journal.jcr.year})</span>}
+      {info?.oa?.isOa && <span class="chip">{t(locale, 'pub.oa')}</span>}
+      {cited > 0 && <a href={`https://openalex.org/${info!.openalexId}`} rel="noopener">{citedText}</a>}
+    </p>
+  )}
+  <div class="actions">
+    {pub.doi && <a class="btn" href={`https://doi.org/${pub.doi}`} rel="noopener">{t(locale, 'pub.doi')}</a>}
+    {info?.oa?.url && <a class="btn" href={info.oa.url} rel="noopener">{t(locale, 'pub.oaLink')}</a>}
+    {pub.pdf && <a class="btn" href={pub.pdf} rel="noopener">{t(locale, 'pub.pdf')}</a>}
+    <button type="button" class="copy" data-text={citation} data-copied={t(locale, 'common.copied')}>{t(locale, 'common.copyCitation')}</button>
+    {isArticle && <button type="button" class="copy" data-text={bibtex} data-copied={t(locale, 'common.copied')}>{t(locale, 'pub.copyBibtex')}</button>}
+  </div>
+  {info?.abstract && (
+    <details class="abs">
+      <summary>{t(locale, 'pub.abstractToggle')}</summary>
+      <p class="abstract">{info.abstract}</p>
+      {info.keywords && info.keywords.length > 0 && (
+        <ul class="kw">{info.keywords.map((k) => <li>{k}</li>)}</ul>
+      )}
+      <p class="src">{t(locale, 'pub.source')}</p>
+    </details>
+  )}
+</li>
+<style>
+  .item { position: relative; list-style: none; padding: 0 0 28px 26px; }
+  .item[hidden] { display: none; }
+  .item::before { content: ''; position: absolute; left: -6px; top: 10px; width: 11px; height: 11px; border-radius: 50%; background: var(--acc-research); box-shadow: 0 0 0 4px var(--bg); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
+  .venue { margin: 0; font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 1.35rem; line-height: 1.25; color: var(--ink); }
+  .is-other .venue { font-size: 1.1rem; }
+  .kind { flex: none; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  .title { margin: 4px 0 6px; font-size: 1.02rem; font-weight: 500; line-height: 1.4; color: var(--ink); }
+  .authors { margin: 0 0 8px; font-size: 14px; color: var(--mute); }
+  .authors b { color: var(--ink); font-weight: 700; }
+  .metaRow { margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 12.5px; color: var(--mute); }
+  .metaRow a { color: var(--ink); }
+  .chip { border: 1px solid var(--line); border-radius: 99px; padding: 0 8px; color: var(--ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13.5px; }
+  .btn, .copy { font: inherit; font-size: 13.5px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 3px 11px; text-decoration: none; cursor: pointer; }
+  .btn:hover, .copy:hover { border-color: var(--acc-research); }
+  .copy { display: none; }
+  :global(html.js) .copy { display: inline-block; }
+  .abs { margin-top: 12px; }
+  .abs summary { cursor: pointer; color: var(--ink); font-size: 14px; }
+  .abstract { margin: 10px 0; font-size: 14.5px; max-width: 75ch; color: var(--ink); }
+  .kw { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .kw li { border: 1px solid var(--line); border-radius: 99px; padding: 1px 10px; font-size: 12.5px; color: var(--mute); }
+  .src { margin: 0; font-size: 12.5px; color: var(--mute); }
+  @media (max-width: 600px) {
+    .head { flex-direction: column; }
+    .kind { order: 2; }
+  }
+</style>
+<script>
+  document.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.copy[data-text]');
+    if (!btn) return;
+    try {
+      await navigator.clipboard.writeText(btn.dataset.text ?? '');
+      const orig = btn.textContent;
+      btn.textContent = btn.dataset.copied ?? 'ok';
+      setTimeout(() => { btn.textContent = orig; }, 1800);
+    } catch {}
+  });
+</script>

@@ -1,25 +1,25 @@
 ---
-import { publications, journals } from '../data';
-import { findJournal } from '../lib/journals';
+import { publications } from '../data';
+import { cleanVenue } from '../lib/bibtex';
 import { t, type Locale } from '../i18n';
 interface Props { locale: Locale; limit?: number }
 const { locale, limit = 4 } = Astro.props;
 const items = publications
   .filter((p) => p.type === 'article' || p.type === 'accepted')
   .sort((a, b) => b.year - a.year)
-  .slice(0, limit)
-  .map((p) => ({ pub: p, journal: p.issn ? findJournal(journals, p.issn) : undefined }));
+  .slice(0, limit);
 ---
 <div class="selected">
   <h2>{t(locale, 'pub.selectedTitle')}</h2>
   <ul>
-    {items.map(({ pub, journal }) => (
+    {items.map((pub) => (
       <li>
-        <span class="t">{pub.doi ? <a href={`https://doi.org/${pub.doi}`} rel="noopener">{pub.title}</a> : pub.title}</span>
+        <span class="j">{cleanVenue(pub.venue)}</span>
+        <span class="t">{pub.title}</span>
         <span class="m">
-          {journal?.title ?? pub.venue} · {pub.year}
-          {journal?.sjr && <span class="q" title={`SJR ${journal.sjr.value.toFixed(3)} (${journal.sjr.year})`}>{journal.sjr.quartile}</span>}
-          {pub.type === 'accepted' && <span class="st"> · {t(locale, 'pub.accepted')}</span>}
+          {pub.year}
+          {pub.type === 'accepted' && <span> · {t(locale, 'pub.accepted')}</span>}
+          {pub.doi && <> · <a href={`https://doi.org/${pub.doi}`} rel="noopener">{t(locale, 'pub.doi')}</a></>}
         </span>
       </li>
     ))}
@@ -27,10 +27,11 @@ const items = publications
   <a class="all" href={`/${locale}/publicacoes/`}>{t(locale, 'pub.seeAll')}</a>
 </div>
 <style>
-  .selected ul { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 12px; }
+  .selected ul { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 16px; }
   li { display: grid; gap: 2px; }
-  .t a { color: var(--ink); }
-  .m { color: var(--mute); font-size: 14px; }
-  .q { margin-left: 6px; border: 1px solid var(--line); border-radius: 99px; padding: 0 7px; font-size: 12px; color: var(--mute); }
+  .j { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 1.1rem; line-height: 1.3; color: var(--ink); }
+  .t { color: var(--ink); font-size: 15px; font-weight: 500; }
+  .m { color: var(--mute); font-size: 13.5px; }
+  .m a { color: var(--ink); }
   .all { color: var(--ink); }
 </style>

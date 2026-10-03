@@ -97,14 +97,6 @@
   "pub": {
     "title": "Publicações",
     "lead": "Artigos, capítulos, trabalhos em congressos e propriedade intelectual.",
-    "type": {
-      "article": "Artigos em periódicos",
-      "accepted": "Aceito para publicação",
-      "chapter": "Capítulos de livro",
-      "full-paper": "Trabalhos completos em congressos",
-      "abstract": "Resumos em congressos",
-      "ip": "Propriedade intelectual"
-    },
     "doi": "DOI",
     "pdf": "PDF",
     "empty": "Nenhuma publicação cadastrada.",
@@ -121,7 +113,30 @@
     "footnote": "O SJR vem do SCImago e vale para o ano indicado; os valores mudam todo ano. Qualis e JCR aparecem quando disponíveis.",
     "selectedTitle": "Publicações selecionadas",
     "seeAll": "Ver todas as publicações →",
-    "accepted": "aceito para publicação"
+    "accepted": "aceito para publicação",
+    "kind": {
+      "article": "Artigo",
+      "accepted": "Aceito para publicação",
+      "chapter": "Capítulo",
+      "full-paper": "Trabalho completo",
+      "abstract": "Resumo",
+      "ip": "Propriedade intelectual"
+    },
+    "filter": {
+      "label": "Filtrar publicações",
+      "all": "Todos",
+      "articles": "Artigos",
+      "conferences": "Congressos e capítulos"
+    },
+    "abstractToggle": "Resumo e palavras-chave",
+    "source": "Fonte: OpenAlex",
+    "oa": "Acesso aberto",
+    "oaLink": "Texto completo",
+    "citedBy": {
+      "one": "{n} citação · OpenAlex, {date}",
+      "other": "{n} citações · OpenAlex, {date}"
+    },
+    "copyBibtex": "Copiar BibTeX"
   },
   "research": {
     "title": "Pesquisa",

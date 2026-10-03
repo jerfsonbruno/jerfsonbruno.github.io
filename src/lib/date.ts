@@ -6,3 +6,8 @@ const TAGS: Record<Locale, string> = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' };
 export function formatDate(date: Date, locale: Locale): string {
   return new Intl.DateTimeFormat(TAGS[locale], { dateStyle: 'long', timeZone: 'UTC' }).format(date);
 }
+
+/** "outubro de 2026" / "October 2026" for an ISO date (UTC). */
+export function formatMonthYear(iso: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(TAGS[locale], { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
+}

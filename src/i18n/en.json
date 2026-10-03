@@ -97,14 +97,6 @@
   "pub": {
     "title": "Publications",
     "lead": "Articles, chapters, conference papers and intellectual property.",
-    "type": {
-      "article": "Journal articles",
-      "accepted": "Accepted for publication",
-      "chapter": "Book chapters",
-      "full-paper": "Full papers in conference proceedings",
-      "abstract": "Conference abstracts",
-      "ip": "Intellectual property"
-    },
     "doi": "DOI",
     "pdf": "PDF",
     "empty": "No publications yet.",
@@ -121,7 +113,30 @@
     "footnote": "SJR comes from SCImago for the stated year; values change every year. Qualis and JCR are shown when available.",
     "selectedTitle": "Selected publications",
     "seeAll": "See all publications →",
-    "accepted": "accepted for publication"
+    "accepted": "accepted for publication",
+    "kind": {
+      "article": "Article",
+      "accepted": "Accepted for publication",
+      "chapter": "Chapter",
+      "full-paper": "Full paper",
+      "abstract": "Abstract",
+      "ip": "Intellectual property"
+    },
+    "filter": {
+      "label": "Filter publications",
+      "all": "All",
+      "articles": "Articles",
+      "conferences": "Conferences and chapters"
+    },
+    "abstractToggle": "Abstract and keywords",
+    "source": "Source: OpenAlex",
+    "oa": "Open access",
+    "oaLink": "Full text",
+    "citedBy": {
+      "one": "{n} citation · OpenAlex, {date}",
+      "other": "{n} citations · OpenAlex, {date}"
+    },
+    "copyBibtex": "Copy BibTeX"
   },
   "research": {
     "title": "Research",

@@ -6,7 +6,7 @@ export function getStaticPaths() {
   return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
 }
 const { locale } = Astro.props as { locale: Locale };
-import PubItem from '../../components/PubItem.astro';
+import PubTimelineItem from '../../components/PubTimelineItem.astro';
 import { publications, talks, journals } from '../../data';
 import { anyMetrics } from '../../lib/journals';
 import { presentationsByYear } from '../../lib/talks';
@@ -15,41 +15,42 @@ const order: Pub['type'][] = ['article', 'accepted', 'chapter', 'full-paper', 'a
 const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
 const groups = years.map((year) => ({
   year,
-  types: order.map((type) => ({ type, items: publications.filter((p) => p.year === year && p.type === type) })).filter((g) => g.items.length),
+  items: order.flatMap((type) => publications.filter((p) => p.year === year && p.type === type)),
 }));
 const showFootnote = anyMetrics(journals, publications);
 const talkGroups = presentationsByYear(talks);
+const filters = [['all', 'pub.filter.all'], ['articles', 'pub.filter.articles'], ['conf', 'pub.filter.conferences']] as const;
 ---
 <Base title={`${t(locale, 'pub.title')} · Jerfson Bruno`} description={t(locale, 'pub.lead')} locale={locale}>
   <div class="wrap page">
     <h1>{t(locale, 'pub.title')}</h1>
     <p class="lead">{t(locale, 'pub.lead')}</p>
+    {groups.length > 0 && (
+      <div class="pubfilter" role="group" aria-label={t(locale, 'pub.filter.label')}>
+        {filters.map(([id, key], i) => <button type="button" class="fchip" data-filter={id} aria-pressed={i === 0 ? 'true' : 'false'}>{t(locale, key)}</button>)}
+      </div>
+    )}
     {groups.length === 0 ? <p class="empty">{t(locale, 'pub.empty')}</p> : groups.map((g) => (
-      <section>
+      <section class="yr" data-yr>
         <h2>{g.year}</h2>
-        {g.types.map((tg) => (
-          <>
-            <h3>{t(locale, `pub.type.${tg.type}`)}</h3>
-            <ul class="rows">{tg.items.map((pub) => <PubItem pub={pub} locale={locale} />)}</ul>
-          </>
-        ))}
+        <ol class="items">{g.items.map((pub) => <PubTimelineItem pub={pub} locale={locale} />)}</ol>
       </section>
     ))}
     {showFootnote && <p class="footnote">{t(locale, 'pub.footnote')}</p>}
-    <section id="talks">
-      <h2>{t(locale, 'pub.talks')}</h2>
+    <section id="talks" class="talks">
+      <h2 class="talks-title">{t(locale, 'pub.talks')}</h2>
       {talkGroups.length === 0 ? <p class="empty">{t(locale, 'pub.talksEmpty')}</p> : talkGroups.map((g) => (
-        <>
-          <h3>{g.year}</h3>
-          <ul class="rows">
+        <div class="yr">
+          <h3 class="year">{g.year}</h3>
+          <ol class="items">
             {g.items.map((x) => (
-              <li class="row talk">
-                <b>{x.title}</b>
-                <span class="meta">{x.event} · {x.city} · <span class="badge">{t(locale, `pub.talkKind.${x.kind}`)}</span></span>
+              <li class="item talk">
+                <p class="tt">{x.title}</p>
+                <p class="tm">{x.event} · {x.city} · <span class="badge">{t(locale, `pub.talkKind.${x.kind}`)}</span></p>
               </li>
             ))}
-          </ul>
-        </>
+          </ol>
+        </div>
       ))}
     </section>
   </div>
@@ -57,4 +58,40 @@ const talkGroups = presentationsByYear(talks);
 <style>
   .footnote { color: var(--mute); font-size: 13.5px; max-width: 70ch; margin-top: 28px; }
   .badge { border: 1px solid var(--line); border-radius: 99px; padding: 0 8px; font-size: 12px; color: var(--ink); white-space: nowrap; }
+  .pubfilter { display: none; flex-wrap: wrap; gap: 8px; margin: 22px 0 4px; }
+  :global(html.js) .pubfilter { display: flex; }
+  .fchip { font: inherit; font-size: 14px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+  .fchip:hover { border-color: var(--acc-research); }
+  .fchip[aria-pressed='true'] { border-color: var(--acc-research); background: color-mix(in srgb, var(--acc-research) 18%, transparent); }
+  .fchip:focus-visible { outline: 2px solid var(--acc-research); outline-offset: 2px; }
+  .yr, .page section.yr { display: grid; grid-template-columns: 96px 1fr; gap: 0 20px; padding: 26px 0 0; margin-top: 0; border-top: 0; }
+  .yr[hidden] { display: none; }
+  .yr h2, .yr .year { margin: 0; font-family: var(--font-serif); font-size: 2.2rem; line-height: 1; font-weight: 600; color: var(--acc-research); }
+  .yr .year { font-size: 1.8rem; }
+  .items { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  .talks { margin-top: 40px; }
+  .talks-title { margin: 0 0 6px; }
+  .talk { position: relative; padding: 0 0 20px 26px; }
+  .talk::before { content: ''; position: absolute; left: -6px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--acc-research); box-shadow: 0 0 0 4px var(--bg); }
+  .tt { margin: 0; font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 1.1rem; line-height: 1.3; color: var(--ink); }
+  .tm { margin: 4px 0 0; font-size: 14px; color: var(--mute); }
+  .items > :global(.item:last-child) { padding-bottom: 8px; }
+  @media (max-width: 600px) {
+    .yr, .page section.yr { grid-template-columns: 1fr; gap: 14px 0; }
+    .items { margin-left: 5px; }
+  }
 </style>
+<script>
+  const root = document.querySelector('.pubfilter');
+  if (root) {
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('.fchip'));
+    const items = Array.from(document.querySelectorAll<HTMLElement>('.item[data-group]'));
+    const secs = Array.from(document.querySelectorAll<HTMLElement>('section[data-yr]'));
+    for (const c of chips) c.addEventListener('click', () => {
+      const f = c.dataset.filter ?? 'all';
+      chips.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
+      for (const li of items) li.hidden = f !== 'all' && li.dataset.group !== f;
+      for (const s of secs) s.hidden = !s.querySelector('.item:not([hidden])');
+    });
+  }
+</script>
