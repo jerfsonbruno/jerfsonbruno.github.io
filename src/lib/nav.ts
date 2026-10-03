@@ -15,3 +15,7 @@ export function buildNav(locale: Locale, opts: { bookVisible?: boolean } = {}): 
   const { bookVisible = true } = opts;
   return NAV_KEYS.filter((key) => bookVisible || key !== 'book').map((key) => ({ key, href: localePath(locale, SLUGS[key]), label: t(locale, `nav.${key}`) }));
 }
+
+export function homeHref(locale: Locale): string {
+  return localePath(locale, '');
+}

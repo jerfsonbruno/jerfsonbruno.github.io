@@ -61,3 +61,24 @@ dist('built output (requires a prior npm run build)', () => {
     }
   });
 });
+
+dist('home link', () => {
+  const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : e.name === 'index.html' || e.name.endsWith('.html') ? [`${d}/${e.name}`] : []));
+  it('every built page has a labelled link to its locale home', () => {
+    const pages = walk('dist').filter((f) => f !== 'dist/index.html' && f !== 'dist/404.html');
+    let checked = 0;
+    for (const f of pages) {
+      const html = readFileSync(f, 'utf8');
+      if (/http-equiv="refresh"/i.test(html)) continue;
+      const loc = f.split('/')[1];
+      const re = new RegExp(`<a[^>]*href="/${loc}/"[^>]*>`, 'g');
+      const tags = html.match(re) ?? [];
+      expect(tags.some((a) => /aria-label="[^"]+"/.test(a)), f).toBe(true);
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+  it('404 has a house link', () => {
+    expect(readFileSync('dist/404.html', 'utf8')).toContain('home-link');
+  });
+});

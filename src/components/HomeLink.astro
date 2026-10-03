@@ -1,0 +1,18 @@
+---
+import { t, type Locale } from '../i18n';
+import { homeHref } from '../lib/nav';
+interface Props { locale: Locale; pathname: string }
+const { locale, pathname } = Astro.props;
+const href = homeHref(locale);
+const label = t(locale, 'nav.home');
+---
+<a class="home-link" href={href} aria-label={label} title={label} aria-current={pathname === href ? 'page' : undefined}>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v9.5h4.5v-5.5h4v5.5h4.5V10" />
+  </svg>
+</a>
+<style>
+  .home-link { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); background: none; text-decoration: none; }
+  .home-link:hover { border-color: var(--mute); }
+  .home-link[aria-current='page'] { border-color: var(--mute); }
+</style>

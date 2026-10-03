@@ -20,3 +20,12 @@ describe('buildNav', () => {
     expect(nav.map((i) => i.key)).not.toContain('book');
   });
 });
+
+import { homeHref } from '../src/lib/nav';
+describe('homeHref', () => {
+  it('points to the locale home', () => {
+    expect(homeHref('pt')).toBe('/pt/');
+    expect(homeHref('en')).toBe('/en/');
+    expect(homeHref('es')).toBe('/es/');
+  });
+});
