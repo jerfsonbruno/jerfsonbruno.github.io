@@ -10,7 +10,8 @@ import workRaw from './work.yaml';
 import awardsRaw from './awards.yaml';
 import educationRaw from './education.yaml';
 import serviceRaw from './service.yaml';
-import type { Project, Position, Education, Award, WorkEntry, Service, Book, Group } from './types';
+import openalexRaw from './openalex.json';
+import type { OpenAlexInfo, Project, Position, Education, Award, WorkEntry, Service, Book, Group } from './types';
 import bookRaw from './book.yaml';
 import groupsRaw from './groups.yaml';
 
@@ -25,3 +26,4 @@ import journalsRaw from './journals.yaml';
 import type { Journal } from './types';
 export const journals: Journal[] = journalsRaw as Journal[];
 export const groups: Group[] = (groupsRaw ?? []) as Group[];
+export const openalex: Record<string, OpenAlexInfo> = openalexRaw as Record<string, OpenAlexInfo>;

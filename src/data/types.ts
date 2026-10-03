@@ -29,3 +29,16 @@ export interface Sjr { value: number; quartile: 'Q1' | 'Q2' | 'Q3' | 'Q4'; year:
 export interface Qualis { value: string; quadrennium: string; source: string }
 export interface Jcr { value: number; year: number; source: string }
 export interface Journal { id: string; title: string; issns: string[]; sjr?: Sjr; qualis?: Qualis; jcr?: Jcr }
+
+export interface OpenAlexInfo {
+  fetchedAt: string;
+  openalexId?: string;
+  abstract?: string;
+  keywords?: string[];
+  topics?: string[];
+  citedBy?: number;
+  oa?: { isOa: boolean; status?: string; url?: string };
+  publisher?: string;
+  publicationDate?: string;
+  biblio?: { volume?: string; issue?: string; firstPage?: string; lastPage?: string };
+}

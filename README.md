@@ -70,6 +70,8 @@ O número total de capítulos (barra de progresso) e a newsletter ficam em `src/
 
 Edite os arquivos YAML em `src/data/`: `publications.yaml`, `projects.yaml`, `teaching.yaml` (aulas, palestras, bancas), `work.yaml`, `education.yaml`, `awards.yaml`, `service.yaml`. Rode `npm test`: os testes validam o formato.
 
+Resumo, palavras-chave, citações e acesso aberto dos artigos vêm do OpenAlex (API aberta, sem chave) e ficam guardados em `src/data/openalex.json`. Para atualizar, rode manualmente `node scripts/fetch-openalex.mjs` e faça commit do JSON; o build nunca chama a API. Artigos recentes ainda sem registro ficam só com a data da consulta.
+
 ## Currículo em PDF e Lattes
 
 - Coloque somente versões públicas em `public/cv/`: `cv_pt_public.pdf`, `cv_en_public.pdf`, `cv_es_public.pdf`. Nunca o original com telefone ou contatos de referências. O botão de download só aparece quando o PDF existe.

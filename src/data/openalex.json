@@ -1,0 +1,103 @@
+{
+  "10.1080/03610918.2023.2196384": {
+    "fetchedAt": "2026-10-03",
+    "openalexId": "W4363675928",
+    "abstract": "The aim of this article is to propose unsupervised classification methods for size-and-shape considering two-dimensional images (planar shapes). We present new methods based on hypothesis testing and the K-means algorithm. We also propose combinations of algorithms using ensemble methods: bagging and boosting. We consider simulated data in three scenarios in order to evaluate the performance of the proposed methods. The numerical results have indicated that for the data sets, when the centroid sizes change, the performance of the algorithms improves. In addition, bagging-based algorithms outperform their basic versions. Moreover, two real-world datasets have been considered: great ape skull and mice vertebrae references. These datasets have different configurations, such as multiple reference points and variability. Bagged K-means and boosted K-means methods achieved the best performance on the datasets. Lastly, considering the synthetic and real data, the bagged K-means proved to be the best method.",
+    "keywords": [
+      "planar shapes",
+      "unsupervised classification",
+      "hypothesis testing",
+      "K-means clustering",
+      "bagging",
+      "boosting",
+      "ensemble methods",
+      "centroid size"
+    ],
+    "topics": [
+      "Morphological variations and asymmetry",
+      "Image Retrieval and Classification Techniques",
+      "Face and Expression Recognition"
+    ],
+    "citedBy": 0,
+    "oa": {
+      "isOa": false,
+      "status": "closed"
+    },
+    "publisher": "Taylor & Francis",
+    "publicationDate": "2023-04-09",
+    "biblio": {
+      "volume": "53",
+      "issue": "11",
+      "firstPage": "5643",
+      "lastPage": "5658"
+    }
+  },
+  "10.1080/10618600.2026.2734222": {
+    "fetchedAt": "2026-10-03",
+    "openalexId": "W7212925097",
+    "keywords": [
+      "influential observations",
+      "multivariate data",
+      "correlated data",
+      "visualization",
+      "outliers"
+    ],
+    "topics": [
+      "Data Visualization and Analytics",
+      "Topological and Geometric Data Analysis",
+      "Sensory Analysis and Statistical Methods"
+    ],
+    "citedBy": 0,
+    "oa": {
+      "isOa": false,
+      "status": "closed"
+    },
+    "publisher": "Taylor & Francis",
+    "publicationDate": "2026-09-14",
+    "biblio": {
+      "firstPage": "1",
+      "lastPage": "15"
+    }
+  },
+  "10.15446/rce.v49n1.118393": {
+    "fetchedAt": "2026-10-03",
+    "openalexId": "W7139988523",
+    "abstract": "This study evaluated the performance of various normality tests including Shapiro–Wilk, Shapiro–Francia, Anderson–Darling, Lilliefors, Cramer–von Mises, and Jarque–Bera under different conditions, both with and without the presence of outliers. Monte Carlo simulations were conducted to calculate the type I error rates, power, and the Kappa–Fleiss agreement coefficient, which measured the concordance among the tests. For normally distributed data without outliers, the Shapiro–Wilk and Shapiro–Francia tests showed the best control over the type I error rate. In contrast, with the introduction of outliers, the Lilliefors and Cramer–von Mises tests performed better. In terms of test power, the Shapiro–Wilk and Shapiro–Francia tests performed best for distributions without outliers, while the Jarque–Bera test was more robust in the presence of outliers. Overall, the results highlight the sensitivity of these tests to sample size and the presence of outliers, suggesting that Shapiro–Wilk and Shapiro–Francia are suitable for data without outliers, while Jarque–Bera may be preferred in contaminated samples. The tests showed higher concordance for exponential and lognormal distributions but lower concordance for beta, χ², and t-Student distributions, illustrating the complexity of normality identification across various contexts.",
+    "keywords": [
+      "normality testing",
+      "Shapiro-Wilk test",
+      "Jarque-Bera test",
+      "Lilliefors test",
+      "Cramer-von Mises test",
+      "Anderson-Darling test",
+      "outliers",
+      "type I error rate",
+      "statistical power",
+      "test agreement",
+      "contaminated data",
+      "non-normal distributions"
+    ],
+    "topics": [
+      "Advanced Statistical Methods and Models",
+      "Statistical Methods and Bayesian Inference",
+      "Reliability and Agreement in Measurement"
+    ],
+    "citedBy": 0,
+    "oa": {
+      "isOa": true,
+      "status": "diamond",
+      "url": "https://revistas.unal.edu.co/index.php/estad/article/download/118393/96814"
+    },
+    "publisher": "National University of Colombia",
+    "publicationDate": "2026-01-01",
+    "biblio": {
+      "volume": "49",
+      "issue": "1",
+      "firstPage": "275",
+      "lastPage": "291"
+    }
+  },
+  "10.17713/ajs.v55i3.2274": {
+    "fetchedAt": "2026-10-03"
+  }
+}
