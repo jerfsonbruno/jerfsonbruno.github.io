@@ -3,17 +3,14 @@ talks:
   - {title: Graphics for Detecting Influential Observations in Bivariate Geostatistics, event: Regression Models School (EMR), city: João Pessoa, year: 2025, kind: poster}
   - {title: Hair-Plot to Visualize Influential Observations in Geostatistical Data, event: 25th SINAPE – Brazilian Symposium on Probability and Statistics, city: Fortaleza, year: 2024, kind: oral}
   - {title: Unsupervised Classification in the Context of Size and Shape, event: 25th SINAPE – Brazilian Symposium on Probability and Statistics, city: Fortaleza, year: 2024, kind: poster}
-  - {title: A Brief Analysis to Identify Possible Cases of COVID-19 Underreporting in Severe Acute Respiratory Syndrome, event: 25th SINAPE – Brazilian Symposium on Probability and Statistics, city: Fortaleza, year: 2024, kind: poster}
   - {title: Unsupervised Classification in the Context of Size and Shape, event: 67th RBras and 20th SEAGRO, city: Londrina, year: 2023, kind: oral}
   - {title: Detection of Influential Observations in Geostatistics, event: 67th RBras and 20th SEAGRO, city: Londrina, year: 2023, kind: poster}
   - {title: Detection of Influential Observations in Bivariate Geostatistics, event: 1st Workshop on Applied Statistics and Stochastic Processes (WASSP), city: Recife, year: 2023, kind: poster}
   - {title: New Clustering Methods for Planar Shapes, event: 41st Brazilian Congress on Applied and Computational Mathematics (CNMAC), city: Campinas/SP, year: 2022, kind: oral}
   - {title: An Introduction to Statistical Shape Analysis and Unsupervised Classification in the Non-Euclidean Context, event: 7th National Congress of Research and Teaching in Sciences (CONAPESC), city: Campina Grande, year: 2022, kind: oral}
   - {title: Performance and Agreement Between Some Normality Tests Under the Presence and Absence of Outliers, event: 4th National Congress of Research and Teaching in Sciences (CONAPESC), city: Campina Grande, year: 2019, kind: oral}
-  - {title: Bridging Course on Algebraic Expressions, Functions, Polynomial Operations and Trigonometry, event: 24th National Meeting of Tutorial Education Program Groups (ENAPET), city: Natal, year: 2019, kind: oral}
   - {title: Abraham de Moivre and his Work on the Normal Distribution, event: 3rd Meeting on Education, Science and Technology (ENECT), city: Campina Grande, year: 2018, kind: poster}
   - {title: 'PageRank: The Probabilistic Methods Behind Google Search', event: Paraíba Statistics Meeting (EPBEST), city: João Pessoa, year: 2018, kind: poster}
-  - {title: 'What a Statistician Can Do in the Job Market: Trajectory, Methodology and Challenges', event: Statistician's Day – UAEST/UFCG, city: Campina Grande, year: 2026, kind: keynote}
   - {title: Introduction to the R Software, event: Federal University of Campina Grande (three-day extension course with PET Mathematics and Statistics), city: Campina Grande, year: 2018, kind: course}
 committees:
   - {course: B.Sc. in Statistics, institution: Federal University of Campina Grande, year: 2026, title: Análise das Propriedades Estatísticas de Dollar Bars vs Time Bars e seus Impactos em Modelos GARCH}
