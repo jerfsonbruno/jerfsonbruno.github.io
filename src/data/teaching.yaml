@@ -26,7 +26,7 @@ positions:
   - institution: University of Pernambuco (UPE)
     place: Caruaru, Brazil
     period: Aug/2026–present
-    role: {pt: 'Professor efetivo', en: 'Tenured Professor', es: 'Profesor titular (efectivo)'}
+    role: {pt: 'Professor', en: 'Professor', es: 'Profesor'}
     note: {pt: 'Departamento de Sistemas de Informação. 40 horas semanais.', en: 'Department of Information Systems. 40 hours per week.', es: 'Departamento de Sistemas de Información. 40 horas semanales.'}
   - institution: Federal University of Campina Grande (UFCG)
     place: Campina Grande, Brazil

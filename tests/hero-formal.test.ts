@@ -13,6 +13,9 @@ describe.skipIf(!has)('formal hero (dist)', () => {
       expect(hero.length).toBeGreaterThan(200);
       expect(hero).not.toMatch(/\p{Extended_Pictographic}/u);
       expect(html).not.toMatch(/class="type"|data-phrases|typewriter/);
+      const dict = JSON.parse(readFileSync(`src/i18n/${l}.json`, 'utf8'));
+      expect(dict.home.role).not.toMatch(/efetivo|tenured|titular|planta/i);
+      expect(dict.home.lead).toContain('UPE');
     });
   }
 });

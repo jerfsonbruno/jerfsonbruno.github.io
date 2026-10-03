@@ -31,7 +31,7 @@
   },
   "home": {
     "eyebrow": "Universidade de Pernambuco · Campus Caruaru · Sistemas de Informação",
-    "lead": "Doutor em Estatística pela UFPE, com período de cotutela na Pontificia Universidad Católica de Chile. Minha pesquisa trata de diagnóstico de influência e visualização estatística para dados espacialmente correlacionados, e de aplicações de inteligência artificial em estatística.",
+    "lead": "Professor do Departamento de Sistemas de Informação da Universidade de Pernambuco (UPE), Campus Caruaru. Doutor em Estatística pela UFPE, com período de cotutela na Pontificia Universidad Católica de Chile. Minha pesquisa trata de diagnóstico de influência e visualização estatística para dados espacialmente correlacionados, e de aplicações de inteligência artificial em estatística.",
     "chips": [
       "Doutor em Estatística · UFPE, 2026",
       "UPE Caruaru",
@@ -79,8 +79,8 @@
     "publications": {
       "kicker": "Publicações"
     },
-    "role": "Estatístico · Professor efetivo",
-    "metaDescription": "Estatístico e professor efetivo da Universidade de Pernambuco (Campus Caruaru), doutor em Estatística pela UFPE, com pesquisa em diagnóstico de influência, visualização estatística e inteligência artificial."
+    "role": "Estatístico · Professor da UPE",
+    "metaDescription": "Professor da Universidade de Pernambuco (UPE), Campus Caruaru, doutor em Estatística pela UFPE, com pesquisa em diagnóstico de influência, visualização estatística para dados espacialmente correlacionados e aplicações de inteligência artificial em estatística."
   },
   "pub": {
     "title": "Publicações",
@@ -183,7 +183,7 @@
   "about": {
     "title": "Sobre",
     "lead": "Estatístico e professor na Universidade de Pernambuco (Campus Caruaru).",
-    "bio": "Estatístico, bacharel pela Universidade Federal de Campina Grande (2019), mestre (2022) e doutor (2026) em Estatística pela Universidade Federal de Pernambuco, com doutorado sanduíche na Pontificia Universidad Católica de Chile (2024–2025). Professor efetivo do Departamento de Sistemas de Informação da Universidade de Pernambuco, Campus Caruaru. Sua dissertação de mestrado recebeu o 1º lugar no Concurso de Teses e Dissertações da Região Brasileira da Sociedade Internacional de Biometria (RBras) em 2023.",
+    "bio": "Estatístico, bacharel pela Universidade Federal de Campina Grande (2019), mestre (2022) e doutor (2026) em Estatística pela Universidade Federal de Pernambuco, com doutorado sanduíche na Pontificia Universidad Católica de Chile (2024–2025). Professor do Departamento de Sistemas de Informação da Universidade de Pernambuco, Campus Caruaru. Sua dissertação de mestrado recebeu o 1º lugar no Concurso de Teses e Dissertações da Região Brasileira da Sociedade Internacional de Biometria (RBras) em 2023.",
     "bio2": "Sua pesquisa se concentra em diagnóstico de influência e visualização estatística para estruturas de dependência, com ênfase em dados espacialmente correlacionados e ferramentas gráficas para identificar observações influentes. Tem experiência em estatística espacial, análise estatística de formas, análise de imagens, análise multivariada e detecção de outliers, e investiga aplicações de inteligência artificial em estatística. Entusiasta de linguagens de programação de código aberto, com interesse em desenvolvimento de pacotes, ensino e pesquisa.",
     "education": "Formação",
     "thesis": "Tese/dissertação",
