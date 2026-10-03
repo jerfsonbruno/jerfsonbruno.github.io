@@ -5,10 +5,10 @@ tags: ["Estatística"]
 lang: pt
 translationKey: analise-estatistica-de-forma
 draft: false
-summary: "Este trabalho foi apresentado no CNMAC e Conapesc 2022, e teve orientação da Prof. Dr. Getúlio José Amorim Do Amaral, gjaa@de.ufpe.br."
+summary: "Este trabalho foi apresentado no CNMAC e Conapesc 2022, e teve orientação da Prof. Dr. Getúlio José Amorim Do Amaral."
 ---
 
-**``Este trabalho foi apresentado no CNMAC e Conapesc 2022, e teve orientação da Prof. Dr. Getúlio José Amorim Do Amaral, gjaa@de.ufpe.br.``**
+**``Este trabalho foi apresentado no CNMAC e Conapesc 2022, e teve orientação da Prof. Dr. Getúlio José Amorim Do Amaral.``**
 
 O objetivo deste artigo é dá uma introdução sobre análise estatística de
 forma e posteriormente propor um método de classificação não supervisionado

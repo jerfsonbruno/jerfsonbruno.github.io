@@ -5,10 +5,10 @@ tags: ["R", "Estatística"]
 lang: pt
 translationKey: classificacao-nao-supervisionada-nao-euclidiano
 draft: false
-summary: "Este trabalho foi apresentado no CNMAC e Conapesc 2022, e teve orientação da Prof. Dr. Getúlio José Amorim Do Amaral, gjaa@de.ufpe.br."
+summary: "Este trabalho foi apresentado no CNMAC e Conapesc 2022, e teve orientação da Prof. Dr. Getúlio José Amorim Do Amaral."
 ---
 
-**``Este trabalho foi apresentado no CNMAC e Conapesc 2022, e teve orientação da Prof. Dr. Getúlio José Amorim Do Amaral, gjaa@de.ufpe.br.``**
+**``Este trabalho foi apresentado no CNMAC e Conapesc 2022, e teve orientação da Prof. Dr. Getúlio José Amorim Do Amaral.``**
 
 Em diversas ocasiões, em análise estatística de forma, é necessário
 agrupar um conjunto de dados em grupos, de tal maneira, que se tenha

@@ -5,10 +5,10 @@ tags: ["R", "Estatística"]
 lang: pt
 translationKey: testes-de-normalidade-outliers
 draft: false
-summary: "Este trabalho foi apresentado no Conapesc 2019, e teve orientação da Prof. Dr. Amanda dos Santos Gomes, amanda.natalia.gomes@gmail.com."
+summary: "Este trabalho foi apresentado no Conapesc 2019, e teve orientação da Prof. Dr. Amanda dos Santos Gomes."
 ---
 
-**``Este trabalho foi apresentado no Conapesc 2019, e teve orientação da Prof. Dr. Amanda dos Santos Gomes, amanda.natalia.gomes@gmail.com.``**
+**``Este trabalho foi apresentado no Conapesc 2019, e teve orientação da Prof. Dr. Amanda dos Santos Gomes.``**
 
 Temos como objetivo mostrar o desempenho dos mais populares testes de
 normalidade para dados com e sem a presença de *outliers* e verificar o
