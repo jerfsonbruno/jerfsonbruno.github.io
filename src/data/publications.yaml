@@ -1,3 +1,5 @@
+# Optional `date` (ISO YYYY, YYYY-MM or YYYY-MM-DD) controls the order inside a year: newest first.
+# "accepted" (in press) items always come first; dated items precede undated ones; ties keep file order.
 - type: article
   year: 2026
   authors: [Jerfson Bruno do Nascimento Honório, Isabel Soares Diniz de Oliveira, Fernanda De Bastiani, Manuel Galea]
@@ -13,6 +15,7 @@
   venue: Revista Colombiana de Estadística
   details: 49, 275–291
   doi: 10.15446/rce.v49n1.118393
+  date: "2026-01-01"
   issn: 2389-8976
 - type: article
   year: 2023
@@ -21,6 +24,7 @@
   venue: Communications in Statistics – Simulation and Computation
   details: 53, 5643–5658
   doi: 10.1080/03610918.2023.2196384
+  date: "2023-04-09"
   issn: 1532-4141
 - type: accepted
   year: 2026
@@ -28,6 +32,7 @@
   title: Visualizing Influential Observations in Multivariate Dependent Structures
   venue: Journal of Computational and Graphical Statistics (accepted)
   doi: 10.1080/10618600.2026.2734222
+  date: "2026-09-14"
   issn: 1061-8600
 - type: chapter
   year: 2018

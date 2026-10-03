@@ -32,6 +32,13 @@ describe('data shape', () => {
       expect(p.authors.length).toBeGreaterThan(0);
     }
   });
+  it('publication dates are ISO and match the year', () => {
+    for (const p of publications) {
+      if (p.date === undefined) continue;
+      expect(p.date, p.title).toMatch(/^\d{4}(-\d{2}(-\d{2})?)?$/);
+      expect(Number(p.date.slice(0, 4)), p.title).toBe(p.year);
+    }
+  });
   it('every L10n field has pt, en and es', () => {
     const bad: string[] = [];
     const isL10n = (v: any) => v && typeof v === 'object' && !Array.isArray(v) && ('pt' in v || 'en' in v || 'es' in v);

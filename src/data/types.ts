@@ -2,6 +2,8 @@ export interface Pub {
   type: 'article' | 'accepted' | 'chapter' | 'full-paper' | 'abstract' | 'ip';
   year: number; authors: string[]; title: string; venue: string;
   details?: string; doi?: string; issn?: string; pdf?: string;
+  /** ISO YYYY, YYYY-MM or YYYY-MM-DD; orders items within a year (newest first). */
+  date?: string;
 }
 export interface Talk {
   title: string; event: string; city: string; year: number;
