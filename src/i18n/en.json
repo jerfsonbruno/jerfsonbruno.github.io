@@ -15,7 +15,9 @@
     "downloadCv": "Download CV",
     "copyCitation": "Copy citation",
     "onlyInPt": "Available only in Portuguese",
-    "noResults": "No results found"
+    "noResults": "No results found",
+    "copied": "copied ✓",
+    "present": "present"
   },
   "home": {
     "eyebrow": "Professor · Researcher",
@@ -80,5 +82,62 @@
       "cover": "Book · in progress",
       "coverTitle": "Working title"
     }
+  },
+  "pub": {
+    "title": "Publications",
+    "lead": "Articles, chapters, conference papers and intellectual property.",
+    "type": {
+      "article": "Journal articles",
+      "accepted": "Accepted for publication",
+      "chapter": "Book chapters",
+      "full-paper": "Full papers in conference proceedings",
+      "abstract": "Conference abstracts",
+      "ip": "Intellectual property"
+    },
+    "doi": "DOI",
+    "pdf": "PDF",
+    "empty": "No publications yet."
+  },
+  "research": {
+    "title": "Research",
+    "lead": "Research lines and ongoing projects.",
+    "lines": "Research lines",
+    "projects": "Research projects",
+    "fundedBy": "Funding",
+    "empty": "No projects yet."
+  },
+  "teaching": {
+    "title": "Teaching",
+    "lead": "Courses, talks, thesis committees and academic positions.",
+    "courses": "Courses and talks",
+    "kind": {
+      "course": "Course",
+      "keynote": "Invited talk"
+    },
+    "committees": "Undergraduate thesis committees",
+    "committeesNote": "Served as committee member for undergraduate theses.",
+    "positions": "Academic positions",
+    "empty": "Nothing listed yet."
+  },
+  "about": {
+    "title": "About",
+    "lead": "Statistician and professor at the University of Pernambuco (Caruaru Campus).",
+    "bio": "Statistician with a B.Sc. from the Federal University of Campina Grande (2019) and an M.Sc. (2022) and Ph.D. (2026) in Statistics from the Federal University of Pernambuco, including a sandwich doctorate at the Pontificia Universidad Católica de Chile (2024–2025). Tenured professor in the Department of Information Systems at the University of Pernambuco, Caruaru Campus. His master's thesis won 1st place in the Master's Thesis Contest of the Brazilian Region of the International Biometric Society (RBras) in 2023.",
+    "bio2": "His research focuses on influence diagnostics and statistical visualization for dependence structures, with emphasis on spatially correlated data and graphical tools for identifying influential observations. He has experience in spatial statistics, statistical shape analysis, image analysis, multivariate analysis and outlier detection, and investigates applications of artificial intelligence in statistics, combining machine learning and statistical modeling. Enthusiast of open-source programming languages, with interests in package development, teaching and research.",
+    "education": "Education",
+    "thesis": "Thesis",
+    "positions": "Academic positions",
+    "awards": "Awards and honors",
+    "experience": "Professional experience",
+    "service": "Editorial and reviewing activities",
+    "skills": "Languages and skills",
+    "skillsProg": "Programming",
+    "skillsWeb": "Web and versioning",
+    "skillsDb": "Databases",
+    "skillsSpoken": "Spoken languages",
+    "spoken": "Portuguese (native); English (fair reading, speaking and comprehension; basic writing); Spanish (fair comprehension; basic reading, speaking and writing).",
+    "contact": "Contact",
+    "email": "E-mail",
+    "links": "Profiles"
   }
 }

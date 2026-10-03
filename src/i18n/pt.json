@@ -15,7 +15,9 @@
     "downloadCv": "Baixar currículo",
     "copyCitation": "Copiar citação",
     "onlyInPt": "Disponível apenas em português",
-    "noResults": "Nenhum resultado encontrado"
+    "noResults": "Nenhum resultado encontrado",
+    "copied": "copiado ✓",
+    "present": "atual"
   },
   "home": {
     "eyebrow": "Professor · Pesquisador",
@@ -80,5 +82,62 @@
       "cover": "Livro · em construção",
       "coverTitle": "Título provisório"
     }
+  },
+  "pub": {
+    "title": "Publicações",
+    "lead": "Artigos, capítulos, trabalhos em congressos e propriedade intelectual.",
+    "type": {
+      "article": "Artigos em periódicos",
+      "accepted": "Aceito para publicação",
+      "chapter": "Capítulos de livro",
+      "full-paper": "Trabalhos completos em congressos",
+      "abstract": "Resumos em congressos",
+      "ip": "Propriedade intelectual"
+    },
+    "doi": "DOI",
+    "pdf": "PDF",
+    "empty": "Nenhuma publicação cadastrada."
+  },
+  "research": {
+    "title": "Pesquisa",
+    "lead": "Linhas de pesquisa e projetos em andamento.",
+    "lines": "Linhas de pesquisa",
+    "projects": "Projetos de pesquisa",
+    "fundedBy": "Financiamento",
+    "empty": "Nenhum projeto cadastrado."
+  },
+  "teaching": {
+    "title": "Ensino",
+    "lead": "Cursos, palestras, bancas e cargos acadêmicos.",
+    "courses": "Cursos e palestras",
+    "kind": {
+      "course": "Curso",
+      "keynote": "Palestra convidada"
+    },
+    "committees": "Bancas de TCC",
+    "committeesNote": "Participação como membro de banca de trabalho de conclusão de curso.",
+    "positions": "Cargos acadêmicos",
+    "empty": "Nada cadastrado."
+  },
+  "about": {
+    "title": "Sobre",
+    "lead": "Estatístico e professor na Universidade de Pernambuco (Campus Caruaru).",
+    "bio": "Estatístico, bacharel pela Universidade Federal de Campina Grande (2019), mestre (2022) e doutor (2026) em Estatística pela Universidade Federal de Pernambuco, com doutorado sanduíche na Pontificia Universidad Católica de Chile (2024–2025). Professor efetivo do Departamento de Sistemas de Informação da Universidade de Pernambuco, Campus Caruaru. Sua dissertação de mestrado recebeu o 1º lugar no Concurso de Teses e Dissertações da Região Brasileira da Sociedade Internacional de Biometria (RBras) em 2023.",
+    "bio2": "Sua pesquisa se concentra em diagnóstico de influência e visualização estatística para estruturas de dependência, com ênfase em dados espacialmente correlacionados e ferramentas gráficas para identificar observações influentes. Tem experiência em estatística espacial, análise estatística de formas, análise de imagens, análise multivariada e detecção de outliers, e investiga aplicações de inteligência artificial em estatística. Entusiasta de linguagens de programação de código aberto, com interesse em desenvolvimento de pacotes, ensino e pesquisa.",
+    "education": "Formação",
+    "thesis": "Tese/dissertação",
+    "positions": "Cargos acadêmicos",
+    "awards": "Prêmios e honrarias",
+    "experience": "Experiência profissional",
+    "service": "Atividades editoriais e de revisão",
+    "skills": "Linguagens e habilidades",
+    "skillsProg": "Programação",
+    "skillsWeb": "Web e versionamento",
+    "skillsDb": "Bancos de dados",
+    "skillsSpoken": "Idiomas",
+    "spoken": "Português (nativo); inglês (leitura, fala e compreensão razoáveis; escrita básica); espanhol (compreensão razoável; leitura, fala e escrita básicas).",
+    "contact": "Contato",
+    "email": "E-mail",
+    "links": "Perfis"
   }
 }

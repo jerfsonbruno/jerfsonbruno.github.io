@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LOCALES, t, type Locale } from '../../i18n';
+import '../../styles/page.css';
+export function getStaticPaths() {
+  return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+import { education, positions, awards, work, service } from '../../data';
+import { SITE } from '../../lib/site';
+const links = [['GitHub', SITE.github], ['LinkedIn', SITE.linkedin], ['ORCID', SITE.orcid], ['Lattes', SITE.lattes]].filter(([, u]) => u);
+const present = (p: string) => p.replace('present', t(locale, 'common.present'));
+---
+<Base title={`${t(locale, 'about.title')} · Jerfson Bruno`} description={t(locale, 'about.lead')} locale={locale}>
+  <div class="wrap page">
+    <h1>{t(locale, 'about.title')}</h1>
+    <p class="lead">{t(locale, 'about.bio')}</p>
+    <p class="lead">{t(locale, 'about.bio2')}</p>
+    <!-- CvButton: Task 11 -->
+    <section>
+      <h2>{t(locale, 'about.education')}</h2>
+      <ul class="rows">
+        {education.map((e) => (
+          <li class="row">
+            <b>{e.degree[locale]} · {e.institution}</b>
+            <span class="meta">{e.place} · {e.period}</span>
+            {e.thesis && <p>{t(locale, 'about.thesis')}: {e.thesis}</p>}
+            {e.note && <p>{e.note[locale]}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section>
+      <h2>{t(locale, 'about.positions')}</h2>
+      <ul class="rows">
+        {positions.map((p) => (
+          <li class="row">
+            <b>{p.role[locale]} · {p.institution}</b>
+            <span class="meta">{p.place} · {present(p.period)}</span>
+            {p.note && <p>{p.note[locale]}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section>
+      <h2>{t(locale, 'about.awards')}</h2>
+      <ul class="rows">
+        {awards.map((a) => (
+          <li class="row">
+            <b>{a.title[locale]}</b>
+            <span class="meta">{a.org} · {a.year}</span>
+            {a.note && <p>{a.note[locale]}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section>
+      <h2>{t(locale, 'about.experience')}</h2>
+      <ul class="rows">
+        {work.map((w) => (
+          <li class="row">
+            <b>{w.org} · {w.role[locale]}</b>
+            <span class="meta">{w.place} · {w.period}</span>
+            <p>{w.description[locale]}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section>
+      <h2>{t(locale, 'about.service')}</h2>
+      <ul class="rows">
+        {service.map((s) => (
+          <li class="row">
+            <b>{s.role[locale]}</b>
+            <span class="meta">{s.org} · {present(s.period)}</span>
+            {s.note && <p>{s.note[locale]}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section>
+      <h2>{t(locale, 'about.skills')}</h2>
+      <ul class="rows">
+        <li class="row"><b>{t(locale, 'about.skillsProg')}</b><span class="meta">R, Python, LaTeX</span></li>
+        <li class="row"><b>{t(locale, 'about.skillsWeb')}</b><span class="meta">HTML, Git/GitHub</span></li>
+        <li class="row"><b>{t(locale, 'about.skillsDb')}</b><span class="meta">SQL, MySQL</span></li>
+        <li class="row"><b>{t(locale, 'about.skillsSpoken')}</b><span class="meta">{t(locale, 'about.spoken')}</span></li>
+      </ul>
+    </section>
+    <section>
+      <h2>{t(locale, 'about.contact')}</h2>
+      <ul class="rows">
+        <li class="row"><b>{t(locale, 'about.email')}</b><span class="meta"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></span></li>
+        <li class="row"><b>{t(locale, 'about.links')}</b><span class="meta">{links.map(([n, u], i) => (<>{i > 0 && ' · '}<a href={u} rel="noopener">{n}</a></>))}</span></li>
+      </ul>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,14 @@
+.page { padding: 56px 0 24px; }
+.page h1 { font-size: clamp(34px, 6vw, 48px); margin: 0 0 8px; }
+.page .lead { color: var(--mute); max-width: 62ch; margin-bottom: 8px; }
+.page section { padding: 36px 0; border-top: 1px solid var(--line); margin-top: 28px; }
+.page h2 { font-size: 26px; margin: 0 0 18px; }
+.page h3 { font-size: 18px; margin: 20px 0 10px; color: var(--ink); }
+.page .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.page .rows { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.page .row { display: grid; gap: 2px; padding-left: 14px; border-left: 3px solid var(--acc-research); }
+.page .row b { color: var(--ink); }
+.page .row .meta { color: var(--mute); font-size: 14px; }
+.page .row p { margin: 4px 0 0; font-size: 15px; }
+.page .empty { color: var(--mute); border: 1px dashed var(--line); border-radius: 12px; padding: 20px; }
+.page a { text-underline-offset: 3px; }
