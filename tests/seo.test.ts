@@ -73,7 +73,7 @@ dist('home link', () => {
       const loc = f.split('/')[1];
       const re = new RegExp(`<a[^>]*href="/${loc}/"[^>]*>[\\s\\S]*?</a>`, 'g');
       const links = html.match(re) ?? [];
-      expect(links.some((a) => /aria-label="Jerfson Bruno[^"]*"/.test(a) && /<svg/.test(a)), f).toBe(true);
+      expect(links.some((a) => /aria-label="Jerfson Bruno[^"]*"/.test(a) && /<svg/.test(a) && a.replace(/<svg[\s\S]*?<\/svg>/, '').replace(/<[^>]*>/g, '').trim() === ''), f).toBe(true);
       checked++;
     }
     expect(checked).toBeGreaterThan(0);
@@ -82,5 +82,6 @@ dist('home link', () => {
     const html = readFileSync('dist/404.html', 'utf8');
     const m = html.match(/<a[^>]*class="brand"[^>]*>[\s\S]*?<\/a>/);
     expect(m && /href="\/pt\/"/.test(m[0]) && /aria-label="Jerfson Bruno/.test(m[0]) && /<svg/.test(m[0])).toBeTruthy();
+    expect(m![0].replace(/<svg[\s\S]*?<\/svg>/, '').replace(/<[^>]*>/g, '').trim()).toBe('');
   });
 });

@@ -17,10 +17,9 @@ const homeUrl = homeHref(locale);
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href={homeUrl} aria-label={`${SITE.name} — ${home}`} title={home} aria-current={pathname === homeUrl ? 'page' : undefined}>
-      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v9.5h4.5v-5.5h4v5.5h4.5V10" />
       </svg>
-      <span>{SITE.name}</span>
     </a>
     {!minimal && <nav aria-label={menu}>
       <ul id="nav-list" class="links">
@@ -58,10 +57,11 @@ const homeUrl = homeHref(locale);
   .prog { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 20; background: linear-gradient(90deg, var(--acc-research), var(--acc-blog), var(--acc-book)); }
   .site-header { position: relative; z-index: 5; }
   .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px; font-size: 14px; }
-  .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-family: var(--font-serif); font-size: 20px; font-weight: 600; text-decoration: none; color: var(--ink); }
+  .brand { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 99px; text-decoration: none; color: var(--ink); }
   .brand svg { flex: none; }
+  .brand:hover { border-color: var(--mute); }
   .brand:hover svg, .brand:focus-visible svg { color: var(--acc-research); }
-  .brand:focus-visible { outline: 2px solid var(--acc-research); outline-offset: 2px; border-radius: 6px; }
+  .brand:focus-visible { outline: 2px solid var(--acc-research); outline-offset: 2px; }
   .brand[aria-current='page'] svg { color: var(--acc-research); }
   nav .links { list-style: none; padding: 0; display: flex; gap: 22px; }
   nav .links a { color: var(--mute); text-decoration: none; }
