@@ -24,7 +24,6 @@ const latest = listForLocale(blog, locale).slice(0, 3);
 const showBook = isBookVisible(book);
 const published = showBook ? publishedChapterCount(await getBookEntries()) : 0;
 const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], limit: 4 });
-const areas = ['a1', 'a2', 'a3'];
 ---
 <Base title={`Jerfson Bruno`} description={t(locale, 'home.metaDescription')} locale={locale}>
   <div class="wrap">
@@ -35,16 +34,6 @@ const areas = ['a1', 'a2', 'a3'];
       <h2>{t(locale, 'pub.selectedTitle')}</h2>
       <PubTimeline groups={pubGroups} locale={locale} headingLevel="h3" />
       <p class="more"><a href={localePath(locale, 'publicacoes')}>{t(locale, 'pub.seeAll')}</a></p>
-    </section>
-
-    <section id="pesquisa" class="rv">
-      <h2>{t(locale, 'home.research.title')}</h2>
-      <div class="grid">
-        {areas.map((a, i) => (
-          <Card accent="research" kicker={`${t(locale, 'home.research.area')} 0${i + 1}`}
-            title={t(locale, `home.research.${a}.title`)} text={t(locale, `home.research.${a}.text`)} />
-        ))}
-      </div>
     </section>
 
     <section id="blog" class="rv">

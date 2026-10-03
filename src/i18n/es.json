@@ -45,20 +45,7 @@
     },
     "highlight": "1.er lugar en el Concurso de Tesis de la RBras (2023)",
     "research": {
-      "title": "Investigación",
-      "area": "Área",
-      "a1": {
-        "title": "Estadística espacial",
-        "text": "Patrones geoespaciales, correlación espacial y diagnóstico de influencia en datos con dependencia espacial."
-      },
-      "a2": {
-        "title": "Análisis de tamaño y forma y de imágenes",
-        "text": "Adaptación del análisis de conglomerados, las medidas de influencia y otros procedimientos a espacios no euclidianos."
-      },
-      "a3": {
-        "title": "IA y aprendizaje automático en estadística",
-        "text": "Aprendizaje automático combinado con modelado estadístico."
-      }
+      "area": "Área"
     },
     "blog": {
       "kicker": "Del blog",

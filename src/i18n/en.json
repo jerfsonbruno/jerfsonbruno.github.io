@@ -45,20 +45,7 @@
     },
     "highlight": "1st place, Master's Thesis Contest, RBras (2023)",
     "research": {
-      "title": "Research",
-      "area": "Area",
-      "a1": {
-        "title": "Spatial statistics",
-        "text": "Geospatial patterns, spatial correlation and influence diagnostics for spatially dependent data."
-      },
-      "a2": {
-        "title": "Size-and-shape and image analysis",
-        "text": "Adapting cluster analysis, influence measures and other procedures to non-Euclidean spaces."
-      },
-      "a3": {
-        "title": "AI and machine learning in statistics",
-        "text": "Machine learning combined with statistical modeling."
-      }
+      "area": "Area"
     },
     "blog": {
       "kicker": "From the blog",

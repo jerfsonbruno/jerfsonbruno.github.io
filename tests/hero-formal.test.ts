@@ -25,3 +25,14 @@ describe.skipIf(!has)('formal hero (dist)', () => {
     });
   }
 });
+
+describe.skipIf(!has)('home without research section (dist)', () => {
+  for (const l of ['pt', 'en', 'es']) {
+    it(`${l}: no #pesquisa section and no research h2`, () => {
+      const html = readFileSync(`dist/${l}/index.html`, 'utf8');
+      expect(html).not.toMatch(/id="pesquisa"/);
+      expect(html).not.toMatch(/<h2[^>]*>\s*(Pesquisa|Research|Investigación)\s*<\/h2>/);
+      expect(html).not.toMatch(/Estatística espacial|Spatial statistics|Estadística espacial/);
+    });
+  }
+});
