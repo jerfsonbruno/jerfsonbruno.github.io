@@ -2,7 +2,8 @@
 import '../styles/tokens.css';
 import '../styles/global.css';
 
-import { LOCALES, switchLocalePath, type Locale } from '../i18n';
+import { LOCALES, switchLocalePath, localePath, t, type Locale } from '../i18n';
+import { SITE } from '../lib/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 interface Props {
@@ -13,8 +14,10 @@ interface Props {
   alternates?: boolean;
   canonical?: boolean;
   ogType?: 'website' | 'article';
+  /** Language-neutral chrome (brand + language links only); used by the 404, whose language is unknown at build time. */
+  minimal?: boolean;
 }
-const { title, description, locale, alternates = true, canonical = true, ogType = 'website' } = Astro.props;
+const { title, description, locale, alternates = true, canonical = true, ogType = 'website', minimal = false } = Astro.props;
 const OG_LOCALE: Record<Locale, string> = { pt: 'pt_BR', en: 'en_US', es: 'es_ES' };
 const abs = (path: string) => new URL(path, Astro.site ?? Astro.url).href;
 const url = abs(Astro.url.pathname);
@@ -43,12 +46,13 @@ const navPath = /^\/404\/?$/.test(Astro.url.pathname) ? '/' : Astro.url.pathname
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
+    {!minimal && <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — Blog (${t(locale, 'rss.title')})`} href={localePath(locale, 'rss.xml').replace(/\/$/, '')} />}
     <slot name="head" />
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <Header locale={locale} pathname={navPath} />
+    <Header locale={locale} pathname={navPath} minimal={minimal} />
     <main><slot /></main>
-    <Footer locale={locale} />
+    <Footer locale={locale} minimal={minimal} />
   </body>
 </html>

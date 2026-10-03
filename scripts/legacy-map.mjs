@@ -14,11 +14,14 @@ export const POST_SLUGS = {
   openia: 'openia',
 };
 
-export const NON_POST_URLS = ['/posts/', '/sobre/', '/sobre/sobremim/'];
+// Legacy URLs that are not posts (pages and the old Hugo RSS feeds).
+export const NON_POST_URLS = ['/posts/', '/sobre/', '/sobre/sobremim/', '/index.xml', '/posts/index.xml'];
 
 export const LEGACY_MAP = {
   ...Object.fromEntries(Object.entries(POST_SLUGS).map(([old, slug]) => [`/${old}/`, `/pt/blog/${slug}/`])),
   '/posts/': '/pt/blog/',
   '/sobre/': '/pt/sobre/',
   '/sobre/sobremim/': '/pt/sobre/',
+  '/index.xml': '/pt/rss.xml',
+  '/posts/index.xml': '/pt/rss.xml',
 };
