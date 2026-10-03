@@ -1,4 +1,5 @@
-// Idempotent migration of _legacy/<folder>/index.md into src/content/blog/<slug>.md
+// ONE-SHOT migration of _legacy/<folder>/index.md into src/content/blog/<slug>.md.
+// It OVERWRITES src/content/blog/<slug>.md: do NOT re-run it after hand edits.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,7 +26,7 @@ const unescapeHtml = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').repla
 
 function findFile(folder, ref) {
   const clean = decodeURIComponent(ref.split(/[?#]/)[0]);
-  const cands = [path.join(LEG, folder, clean), path.join(LEG, clean.replace(/^\//, '')), path.join(ROOT, 'public/legacy-img', path.basename(clean))];
+  const cands = [path.join(LEG, folder, clean), path.join(LEG, clean.replace(/^\//, ''))];
   for (const c of cands) if (fs.existsSync(c) && fs.statSync(c).isFile()) return c;
   return null;
 }

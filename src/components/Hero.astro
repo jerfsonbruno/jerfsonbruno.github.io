@@ -25,7 +25,7 @@ const chips = [0, 1, 2].map((i) => t(locale, `home.chips.${i}`));
       </div>
     </div>
     <div class="photo">
-      <div class="frame"><img src="/legacy-img/avatar.png" alt={t(locale, 'home.photoAlt')} width="320" height="320" /></div>
+      <div class="frame"><img src="/img/avatar.png" alt={t(locale, 'home.photoAlt')} width="320" height="320" /></div>
     </div>
   </div>
   <StatStrip locale={locale} />
@@ -39,18 +39,18 @@ const chips = [0, 1, 2].map((i) => t(locale, `home.chips.${i}`));
   h1 em { font-style: italic; font-weight: 400; color: var(--acc-research); }
   .lead { color: var(--mute); font-size: 18.5px; max-width: 580px; }
   .type { color: var(--ink); font-family: ui-monospace, Menlo, monospace; font-size: 15px; margin: 14px 0 4px; min-height: 24px; }
-  .type i { display: inline-block; width: 8px; height: 16px; background: var(--acc-blog); vertical-align: middle; margin-left: 2px; animation: bl 1s steps(1) infinite; }
+  .type i { display: inline-block; width: 8px; height: 16px; background: var(--acc-research); vertical-align: middle; margin-left: 2px; animation: bl 1s steps(1) infinite; }
   @keyframes bl { 50% { opacity: 0; } }
   .facts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .facts li { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; font-size: 13px; color: var(--mute); }
   .cta { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
   .btn { padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; display: inline-block; transition: transform 0.15s; }
   .btn:hover { transform: translateY(-2px); }
-  .btn.p { background: var(--acc-research); color: #1a1200; }
+  .btn.p { background: var(--acc-research); color: var(--on-accent); }
   .btn.s { border: 1px solid var(--line); }
   .frame { position: relative; border-radius: 50% 50% 50% 14%; overflow: hidden; aspect-ratio: 1; border: 1px solid var(--line); background: var(--bg2); }
   .frame img { width: 100%; height: 100%; object-fit: cover; }
-  .photo::before { content: ''; position: absolute; inset: -14px; border-radius: 50% 50% 50% 20%; border: 1.5px dashed var(--acc-blog); opacity: 0.6; animation: spin 40s linear infinite; }
+  .photo::before { content: ''; position: absolute; inset: -14px; border-radius: 50% 50% 50% 20%; border: 1.5px dashed var(--acc-research); opacity: 0.6; animation: spin 40s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   @media (min-width: 821px) {
     .hero { padding: 50px 0 30px; }
