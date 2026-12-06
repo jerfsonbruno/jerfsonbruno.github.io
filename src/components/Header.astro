@@ -4,7 +4,6 @@ import { buildNav, homeHref } from '../lib/nav';
 import { book } from '../data';
 import { isBookVisible } from '../lib/visibility';
 import { SITE } from '../lib/site';
-import ThemeToggle from './ThemeToggle.astro';
 import LangSwitcher from './LangSwitcher.astro';
 interface Props { locale: Locale; pathname: string; minimal?: boolean }
 const { locale, pathname, minimal = false } = Astro.props;
@@ -30,7 +29,6 @@ const homeUrl = homeHref(locale);
     </nav>}
     <div class="tools">
       <LangSwitcher locale={locale} pathname={pathname} />
-      {!minimal && <ThemeToggle locale={locale} />}
       {!minimal && <button type="button" class="pill menu-btn" aria-label={menu} aria-expanded="false" aria-controls="nav-list">☰</button>}
     </div>
   </div>

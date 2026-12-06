@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 const css = readFileSync('src/styles/tokens.css', 'utf8').toLowerCase();
 
 describe('design tokens', () => {
-  for (const c of ['#0e0f11', '#17191c', '#2a2d32', '#f2f0eb', '#9a9ea6', '#f4f3f0', '#16171a', '#6ea8fe']) {
+  for (const c of ['#0e0f11', '#17191c', '#2a2d32', '#f2f0eb', '#9a9ea6', '#6ea8fe']) {
     it(`contains ${c}`, () => expect(css).toContain(c));
   }
   it('does not contain prototype navy', () => expect(css).not.toContain('#0b1020'));
@@ -15,8 +15,14 @@ describe('design tokens', () => {
     expect(get('acc-book')).toBe('#ff7a8a');
     expect(new Set([get('acc-research'), get('acc-blog'), get('acc-book')]).size).toBe(3);
   });
-  it('defines --on-accent in every theme block (4.5:1 on amber)', () => {
-    expect(css.match(/--on-accent:\s*#1a1200/g)?.length).toBe(4);
+  it('defines --on-accent once (4.5:1 on amber)', () => {
+    expect(css.match(/--on-accent:\s*#1a1200/g)?.length).toBe(1);
+  });
+  it('is dark-only: no light theme and no theme switching', () => {
+    expect(css).not.toContain('prefers-color-scheme');
+    expect(css).not.toContain('data-theme');
+    expect(css).toMatch(/color-scheme:\s*dark/);
+    expect(existsSync('src/components/ThemeToggle.astro')).toBe(false);
   });
   it('Hero uses no blue accent and no hard-coded on-accent colour', () => {
     const hero = readFileSync('src/components/Hero.astro', 'utf8');

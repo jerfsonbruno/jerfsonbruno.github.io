@@ -48,7 +48,6 @@
     document.addEventListener('visibilitychange', sync);
     reduce.addEventListener('change', sync);
     new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }).observe(c);
-    new MutationObserver(frame).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     size(); sync();
   }
 </script>
