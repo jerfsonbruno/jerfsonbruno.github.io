@@ -5,6 +5,6 @@ export const SITE = {
   email: 'jerfson35@gmail.com',
   github: 'https://github.com/jerfsonbruno',
   linkedin: 'https://linkedin.com/in/jerfsonbruno',
-  orcid: 'https://orcid.org/jerfsonbruno',
+  orcid: 'https://orcid.org/0000-0002-7627-8266',
   lattes: LATTES_URL,
 };

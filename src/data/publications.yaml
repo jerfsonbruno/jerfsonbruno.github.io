@@ -1,61 +1,59 @@
 # Optional `date` (ISO YYYY, YYYY-MM or YYYY-MM-DD) controls the order inside a year: newest first.
 # "accepted" (in press) items always come first; dated items precede undated ones; ties keep file order.
+# Source: consolidated CV of 06/12/2026. Papers under review or in preparation are deliberately left out.
 - type: article
   year: 2026
-  authors: [Jerfson Bruno do Nascimento Honório, Isabel Soares Diniz de Oliveira, Fernanda De Bastiani, Manuel Galea]
+  authors: [Jerfson Bruno do Nascimento Honório, Fernanda De Bastiani, Manuel Galea, Miguel Ángel Uribe Opazo]
+  title: Visualizing Influential Observations in Multivariate Dependent Structures
+  venue: Journal of Computational and Graphical Statistics
+  details: 1–9
+  doi: 10.1080/10618600.2026.2734222
+  date: "2026-12-03"
+  issn: 1061-8600
+- type: article
+  year: 2026
+  authors: [Jerfson Bruno do Nascimento Honório, Fernanda De Bastiani, Isabel Soares Diniz de Oliveira, Manuel Galea]
   title: Visual tools for detecting influential observations in bivariate geostatistical data
   venue: Austrian Journal of Statistics
-  details: 55, 16–36
+  details: 55(3), 16–35
   doi: 10.17713/ajs.v55i3.2274
   issn: 1026-597X
 - type: article
   year: 2026
-  authors: [Jerfson Bruno do Nascimento Honório, Amanda dos Santos Gomes, Jorge Alves de Sousa]
+  authors: [Jerfson Bruno do Nascimento Honório, Jorge Alves de Sousa, Amanda dos Santos Gomes]
   title: Performance and agreement between some normality tests under the presence and lack of outliers
   venue: Revista Colombiana de Estadística
-  details: 49, 275–291
+  details: 49(1), 275–291
   doi: 10.15446/rce.v49n1.118393
   date: "2026-01-01"
   issn: 2389-8976
 - type: article
-  year: 2023
+  year: 2024
   authors: [Jerfson Bruno do Nascimento Honório, Getúlio José Amorim do Amaral]
   title: Unsupervised methods for size and shape
   venue: Communications in Statistics – Simulation and Computation
-  details: 53, 5643–5658
+  details: 53(11), 5643–5658
   doi: 10.1080/03610918.2023.2196384
-  date: "2023-04-09"
   issn: 1532-4141
-- type: accepted
-  year: 2026
-  authors: [J. B. N. Honório, F. De Bastiani, M. Galea, M. Á. Uribe Opazo]
-  title: Visualizing Influential Observations in Multivariate Dependent Structures
-  venue: Journal of Computational and Graphical Statistics (accepted)
-  doi: 10.1080/10618600.2026.2734222
-  date: "2026-09-14"
-  issn: 1061-8600
-- type: chapter
-  year: 2018
-  authors: [Jerfson Bruno do Nascimento Honório, Amanda dos Santos Gomes]
-  title: Abraham de moivre e seus trabalhos de distribuição normal (aproximação normal pela binomial)
-  venue: 'In M. R. Luiz et al. (eds.), III ENECT Encontro de Educação, Ciência e Tecnologia "Inovação Científica ao Alcance de Todos". EDUEPB-Editora da Universidade Estadual da Paraíba, Campina Grande'
-  details: v. 1, 301–305
 - type: full-paper
   year: 2022
   authors: [Jerfson Bruno do Nascimento Honório, Getúlio José Amorim do Amaral]
   title: Uma introdução à análise estatística de forma e classificação não supervisionada no contexto não euclidiano
   venue: Anais do VII CONAPESC, Campina Grande, Realize Editora
+  details: ISSN 2525-6696
+  date: "2022-09-29"
+- type: full-paper
+  year: 2020
+  authors: [Jerfson Bruno do Nascimento Honório, Amanda dos Santos Gomes]
+  title: Abraham de Moivre e seus trabalhos de distribuição normal (aproximação normal pela binomial)
+  venue: Anais do III ENECT, vol. I, Campina Grande, EDUEPB
 - type: full-paper
   year: 2019
-  authors: [Jerfson Bruno do Nascimento Honório, Amanda dos Santos Gomes]
+  authors: [Jerfson Bruno do Nascimento Honório]
   title: Desempenho e concordância entre alguns testes de normalidade sob a presença e ausência de outliers
   venue: Anais do IV CONAPESC, Campina Grande, Realize Editora
-- type: abstract
-  year: 2022
-  authors: [Jerfson Bruno do Nascimento Honório, Getúlio José Amorim do Amaral]
-  title: Novos métodos de agrupamento para formas planas
-  venue: Congresso Nacional de Matemática Aplicada e Computacional (CNMAC). Proceeding Series of the Brazilian Society of Computational and Applied Mathematics, Campinas/SP
-  details: v. 9
+  details: ISSN 2525-6696
+  date: "2019-09-02"
 - type: ip
   year: 2025
   authors: [Jerfson Bruno do Nascimento Honório, Gileade Kelvin da Silva]

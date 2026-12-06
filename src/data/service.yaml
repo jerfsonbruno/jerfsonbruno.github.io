@@ -1,7 +1,7 @@
 - role: {pt: 'Revisor de periódico', en: 'Journal reviewer', es: 'Revisor de revista'}
   org: Journal of Applied Statistics
   period: 2026–present
-- role: {pt: 'Membro do comitê editorial', en: 'Editorial board member', es: 'Miembro del comité editorial'}
-  org: International Conference on Statistical Methods for Analyzing Engineering Data (London, United Kingdom)
-  period: 2023–present
-  note: {pt: 'Conferência internacional realizada anualmente desde 1983, dedicada à aplicação de métodos estatísticos à análise de dados de engenharia.', en: 'International conference held annually since 1983, devoted to the application of statistical methods to engineering data analysis.', es: 'Conferencia internacional realizada anualmente desde 1983, dedicada a la aplicación de métodos estadísticos al análisis de datos de ingeniería.'}
+  note: {pt: 'Duas revisões concluídas.', en: 'Two completed reviews.', es: 'Dos revisiones concluidas.'}
+- role: {pt: 'Membro', en: 'Member', es: 'Miembro'}
+  org: Brazilian Region of the International Biometric Society (RBras)
+  period: '2026'

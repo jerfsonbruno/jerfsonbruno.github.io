@@ -68,7 +68,7 @@
   },
   "pub": {
     "title": "Publications",
-    "lead": "Articles, chapters, conference papers and intellectual property.",
+    "lead": "Journal articles, conference papers and intellectual property.",
     "doi": "DOI",
     "pdf": "PDF",
     "empty": "No publications yet.",
@@ -115,18 +115,6 @@
     "projects": "Research projects",
     "fundedBy": "Funding",
     "empty": "No projects yet.",
-    "line1": {
-      "title": "Spatial Statistics",
-      "text": "Spatial statistics aims to analyze geospatial patterns and identify spatial correlations in data. It is used to understand how phenomena vary across space, detect clusters, analyze spatial autocorrelation and support decisions in areas such as urban planning, geography, ecology and epidemiology. It helps reveal the geographic distribution of the data and the influence of location on statistical patterns."
-    },
-    "line2": {
-      "title": "Size-and-shape and image analysis",
-      "text": "Photos of objects can be turned into unit vectors on the complex sphere. Usual statistical procedures, such as confidence regions and hypothesis tests, can be applied to these vectors. The space of these vectors is non-Euclidean, so multivariate analysis methods have to be adapted to this setting. The goal of this line is to adapt procedures such as cluster analysis, influence measures and others to non-Euclidean spaces."
-    },
-    "line3": {
-      "title": "AI and machine learning in statistics",
-      "text": "Machine learning combined with statistical modeling."
-    },
     "coordinator": "Coordinator",
     "status": {
       "ongoing": "Ongoing",
@@ -147,6 +135,30 @@
         "one": "PhD student",
         "other": "PhD students"
       }
+    },
+    "line1": {
+      "title": "Influence diagnostics",
+      "text": "Methods to find the observations that, on their own, change the conclusions of a model, and to measure by how much."
+    },
+    "line2": {
+      "title": "Statistical visualization for dependent data structures",
+      "text": "Graphics that reveal influential observations when the data are not independent, such as the hair-plot."
+    },
+    "line3": {
+      "title": "Spatial statistics",
+      "text": "Analysis of data that depend on location: spatial patterns, spatial correlation and clusters."
+    },
+    "line4": {
+      "title": "Geostatistics",
+      "text": "Models for variables measured at points of a region, with prediction at unobserved sites by kriging."
+    },
+    "line5": {
+      "title": "Size and shape analysis with dependent data",
+      "text": "Objects described by landmarks or outlines become points in non-Euclidean spaces, where tests, confidence regions and clustering are carried out."
+    },
+    "line6": {
+      "title": "Functional data and kriging",
+      "text": "When each observation is a whole curve rather than a number, and the curves are spatially correlated."
     }
   },
   "teaching": {

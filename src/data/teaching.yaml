@@ -1,45 +1,42 @@
+# Source: consolidated CV of 06/12/2026. Items still awaiting documents are left out.
 talks:
-  - {title: Graphics for Detecting Influential Observations in Multivariate Geostatistics, event: Regression Models School (EMR), city: João Pessoa, year: 2025, kind: oral}
-  - {title: Graphics for Detecting Influential Observations in Bivariate Geostatistics, event: Regression Models School (EMR), city: João Pessoa, year: 2025, kind: poster}
+  - {title: Graphics for Detecting Influential Observations in Multivariate Geostatistics, event: 19th Regression Models School (EMR), city: João Pessoa, year: 2025, kind: oral}
+  - {title: Graphics for Detecting Influential Observations in Bivariate Geostatistical Models, event: 19th Regression Models School (EMR), city: João Pessoa, year: 2025, kind: poster}
   - {title: Hair-Plot to Visualize Influential Observations in Geostatistical Data, event: 25th SINAPE – Brazilian Symposium on Probability and Statistics, city: Fortaleza, year: 2024, kind: oral}
+  - {title: A Brief Analysis to Identify Possible Underreporting of COVID-19 in Severe Acute Respiratory Syndrome (SARS) Cases in Fortaleza, event: 25th SINAPE – Brazilian Symposium on Probability and Statistics, city: Fortaleza, year: 2024, kind: poster}
   - {title: Unsupervised Classification in the Context of Size and Shape, event: 25th SINAPE – Brazilian Symposium on Probability and Statistics, city: Fortaleza, year: 2024, kind: poster}
-  - {title: Unsupervised Classification in the Context of Size and Shape, event: 67th RBras and 20th SEAGRO, city: Londrina, year: 2023, kind: oral}
   - {title: Detection of Influential Observations in Geostatistics, event: 67th RBras and 20th SEAGRO, city: Londrina, year: 2023, kind: poster}
-  - {title: Detection of Influential Observations in Bivariate Geostatistics, event: 1st Workshop on Applied Statistics and Stochastic Processes (WASSP), city: Recife, year: 2023, kind: poster}
-  - {title: New Clustering Methods for Planar Shapes, event: 41st Brazilian Congress on Applied and Computational Mathematics (CNMAC), city: Campinas/SP, year: 2022, kind: oral}
-  - {title: An Introduction to Statistical Shape Analysis and Unsupervised Classification in the Non-Euclidean Context, event: 7th National Congress of Research and Teaching in Sciences (CONAPESC), city: Campina Grande, year: 2022, kind: oral}
-  - {title: Performance and Agreement Between Some Normality Tests Under the Presence and Absence of Outliers, event: 4th National Congress of Research and Teaching in Sciences (CONAPESC), city: Campina Grande, year: 2019, kind: oral}
+  - {title: New Clustering Methods for Planar Shapes, event: 41st Brazilian Congress on Applied and Computational Mathematics (CNMAC), city: Campinas/SP (online), year: 2022, kind: oral}
+  - {title: An Introduction to Statistical Shape Analysis and Unsupervised Classification in the Non-Euclidean Context, event: 7th National Congress of Research and Teaching in Sciences (CONAPESC), city: Campina Grande (online), year: 2022, kind: oral}
+  - {title: 'PageRank: The Probabilistic Methods Behind Google Search', event: 2nd Paraíba Statistics Meeting (EPBEST), city: João Pessoa, year: 2018, kind: poster}
   - {title: Abraham de Moivre and his Work on the Normal Distribution, event: 3rd Meeting on Education, Science and Technology (ENECT), city: Campina Grande, year: 2018, kind: poster}
-  - {title: 'PageRank: The Probabilistic Methods Behind Google Search', event: Paraíba Statistics Meeting (EPBEST), city: João Pessoa, year: 2018, kind: poster}
-  - {title: Introduction to the R Software, event: Federal University of Campina Grande (three-day extension course with PET Mathematics and Statistics), city: Campina Grande, year: 2018, kind: course}
 committees:
-  - {course: B.Sc. in Statistics, institution: Federal University of Campina Grande, year: 2026, title: Análise das Propriedades Estatísticas de Dollar Bars vs Time Bars e seus Impactos em Modelos GARCH}
-  - {course: Mathematics Teaching Degree, institution: University of Pernambuco, year: 2026, title: 'Matemática Financeira aplicada aos sistemas de amortização SAC e PRICE: uma análise comparativa'}
+  - {course: B.Sc. in Information Systems, institution: University of Pernambuco (UPE), year: 2026, title: 'Avaliação da qualidade do código-fonte gerado por loop engineering usando harnesses distintos: uma pesquisa experimental'}
+  - {course: B.Sc. in Information Systems, institution: University of Pernambuco (UPE), year: 2026, title: 'Implantação de infraestrutura de servidores para inferência de IA, processamento de Machine Learning e hospedagem de aplicações em um laboratório multiusuário: uma pesquisa-ação'}
+  - {course: Mathematics Teaching Degree, institution: University of Pernambuco (UPE), year: 2026, title: 'Matemática Financeira aplicada aos sistemas de amortização SAC e PRICE: uma análise comparativa'}
+  - {course: B.Sc. in Statistics, institution: Federal University of Campina Grande (UFCG), year: 2026, title: Análise das Propriedades Estatísticas de Dollar Bars vs Time Bars e seus Impactos em Modelos GARCH}
   - {course: Data Science, institution: Virtual University of the State of São Paulo (UNIVESP), year: 2025, title: Otimização de vendas e do atendimento ao cliente utilizando a análise preditiva em um pet shop}
   - {course: Data Science, institution: Virtual University of the State of São Paulo (UNIVESP), year: 2025, title: 'Análise de Dados Educacionais em Instituições de Ensino Superior: Um sistema para monitoramento de dados'}
   - {course: Data Science, institution: Virtual University of the State of São Paulo (UNIVESP), year: 2025, title: 'Ciência de Dados Aplicada à Segurança Pública: Modelagem Preditiva de Ocorrências Criminais a partir de dados da Secretaria de Segurança Pública do Estado de São Paulo'}
-  - {course: Data Science, institution: Virtual University of the State of São Paulo (UNIVESP), year: 2025, title: 'A Inteligência Artificial no Apoio ao Diagnóstico Clínico do Transtorno do Espectro Autista: Desenvolvimento de um Agente Inteligente'}
-  - {course: Data Science, institution: Virtual University of the State of São Paulo (UNIVESP), year: 2025, title: 'Aplicação do Micro SaaS no Mercado de Anúncio e Venda de Automóveis: Desafios, Benefícios e Tendências'}
-  - {course: Data Science, institution: Virtual University of the State of São Paulo (UNIVESP), year: 2025, title: Sistema Web para Otimização da Produtividade Diária da Polícia Militar do Estado de São Paulo}
-  - {course: Mathematics Teaching Degree, institution: Federal University of Campina Grande, year: 2024, title: 'Descrição da Relação Bolsa Família x Habitação com Base na Pesquisa Nacional por Amostra de Domicílios Contínua – 1ª Visita do Ano de 2022'}
+  - {course: Mathematics Teaching Degree, institution: Federal University of Campina Grande (UFCG), year: 2024, title: 'Descrição da Relação Bolsa Família x Habitação com Base na Pesquisa Nacional por Amostra de Domicílios Contínua – 1ª Visita do Ano de 2022'}
 positions:
   - institution: University of Pernambuco (UPE)
     place: Caruaru, Brazil
     period: Aug/2026–present
-    role: {pt: 'Professor', en: 'Professor', es: 'Profesor'}
-    note: {pt: 'Departamento de Sistemas de Informação. 40 horas semanais.', en: 'Department of Information Systems. 40 hours per week.', es: 'Departamento de Sistemas de Información. 40 horas semanales.'}
+    role: {pt: 'Professor efetivo', en: 'Tenured Professor', es: 'Profesor titular'}
+    note: {pt: 'Departamento de Sistemas de Informação. 40 horas semanais. Em 2026.2: Probabilidade e Estatística, Geometria Analítica e Introdução ao Cálculo (Sistemas de Informação) e Estatística (Administração).', en: 'Department of Information Systems. 40 hours per week. In 2026.2: Probability and Statistics, Analytic Geometry and Introduction to Calculus (Information Systems) and Statistics (Business Administration).', es: 'Departamento de Sistemas de Información. 40 horas semanales. En 2026.2: Probabilidad y Estadística, Geometría Analítica e Introducción al Cálculo (Sistemas de Información) y Estadística (Administración).'}
   - institution: Federal University of Campina Grande (UFCG)
     place: Campina Grande, Brazil
     period: May/2026–Aug/2026
     role: {pt: 'Professor substituto', en: 'Substitute Professor', es: 'Profesor sustituto'}
-    note: {pt: 'Departamento de Estatística (UAEST). 40 horas semanais.', en: 'Department of Statistics (UAEST). 40 hours per week.', es: 'Departamento de Estadística (UAEST). 40 horas semanales.'}
+    note: {pt: 'Unidade Acadêmica de Estatística. 40 horas semanais. Introdução à Probabilidade e Estatística Aplicada.', en: 'Academic Unit of Statistics. 40 hours per week. Introduction to Probability and Applied Statistics.', es: 'Unidad Académica de Estadística. 40 horas semanales. Introducción a la Probabilidad y Estadística Aplicada.'}
   - institution: Federal University of Pernambuco (UFPE)
     place: Recife, Brazil
     period: '2023'
     role: {pt: 'Estágio de docência', en: 'Teaching Internship', es: 'Pasantía docente'}
-    note: {pt: 'Disciplina de Análise Estatística de Formas na graduação em Estatística, com supervisão do Prof. Getúlio do Amaral.', en: 'Course on Statistical Shape Analysis in the undergraduate Statistics program, supervised by Getúlio do Amaral.', es: 'Curso de Análisis Estadístico de Formas en la licenciatura en Estadística, supervisado por Getúlio do Amaral.'}
-  - institution: State University of Paraíba (UEPB)
+    note: {pt: 'ET596 – Análise Estatística de Formas, graduação em Estatística (60 horas), com supervisão do Prof. Getúlio do Amaral.', en: 'ET596 – Statistical Shape Analysis, undergraduate Statistics program (60 hours), supervised by Getúlio do Amaral.', es: 'ET596 – Análisis Estadístico de Formas, licenciatura en Estadística (60 horas), supervisado por Getúlio do Amaral.'}
+  - institution: Federal University of Campina Grande (UFCG)
     place: Campina Grande, Brazil
-    period: '2022'
-    role: {pt: 'Professor substituto (selecionado)', en: 'Substitute Professor (selected)', es: 'Profesor sustituto (seleccionado)'}
-    note: {pt: 'Aprovado na seleção de professor substituto de Estatística, Edital 01/2022.', en: 'Selected in the substitute professor recruitment for Statistics, Call 01/2022.', es: 'Seleccionado en el concurso de profesor sustituto de Estadística, Convocatoria 01/2022.'}
+    period: 2018–2019
+    role: {pt: 'Bolsista PET e monitor', en: 'PET scholar and teaching assistant', es: 'Becario PET y monitor'}
+    note: {pt: 'Programa de Educação Tutorial (PET) Matemática e Estatística. Monitoria em Probabilidade II e Cálculo I, II e III.', en: 'Tutorial Education Program (PET) in Mathematics and Statistics. Teaching assistant in Probability II and Calculus I, II and III.', es: 'Programa de Educación Tutorial (PET) en Matemáticas y Estadística. Monitor en Probabilidad II y Cálculo I, II y III.'}

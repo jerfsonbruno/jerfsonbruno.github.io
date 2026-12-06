@@ -11,7 +11,7 @@ const { locale } = Astro.props as { locale: Locale };
 import Card from '../../components/Card.astro';
 import { projects, groups } from '../../data';
 import { visibleTeam, visibleGroups, studentCounts } from '../../lib/research';
-const lines = ['line1', 'line2', 'line3'];
+const lines = ['line1', 'line2', 'line3', 'line4', 'line5', 'line6'];
 const shownGroups = visibleGroups(groups);
 ---
 <Base title={`${t(locale, 'research.title')} · Jerfson Bruno`} description={t(locale, 'research.lead')} locale={locale}>

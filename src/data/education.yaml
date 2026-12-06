@@ -3,12 +3,12 @@
   period: 2022–2026
   place: Recife, Brazil
   thesis: {pt: 'Gráficos para identificação de observações influentes em dados espacialmente correlacionados', en: 'Graphics for identifying influential observations in spatially correlated data', es: 'Gráficos para identificar observaciones influyentes en datos espacialmente correlacionados'}
-  note: {pt: 'Orientadora Fernanda De Bastiani. Bolsista FACEPE.', en: 'Advisor Fernanda De Bastiani. FACEPE scholar.', es: 'Orientadora Fernanda De Bastiani. Becaria FACEPE.'}
+  note: {pt: 'Orientadora Fernanda De Bastiani; coorientador Manuel Galea Rojas. Bolsista FACEPE. Defesa em 03/02/2026.', en: 'Advisor Fernanda De Bastiani; co-advisor Manuel Galea Rojas. FACEPE scholar. Defended on 3 February 2026.', es: 'Orientadora Fernanda De Bastiani; coorientador Manuel Galea Rojas. Becario FACEPE. Defensa el 3 de febrero de 2026.'}
 - institution: Pontificia Universidad Católica de Chile
   degree: {pt: 'Doutorado sanduíche', en: 'Sandwich Doctorate', es: 'Doctorado sándwich'}
   period: 2024–2025
   place: Macul, Chile
-  note: {pt: 'Coorientador Manuel Galea Rojas. Bolsista CAPES.', en: 'Co-advisor Manuel Galea Rojas. CAPES scholar.', es: 'Coorientador Manuel Galea Rojas. Becario CAPES.'}
+  note: {pt: 'Período sanduíche (PDSE/CAPES) no Programa de Doctorado en Estadística, sob supervisão de Manuel Galea Rojas.', en: 'Sandwich period (PDSE/CAPES) in the Doctoral Program in Statistics, supervised by Manuel Galea Rojas.', es: 'Período sándwich (PDSE/CAPES) en el Programa de Doctorado en Estadística, bajo la supervisión de Manuel Galea Rojas.'}
 - institution: Federal University of Pernambuco
   degree: {pt: 'Mestrado em Estatística', en: 'M.Sc. in Statistics', es: 'Maestría en Estadística'}
   period: 2020–2022

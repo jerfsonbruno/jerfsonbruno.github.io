@@ -19,17 +19,18 @@ describe('parseDetails', () => {
 });
 
 describe('bibKey', () => {
-  it('is lowercase ASCII from surname, year and first title word', () => expect(bibKey(cssc)).toBe('honorio2023unsupervised'));
+  it('is lowercase ASCII from surname, year and first title word', () => expect(bibKey(cssc)).toBe('honorio2024unsupervised'));
 });
 
 describe('formatBibtex', () => {
   it('formats the CSSC article', () => {
     const b = formatBibtex(cssc);
-    expect(b).toContain('@article{honorio2023unsupervised,');
+    expect(b).toContain('@article{honorio2024unsupervised,');
     expect(b).toContain('author = {Honório, Jerfson Bruno do Nascimento and Amaral, Getúlio José Amorim do}');
     expect(b).toContain('title = {Unsupervised methods for size and shape}');
     expect(b).toContain('journal = {Communications in Statistics – Simulation and Computation}');
-    expect(b).toContain('year = {2023}');
+    expect(b).toContain('year = {2024}');
+    expect(b).toContain('number = {11}');
     expect(b).toContain('volume = {53}');
     expect(b).toContain('pages = {5643--5658}');
     expect(b).toContain('doi = {10.1080/03610918.2023.2196384}');
@@ -57,7 +58,7 @@ describe('formatBibtex', () => {
     }
   });
   it('strips "(accepted)" from the journal and notes it', () => {
-    const p = publications.find((x) => x.type === 'accepted')!;
+    const p: Pub = { type: 'accepted', year: 2026, authors: ['J. B. N. Honório'], title: 'A paper', venue: 'Journal of Computational and Graphical Statistics (accepted)' };
     const b = formatBibtex(p);
     expect(b).toContain('journal = {Journal of Computational and Graphical Statistics}');
     expect(b).toContain('note = {Accepted for publication}');

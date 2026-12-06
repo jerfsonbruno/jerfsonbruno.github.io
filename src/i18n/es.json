@@ -68,7 +68,7 @@
   },
   "pub": {
     "title": "Publicaciones",
-    "lead": "Artículos, capítulos, trabajos en congresos y propiedad intelectual.",
+    "lead": "Artículos en revistas, trabajos en congresos y propiedad intelectual.",
     "doi": "DOI",
     "pdf": "PDF",
     "empty": "Aún no hay publicaciones.",
@@ -115,18 +115,6 @@
     "projects": "Proyectos de investigación",
     "fundedBy": "Financiamiento",
     "empty": "Aún no hay proyectos.",
-    "line1": {
-      "title": "Estadística Espacial",
-      "text": "La estadística espacial tiene como objetivo analizar patrones geoespaciales e identificar correlaciones espaciales entre datos. Se usa para entender cómo varían los fenómenos en el espacio, detectar agrupamientos (clusters), analizar la autocorrelación espacial y apoyar decisiones en áreas como la planificación urbana, la geografía, la ecología y la epidemiología. Ayuda a revelar la distribución geográfica de los datos y la influencia de la ubicación en los patrones estadísticos."
-    },
-    "line2": {
-      "title": "Análisis de tamaño y forma y de imágenes",
-      "text": "Las fotos de objetos pueden transformarse en vectores unitarios en la esfera compleja. Los procedimientos estadísticos habituales, como las regiones de confianza y las pruebas de hipótesis, pueden aplicarse a esos vectores. El espacio de estos vectores no es euclidiano y, por lo tanto, los métodos de análisis multivariado deben adaptarse a este contexto. El objetivo de esta línea es adaptar procedimientos como el análisis de conglomerados, las medidas de influencia y otros a espacios no euclidianos."
-    },
-    "line3": {
-      "title": "IA y aprendizaje automático en estadística",
-      "text": "Aprendizaje automático combinado con modelado estadístico."
-    },
     "coordinator": "Coordinación",
     "status": {
       "ongoing": "En curso",
@@ -147,6 +135,30 @@
         "one": "estudiante de doctorado",
         "other": "estudiantes de doctorado"
       }
+    },
+    "line1": {
+      "title": "Diagnósticos de influencia",
+      "text": "Métodos para encontrar las observaciones que, por sí solas, cambian las conclusiones de un modelo, y para medir cuánto las cambian."
+    },
+    "line2": {
+      "title": "Visualización estadística para estructuras de datos dependientes",
+      "text": "Gráficos que muestran observaciones influyentes cuando los datos no son independientes, como el hair-plot."
+    },
+    "line3": {
+      "title": "Estadística espacial",
+      "text": "Análisis de datos que dependen de la ubicación: patrones en el espacio, correlación espacial y agrupamientos."
+    },
+    "line4": {
+      "title": "Geoestadística",
+      "text": "Modelos para variables medidas en puntos de una región, con predicción en sitios no observados mediante kriging."
+    },
+    "line5": {
+      "title": "Análisis de forma y tamaño con datos dependientes",
+      "text": "Objetos descritos por puntos de referencia o contornos se convierten en puntos de espacios no euclidianos, donde se hacen pruebas, regiones de confianza y agrupamiento."
+    },
+    "line6": {
+      "title": "Datos funcionales y kriging",
+      "text": "Cuando cada observación es una curva entera y no un número, y esas curvas están correlacionadas en el espacio."
     }
   },
   "teaching": {
