@@ -24,5 +24,5 @@ const tags = [...new Set(items.flatMap(({ entry }) => entry.tags ?? []))].sort((
 </Base>
 <style>
   .count { display: inline-block; margin-left: 6px; font-size: 13px; color: var(--acc-blog); border: 1px solid color-mix(in srgb, var(--acc-blog) 50%, transparent); border-radius: 999px; padding: 1px 10px; vertical-align: 2px; }
-  .intro { font-family: var(--font-serif); font-size: 18px; line-height: 1.55; color: var(--mute); max-width: 68ch; margin: 14px 0 0; padding-left: 16px; border-left: 3px solid var(--acc-blog); }
+  .intro { font-family: var(--font-serif); font-size: 18px; line-height: 1.55; color: var(--mute); max-width: none; margin: 14px 0 0; padding-left: 16px; border-left: 3px solid var(--acc-blog); }
 </style>
