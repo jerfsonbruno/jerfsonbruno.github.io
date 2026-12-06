@@ -28,14 +28,19 @@ committees:
   - {course: Mathematics Teaching Degree, institution: Federal University of Campina Grande (UFCG), year: 2024, title: 'Descrição da Relação Bolsa Família x Habitação com Base na Pesquisa Nacional por Amostra de Domicílios Contínua – 1ª Visita do Ano de 2022'}
 # Courses taught, newest term first. Course names stay in Portuguese (they are official names).
 taught:
+  - term: '2027.1'
+    institution: University of Pernambuco (UPE)
+    note: {pt: 'Próximo semestre', en: 'Next term', es: 'Próximo semestre'}
+    courses:
+      - {name: Introdução ao Cálculo, code: MATM0029, program: B.Sc. in Information Systems}
+      - {name: Inteligência Artificial na Prática, program: B.Sc. in Information Systems}
+      - {name: Matemática, program: B.Sc. in Business Administration}
   - term: '2026.2'
     institution: University of Pernambuco (UPE)
     courses:
       - {name: Probabilidade e Estatística, code: MATM0034, program: B.Sc. in Information Systems}
       - {name: Geometria Analítica, code: MATM0031, program: B.Sc. in Information Systems}
       - {name: Introdução ao Cálculo, code: MATM0029, program: B.Sc. in Information Systems}
-      - {name: Inteligência Artificial na Prática, program: B.Sc. in Information Systems}
-      - {name: Matemática, program: B.Sc. in Business Administration}
       - {name: Estatística, code: ADMT0179, program: B.Sc. in Business Administration}
   - term: '2026.1'
     institution: Federal University of Campina Grande (UFCG)
@@ -64,7 +69,7 @@ positions:
     place: Caruaru, Brazil
     period: Aug/2026–present
     role: {pt: 'Professor efetivo', en: 'Tenured Professor', es: 'Profesor titular'}
-    note: {pt: 'Departamento de Sistemas de Informação. 40 horas semanais, dedicação exclusiva. Disciplinas: Introdução ao Cálculo, Probabilidade e Estatística, Geometria Analítica, Inteligência Artificial na Prática (Sistemas de Informação) e Matemática e Estatística (Administração).', en: 'Department of Information Systems. 40 hours per week, exclusive dedication. Courses: Introduction to Calculus, Probability and Statistics, Analytic Geometry, Artificial Intelligence in Practice (Information Systems) and Mathematics and Statistics (Business Administration).', es: 'Departamento de Sistemas de Información. 40 horas semanales, dedicación exclusiva. Asignaturas: Introducción al Cálculo, Probabilidad y Estadística, Geometría Analítica, Inteligencia Artificial en la Práctica (Sistemas de Información) y Matemáticas y Estadística (Administración).'}
+    note: {pt: 'Departamento de Sistemas de Informação. 40 horas semanais, dedicação exclusiva. Em 2026.2: Probabilidade e Estatística, Geometria Analítica e Introdução ao Cálculo (Sistemas de Informação) e Estatística (Administração). Em 2027.1: Introdução ao Cálculo e Inteligência Artificial na Prática (Sistemas de Informação) e Matemática (Administração).', en: 'Department of Information Systems. 40 hours per week, exclusive dedication. In 2026.2: Probability and Statistics, Analytic Geometry and Introduction to Calculus (Information Systems) and Statistics (Business Administration). In 2027.1: Introduction to Calculus and Artificial Intelligence in Practice (Information Systems) and Mathematics (Business Administration).', es: 'Departamento de Sistemas de Información. 40 horas semanales, dedicación exclusiva. En 2026.2: Probabilidad y Estadística, Geometría Analítica e Introducción al Cálculo (Sistemas de Información) y Estadística (Administración). En 2027.1: Introducción al Cálculo e Inteligencia Artificial en la Práctica (Sistemas de Información) y Matemáticas (Administración).'}
   - institution: Federal University of Campina Grande (UFCG)
     place: Campina Grande, Brazil
     period: May/2026–Aug/2026
