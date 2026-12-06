@@ -9,8 +9,8 @@ import { findJournal, formatSjr } from '../lib/journals';
 import { infoForDoi } from '../lib/openalex';
 import { localizeName } from '../lib/names';
 import { formatMonthYear } from '../lib/date';
-interface Props { pub: Pub; locale: Locale }
-const { pub, locale } = Astro.props;
+interface Props { pub: Pub; locale: Locale; compact?: boolean }
+const { pub, locale, compact = false } = Astro.props;
 const isArticle = pub.type === 'article' || pub.type === 'accepted';
 const journal = isArticle && pub.issn ? findJournal(journals, pub.issn) : undefined;
 const info = isArticle ? infoForDoi(openalex, pub.doi) : undefined;
@@ -23,14 +23,14 @@ const citedText = cited
   ? t(locale, `pub.citedBy.${cited === 1 ? 'one' : 'other'}`).replace('{n}', String(cited)).replace('{date}', formatMonthYear(info!.fetchedAt, locale))
   : '';
 ---
-<li class={`item ${isArticle ? 'is-article' : 'is-other'}`}>
+<li class={`item ${isArticle ? 'is-article' : 'is-other'}${compact ? ' compact' : ''}`}>
   <div class="rank">
     {journal && (
       <a class="jt" href={journal.sjr?.url ?? `https://portal.issn.org/resource/ISSN/${journal.issns[0]}`} rel="noopener"
         style={`--h: ${journal.hue ?? 30}`} title={journal.sjr ? `${journal.title} · ${formatSjr(journal.sjr, locale)}` : journal.title}>
         <span class="jshort">{journal.short ?? journal.title.split(/\s+/).map((w) => w[0]).join('').slice(0, 4)}</span>
         {journal.sjr && <span class={`q q${journal.sjr.quartile.slice(1)}`}>{journal.sjr.quartile}</span>}
-        {journal.sjr && <small>SJR {new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(journal.sjr.value)}</small>}
+        {journal.sjr && !compact && <small>SJR {new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(journal.sjr.value)}</small>}
       </a>
     )}
   </div>
@@ -40,14 +40,14 @@ const citedText = cited
     <p class="where">
       <span class="venue">{venue}</span>
       {pub.details && <span>{pub.details}</span>}
-      {!isArticle && <span class="tag">{t(locale, `pub.kind.${pub.type}`)}</span>}
+      {!compact && !isArticle && <span class="tag">{t(locale, `pub.kind.${pub.type}`)}</span>}
       {pub.type === 'accepted' && <span class="tag acc">{t(locale, 'pub.kind.accepted')}</span>}
-      {info?.oa?.isOa && <span class="tag">{t(locale, 'pub.oa')}</span>}
-      {journal?.qualis && <span class="tag">{t(locale, 'pub.qualis')} {journal.qualis.value}</span>}
-      {journal?.jcr && <span class="tag">{t(locale, 'pub.jcr')} {journal.jcr.value}</span>}
-      {cited > 0 && <a href={`https://openalex.org/${info!.openalexId}`} rel="noopener">{citedText}</a>}
+      {!compact && info?.oa?.isOa && <span class="tag">{t(locale, 'pub.oa')}</span>}
+      {!compact && journal?.qualis && <span class="tag">{t(locale, 'pub.qualis')} {journal.qualis.value}</span>}
+      {!compact && journal?.jcr && <span class="tag">{t(locale, 'pub.jcr')} {journal.jcr.value}</span>}
+      {!compact && cited > 0 && <a href={`https://openalex.org/${info!.openalexId}`} rel="noopener">{citedText}</a>}
     </p>
-    <div class="actions">
+    {!compact && <div class="actions">
       {pub.doi && <a href={`https://doi.org/${pub.doi}`} rel="noopener">{t(locale, 'pub.doi')}</a>}
       {info?.oa?.url && <a href={info.oa.url} rel="noopener">{t(locale, 'pub.oaLink')}</a>}
       {pub.pdf && <a href={pub.pdf} rel="noopener">{t(locale, 'pub.pdf')}</a>}
@@ -63,7 +63,7 @@ const citedText = cited
           <p class="src">{t(locale, 'pub.source')}</p>
         </details>
       )}
-    </div>
+    </div>}
   </div>
 </li>
 <style>
@@ -101,7 +101,18 @@ const citedText = cited
   .kw { list-style: none; padding: 0; margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 6px; }
   .kw li { border: 1px solid var(--line); border-radius: 99px; padding: 1px 10px; font-size: 12px; color: var(--mute); }
   .src { margin: 0; font-size: 12px; color: var(--mute); }
+  /* Compact variant (home page): smaller tile, no actions or tags */
+  .item.compact { grid-template-columns: 46px 1fr; gap: 0 14px; padding-bottom: 14px; }
+  .item.compact::before { top: 10px; }
+  .compact .jt { height: 56px; padding: 6px 3px 5px; gap: 3px; }
+  .compact .jshort { font-size: 12px; }
+  .compact .q { font-size: .85rem; padding: 1px 6px; }
+  .compact .title { font-size: .95rem; line-height: 1.35; margin-bottom: 2px; }
+  .compact .authors { font-size: 12.5px; margin-bottom: 1px; }
+  .compact .where { font-size: 12.5px; margin: 0; }
+  .compact .venue { font-size: .9rem; }
   @media (max-width: 600px) {
+    .item.compact { grid-template-columns: 42px 1fr; padding-left: 16px; }
     .item { grid-template-columns: 50px 1fr; gap: 0 12px; padding-left: 16px; }
     .jt { height: 74px; }
   }

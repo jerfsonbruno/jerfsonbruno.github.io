@@ -2,14 +2,14 @@
 import PubTimelineItem from './PubTimelineItem.astro';
 import type { PubGroup } from '../lib/pubs';
 import type { Locale } from '../i18n';
-interface Props { groups: PubGroup[]; locale: Locale; headingLevel?: 'h2' | 'h3' }
-const { groups, locale, headingLevel = 'h2' } = Astro.props;
+interface Props { groups: PubGroup[]; locale: Locale; headingLevel?: 'h2' | 'h3'; compact?: boolean }
+const { groups, locale, headingLevel = 'h2', compact = false } = Astro.props;
 const Heading = headingLevel;
 ---
 {groups.map((g) => (
-  <section class="yr" data-yr>
+  <section class={`yr${compact ? ' yr-compact' : ''}`} data-yr>
     <Heading class="year">{g.year}</Heading>
-    <ol class="items">{g.items.map((pub) => <PubTimelineItem pub={pub} locale={locale} />)}</ol>
+    <ol class="items">{g.items.map((pub) => <PubTimelineItem pub={pub} locale={locale} compact={compact} />)}</ol>
   </section>
 ))}
 <style is:global>
@@ -18,6 +18,8 @@ const Heading = headingLevel;
   .yr .year { margin: 0; font-family: var(--font-serif); font-size: 2.2rem; line-height: 1; font-weight: 600; color: var(--acc-research); }
   .yr h3.year { font-size: 1.8rem; }
   .yr .items { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); min-width: 0; }
+  .yr-compact, .page section.yr-compact { grid-template-columns: 72px 1fr; padding-top: 10px; }
+  .yr-compact h3.year { font-size: 1.4rem; }
   .yr .items > .item:last-child { padding-bottom: 8px; }
   @media (max-width: 600px) {
     .yr, .page section.yr { grid-template-columns: 1fr; gap: 14px 0; }

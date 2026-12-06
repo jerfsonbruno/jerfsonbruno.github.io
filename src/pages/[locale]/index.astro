@@ -26,7 +26,7 @@ const latest = listForLocale(blog, locale).slice(0, 4);
 const showBook = isBookVisible(book);
 const published = showBook ? publishedChapterCount(await getBookEntries()) : 0;
 const courseCards = await Promise.all(courses.slice(0, 4).map(async (c) => ({ course: c, lessons: (await getLessons(c.id)).length })));
-const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], limit: 3 });
+const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], limit: 6 });
 ---
 <Base title={`Jerfson Bruno`} description={t(locale, 'home.metaDescription')} locale={locale}>
   <div class="wrap">
@@ -47,7 +47,7 @@ const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], li
         <h2>{t(locale, 'pub.selectedTitle')}</h2>
         <a class="all" href={localePath(locale, 'publicacoes')}>{t(locale, 'home.publications.all')}</a>
       </div>
-      <PubTimeline groups={pubGroups} locale={locale} headingLevel="h3" />
+      <PubTimeline groups={pubGroups} locale={locale} headingLevel="h3" compact />
     </section>
 
     <section id="blog" class="rv">
