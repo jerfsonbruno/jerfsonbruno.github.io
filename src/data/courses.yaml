@@ -72,6 +72,30 @@
     - BOULOS, P.; CAMARGO, I. Geometria Analítica: um tratamento vetorial. Pearson.
     - WINTERLE, P. Vetores e Geometria Analítica. Pearson.
   lists: []
+- id: estatistica-administracao
+  title: Estatística
+  institution: Universidade de Pernambuco (UPE), Campus Caruaru
+  program: Bacharelado em Administração · ADMT0179
+  hours: 60
+  provisional: true
+  lessons: 18
+  building: true
+  summary: >-
+    Estatística para decidir com dados: resumir informação, entender
+    a incerteza e testar hipóteses em problemas de gestão.
+  syllabus:
+    - Estatística descritiva, tabelas e gráficos
+    - Medidas de posição e de dispersão
+    - Noções de probabilidade
+    - Distribuições binomial e normal
+    - Amostragem e estimação
+    - Testes de hipóteses
+    - Correlação e regressão linear simples
+  bibliography:
+    - BUSSAB, W. O.; MORETTIN, P. A. Estatística Básica. Saraiva.
+    - ANDERSON, D. R.; SWEENEY, D. J.; WILLIAMS, T. A. Estatística Aplicada à Administração e Economia. Cengage Learning.
+    - LEVINE, D. M. et al. Estatística: Teoria e Aplicações usando Microsoft Excel. LTC.
+  lists: []
 - id: inteligencia-artificial-na-pratica
   title: Inteligência Artificial na Prática
   institution: Universidade de Pernambuco (UPE), Campus Caruaru

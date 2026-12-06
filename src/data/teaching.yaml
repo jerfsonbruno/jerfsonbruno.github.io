@@ -36,6 +36,7 @@ taught:
       - {name: Introdução ao Cálculo, code: MATM0029, program: B.Sc. in Information Systems}
       - {name: Inteligência Artificial na Prática, program: B.Sc. in Information Systems}
       - {name: Matemática}
+      - {name: Estatística, code: ADMT0179, program: B.Sc. in Business Administration}
   - term: '2026.1'
     institution: Federal University of Campina Grande (UFCG)
     courses:
@@ -63,7 +64,7 @@ positions:
     place: Caruaru, Brazil
     period: Aug/2026–present
     role: {pt: 'Professor efetivo', en: 'Tenured Professor', es: 'Profesor titular'}
-    note: {pt: 'Departamento de Sistemas de Informação. 40 horas semanais, dedicação exclusiva. Disciplinas: Introdução ao Cálculo, Probabilidade e Estatística, Geometria Analítica, Inteligência Artificial na Prática e Matemática.', en: 'Department of Information Systems. 40 hours per week, exclusive dedication. Courses: Introduction to Calculus, Probability and Statistics, Analytic Geometry, Artificial Intelligence in Practice and Mathematics.', es: 'Departamento de Sistemas de Información. 40 horas semanales, dedicación exclusiva. Asignaturas: Introducción al Cálculo, Probabilidad y Estadística, Geometría Analítica, Inteligencia Artificial en la Práctica y Matemáticas.'}
+    note: {pt: 'Departamento de Sistemas de Informação. 40 horas semanais, dedicação exclusiva. Disciplinas: Introdução ao Cálculo, Probabilidade e Estatística, Geometria Analítica, Inteligência Artificial na Prática, Matemática e Estatística (Administração).', en: 'Department of Information Systems. 40 hours per week, exclusive dedication. Courses: Introduction to Calculus, Probability and Statistics, Analytic Geometry, Artificial Intelligence in Practice, Mathematics and Statistics (Business Administration).', es: 'Departamento de Sistemas de Información. 40 horas semanales, dedicación exclusiva. Asignaturas: Introducción al Cálculo, Probabilidad y Estadística, Geometría Analítica, Inteligencia Artificial en la Práctica, Matemáticas y Estadística (Administración).'}
   - institution: Federal University of Campina Grande (UFCG)
     place: Campina Grande, Brazil
     period: May/2026–Aug/2026
