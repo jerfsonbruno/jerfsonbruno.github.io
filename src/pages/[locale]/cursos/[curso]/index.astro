@@ -3,7 +3,7 @@ import Base from '../../../../layouts/Base.astro';
 import { LOCALES, t, localePath, type Locale } from '../../../../i18n';
 import '../../../../styles/page.css';
 import { courses } from '../../../../data';
-import { getLessons, listById, isoDate } from '../../../../lib/courses';
+import { getLessons, listById, isoDate, lessonPlan } from '../../../../lib/courses';
 import { formatDate } from '../../../../lib/date';
 import CourseTabs from '../../../../components/CourseTabs.astro';
 
@@ -12,6 +12,9 @@ export function getStaticPaths() {
 }
 const { locale, course } = Astro.props;
 const lessons = await getLessons(course.id);
+const bySlug = new Map(lessons.map((l) => [l.slug, l]));
+const plan = lessonPlan(course.lessons ?? 0, lessons.map((l) => ({ n: l.data.lesson, slug: l.slug })));
+const tabs = plan.map((p) => ({ slug: p.slug, n: p.n, title: bySlug.get(p.slug)?.data.title ?? `${t(locale, 'courses.lesson')} ${p.n}`, ready: p.ready }));
 const fallback = locale !== 'pt';
 const term = course.current;
 ---
@@ -19,11 +22,12 @@ const term = course.current;
   canonicalPath={fallback ? localePath('pt', `cursos/${course.id}`) : undefined} noindex={fallback}>
   <div class="wrap page course">
     <p class="back"><a href={localePath(locale, 'cursos')}>{t(locale, 'courses.back')}</a></p>
-    <CourseTabs courseId={course.id} lessons={lessons.map((l) => ({ slug: l.slug, n: l.data.lesson, title: l.data.title }))} current="" locale={locale} />
+    <CourseTabs courseId={course.id} lessons={tabs} current="" locale={locale} />
     {fallback && <p class="notice" role="note">{t(locale, 'common.onlyInPt')}</p>}
     <div lang="pt">
-      <p class="eyebrow">{course.institution} · {course.program}{course.hours && ` · ${course.hours} ${t(locale, 'courses.hours')}`}</p>
+      <p class="eyebrow">{[course.institution, course.program, course.hours && `${course.hours} ${t(locale, 'courses.hours')}`].filter(Boolean).join(' · ')}</p>
       <h1>{course.title}</h1>
+      {course.building && <p class="bstate"><span>{t(locale, 'courses.building')}</span> {t(locale, 'courses.plannedCount').replace('{n}', String(plan.length))}</p>}
       <p class="lead">{course.summary}</p>
 
       {term && (
@@ -46,16 +50,17 @@ const term = course.current;
 
       <section>
         <h2>{t(locale, 'courses.lessons')}</h2>
-        {lessons.length === 0 && <p class="empty">{t(locale, 'courses.noLessons')}</p>}
-        {lessons.length > 0 && <ol class="lessons">
-          {lessons.map((l) => {
-            const list = listById(course, l.data.list);
+        {plan.length === 0 && <p class="empty">{t(locale, 'courses.noLessons')}</p>}
+        {plan.length > 0 && <ol class="lessons">
+          {plan.map((p) => {
+            const l = bySlug.get(p.slug);
+            const list = l ? listById(course, l.data.list) : undefined;
             return (
-              <li>
-                <span class="num">{String(l.data.lesson).padStart(2, '0')}</span>
+              <li class:list={[{ wip: !p.ready }]}>
+                <span class="num">{String(p.n).padStart(2, '0')}</span>
                 <div>
-                  <a class="ltitle" href={localePath(locale, `cursos/${course.id}/${l.slug}`)}>{l.data.title}</a>
-                  <p class="lsum">{l.data.summary}</p>
+                  <a class="ltitle" href={localePath(locale, `cursos/${course.id}/${p.slug}`)}>{l ? l.data.title : `${t(locale, 'courses.lesson')} ${p.n}`}</a>
+                  <p class="lsum">{l ? l.data.summary : t(locale, 'courses.building')}</p>
                 </div>
                 {list && <a class="ldl" href={list.file} download>{list.title.split('·')[0].trim()} · PDF</a>}
               </li>
@@ -98,6 +103,11 @@ const term = course.current;
   .term dt { color: var(--mute); }
   .term dd { margin: 0; }
   .plain { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+  .bstate { margin: 4px 0 0; color: var(--mute); font-size: 14px; }
+  .bstate span { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--on-accent); background: var(--acc-research); border-radius: 99px; padding: 2px 9px; margin-right: 6px; }
+  .lessons .wip .num { opacity: .45; }
+  .lessons .wip .ltitle { color: var(--mute); font-weight: 500; }
+  .lessons .wip .lsum { font-style: italic; }
   .lessons { list-style: none; padding: 0; margin: 14px 0 0; border-top: 1px solid var(--line); }
   .lessons li { display: grid; grid-template-columns: 48px 1fr auto; gap: 4px 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .num { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; color: var(--acc-research); line-height: 1; }

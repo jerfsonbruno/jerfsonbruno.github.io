@@ -294,7 +294,10 @@
     "noLessons": "As aulas serão publicadas aqui ao longo do semestre.",
     "provisional": "Ementa e bibliografia provisórias. A versão oficial é a do plano de ensino da disciplina.",
     "overview": "Visão geral",
-    "tabs": "Abas da disciplina"
+    "tabs": "Abas da disciplina",
+    "building": "Em construção",
+    "buildingNote": "Esta aula está em construção e será publicada em breve.",
+    "plannedCount": "{n} aulas · em construção"
   },
   "contact": {
     "title": "Contato",

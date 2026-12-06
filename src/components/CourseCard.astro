@@ -8,10 +8,10 @@ const lists = course.lists.length;
 ---
 <a class="ccard" href={localePath(locale, `cursos/${course.id}`)} lang="pt">
   <div class="ccover">{course.cover ? <img src={course.cover} alt="" loading="lazy" decoding="async" /> : <CoverArt seed={course.id} />}</div>
-  <span class="cmeta">{course.program}</span>
+  <span class="cmeta">{course.program || course.institution.replace(/^.*\((\w+)\),\s*/, '$1 · ')}</span>
   <b class="ctitle">{course.title}</b>
   <span class="csum">{course.summary}</span>
-  <span class="cfoot">{lessons > 0 ? t(locale, 'courses.lessonCount').replace('{n}', String(lessons)) : t(locale, 'courses.soon')}{lists > 0 && ` · ${lists} ${t(locale, 'courses.lists').toLowerCase()}`}</span>
+  <span class="cfoot">{course.building && <span class="wip">{t(locale, 'courses.building')}</span>}{lessons > 0 ? t(locale, 'courses.lessonCount').replace('{n}', String(lessons)) : course.lessons ? t(locale, 'courses.lessonCount').replace('{n}', String(course.lessons)) : t(locale, 'courses.soon')}{lists > 0 && ` · ${lists} ${t(locale, 'courses.lists').toLowerCase()}`}</span>
 </a>
 <style>
   .ccover { aspect-ratio: 16 / 9; margin: -16px -16px 6px; overflow: hidden; border-bottom: 1px solid var(--line); }
@@ -22,5 +22,6 @@ const lists = course.lists.length;
   .cmeta { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
   .ctitle { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; line-height: 1.15; }
   .csum { color: var(--mute); font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .wip { display: inline-block; margin-right: 8px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--on-accent); background: var(--acc-research); border-radius: 99px; padding: 1px 8px; vertical-align: 1px; }
   .cfoot { margin-top: 4px; font-size: 12.5px; color: var(--acc-research); font-weight: 600; }
 </style>

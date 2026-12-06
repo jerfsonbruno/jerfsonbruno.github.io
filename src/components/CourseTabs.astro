@@ -1,6 +1,6 @@
 ---
 import { t, localePath, type Locale } from '../i18n';
-interface Tab { slug: string; n: number; title: string }
+interface Tab { slug: string; n: number; title: string; ready?: boolean }
 interface Props { courseId: string; lessons: Tab[]; current: string; locale: Locale }
 const { courseId, lessons, current, locale } = Astro.props;
 const base = `cursos/${courseId}`;
@@ -10,7 +10,7 @@ const base = `cursos/${courseId}`;
     <ul>
       <li><a href={localePath(locale, base)} aria-current={current === '' ? 'page' : undefined}>{t(locale, 'courses.overview')}</a></li>
       {lessons.map((l) => (
-        <li><a href={localePath(locale, `${base}/${l.slug}`)} title={l.title} aria-current={current === l.slug ? 'page' : undefined}>{t(locale, 'courses.lesson')} {l.n}</a></li>
+        <li><a class:list={[{ wip: l.ready === false }]} href={localePath(locale, `${base}/${l.slug}`)} title={l.ready === false ? t(locale, 'courses.building') : l.title} aria-current={current === l.slug ? 'page' : undefined}>{t(locale, 'courses.lesson')} {l.n}</a></li>
       ))}
     </ul>
   </nav>
@@ -21,5 +21,6 @@ const base = `cursos/${courseId}`;
   .ctabs ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
   .ctabs a { display: block; white-space: nowrap; padding: 9px 14px; font-size: 14px; font-weight: 600; color: var(--mute); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; border-radius: 8px 8px 0 0; }
   .ctabs a:hover { color: var(--ink); background: var(--bg2); }
+  .ctabs a.wip { font-weight: 500; opacity: .6; }
   .ctabs a[aria-current='page'] { color: var(--acc-research); border-bottom-color: var(--acc-research); }
 </style>

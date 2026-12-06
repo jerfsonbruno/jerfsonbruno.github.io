@@ -294,7 +294,10 @@
     "noLessons": "Las clases se publicarán aquí a lo largo del semestre.",
     "provisional": "Programa y bibliografía provisionales. La versión oficial es el plan de enseñanza de la asignatura.",
     "overview": "Resumen",
-    "tabs": "Pestañas de la asignatura"
+    "tabs": "Pestañas de la asignatura",
+    "building": "En construcción",
+    "buildingNote": "Esta clase está en construcción y se publicará pronto.",
+    "plannedCount": "{n} clases · en construcción"
   },
   "contact": {
     "title": "Contacto",

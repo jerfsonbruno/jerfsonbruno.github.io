@@ -294,7 +294,10 @@
     "noLessons": "Lessons will be published here during the term.",
     "provisional": "Provisional syllabus and bibliography. The official version is the course teaching plan.",
     "overview": "Overview",
-    "tabs": "Course tabs"
+    "tabs": "Course tabs",
+    "building": "Under construction",
+    "buildingNote": "This lesson is under construction and will be published soon.",
+    "plannedCount": "{n} lessons · under construction"
   },
   "contact": {
     "title": "Contact",

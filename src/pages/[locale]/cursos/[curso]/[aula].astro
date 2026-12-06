@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Post from '../../../../layouts/Post.astro';
 import { LOCALES, t, localePath, type Locale } from '../../../../i18n';
 import { courses } from '../../../../data';
-import { getLessons, listById } from '../../../../lib/courses';
+import { getLessons, listById, lessonPlan } from '../../../../lib/courses';
 import { readingMinutes } from '../../../../lib/posts';
 import CourseTabs from '../../../../components/CourseTabs.astro';
 
@@ -11,36 +11,49 @@ export async function getStaticPaths() {
   const out = [];
   for (const course of courses) {
     const lessons = await getLessons(course.id);
+    const plan = lessonPlan(course.lessons ?? 0, lessons.map((l) => ({ n: l.data.lesson, slug: l.slug })));
+    const bySlug = new Map(lessons.map((l) => [l.slug, l]));
     for (const locale of LOCALES as Locale[]) {
-      lessons.forEach((lesson, i) => {
-        const nav = (l?: (typeof lessons)[number]) => l && { href: localePath(locale, `cursos/${course.id}/${l.slug}`), title: l.data.title, n: l.data.lesson };
+      const title = (p: (typeof plan)[number]) => bySlug.get(p.slug)?.data.title ?? `${t(locale, 'courses.lesson')} ${p.n}`;
+      const tabs = plan.map((p) => ({ slug: p.slug, n: p.n, title: title(p), ready: p.ready }));
+      plan.forEach((p, i) => {
+        const nav = (q?: (typeof plan)[number]) => q && { href: localePath(locale, `cursos/${course.id}/${q.slug}`), label: q.ready ? `${q.n}. ${title(q)}` : title(q) };
         out.push({
-          params: { locale, curso: course.id, aula: lesson.slug },
-          props: { locale, course, lesson, tabs: lessons.map((l) => ({ slug: l.slug, n: l.data.lesson, title: l.data.title })), prev: nav(lessons[i - 1]) ?? null, next: nav(lessons[i + 1]) ?? null },
+          params: { locale, curso: course.id, aula: p.slug },
+          props: { locale, course, n: p.n, lesson: bySlug.get(p.slug) ?? null, tabs, prev: nav(plan[i - 1]) ?? null, next: nav(plan[i + 1]) ?? null },
         });
       });
     }
   }
   return out;
 }
-const { locale, course, lesson, tabs, prev, next } = Astro.props;
-const { Content } = await render(lesson);
-const list = listById(course, lesson.data.list);
+const { locale, course, n, lesson, tabs, prev, next } = Astro.props;
+const Content = lesson ? (await render(lesson)).Content : null;
+const list = lesson ? listById(course, lesson.data.list) : undefined;
+const slug = Astro.params.aula;
+const title = lesson?.data.title ?? `${t(locale, 'courses.lesson')} ${n}`;
 const courseHref = localePath(locale, `cursos/${course.id}`);
 ---
-<Post title={lesson.data.title} summary={lesson.data.summary} locale={locale} minutes={readingMinutes(lesson.body ?? '')}
-  fallback={locale !== 'pt'} canonicalPath={localePath('pt', `cursos/${course.id}/${lesson.slug}`)}
+<Post title={title} summary={lesson?.data.summary ?? t(locale, 'courses.buildingNote')} locale={locale} minutes={lesson ? readingMinutes(lesson.body ?? '') : 0}
+  fallback={locale !== 'pt'} canonicalPath={localePath('pt', `cursos/${course.id}/${slug}`)}
   backHref={courseHref} backLabel={t(locale, 'courses.backCourse').replace('{course}', course.title)}
-  kicker={`${course.title} · ${t(locale, 'courses.lesson')} ${lesson.data.lesson}`}>
-  <CourseTabs slot="top" courseId={course.id} lessons={tabs} current={lesson.slug} locale={locale} />
-  <div lang="pt">
+  kicker={`${course.title} · ${t(locale, 'courses.lesson')} ${n}`}>
+  <CourseTabs slot="top" courseId={course.id} lessons={tabs} current={slug} locale={locale} />
+  {!lesson && (
+    <div class="building">
+      <span class="bdg">{t(locale, 'courses.building')}</span>
+      <p>{t(locale, 'courses.buildingNote')}</p>
+      <a href={courseHref}>{t(locale, 'courses.backCourse').replace('{course}', course.title)}</a>
+    </div>
+  )}
+  {lesson && <div lang="pt">
     {lesson.data.goals.length > 0 && (
       <aside class="goals">
         <p class="box-title">{t(locale, 'courses.goals')}</p>
         <ul>{lesson.data.goals.map((g) => <li>{g}</li>)}</ul>
       </aside>
     )}
-    <Content />
+    {Content && <Content />}
     {list && (
       <aside class="practice">
         <div>
@@ -50,13 +63,17 @@ const courseHref = localePath(locale, `cursos/${course.id}`);
         <a class="dlbtn" href={list.file} download>{t(locale, 'courses.download')}</a>
       </aside>
     )}
-  </div>
+  </div>}
   <nav class="pn" aria-label={t(locale, 'courses.lessons')}>
-    {prev ? <a href={prev.href} rel="prev">{t(locale, 'courses.prev')}<b>{prev.n}. {prev.title}</b></a> : <span></span>}
-    {next ? <a href={next.href} rel="next" class="nx">{t(locale, 'courses.next')}<b>{next.n}. {next.title}</b></a> : <span></span>}
+    {prev ? <a href={prev.href} rel="prev">{t(locale, 'courses.prev')}<b>{prev.label}</b></a> : <span></span>}
+    {next ? <a href={next.href} rel="next" class="nx">{t(locale, 'courses.next')}<b>{next.label}</b></a> : <span></span>}
   </nav>
 </Post>
 <style>
+  .building { display: grid; gap: 10px; justify-items: start; padding: 28px; border: 1px dashed var(--acc-research); border-radius: 14px; background: color-mix(in srgb, var(--acc-research) 6%, var(--bg2)); }
+  .building p { margin: 0; color: var(--mute); }
+  .building a { color: var(--ink); text-underline-offset: 3px; font-size: 14.5px; }
+  .bdg { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--on-accent); background: var(--acc-research); border-radius: 99px; padding: 3px 10px; }
   .goals, .practice { border: 1px solid var(--line); border-radius: 12px; background: var(--bg2); padding: 14px 18px; margin: 0 0 28px; }
   .goals ul { margin: 6px 0 0; padding-left: 20px; }
   .box-title { margin: 0; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--acc-research); }

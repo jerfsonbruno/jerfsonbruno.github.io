@@ -56,7 +56,7 @@ const showToc = toc.filter((h) => h.depth === 2).length >= 3;
           <h1>{title}</h1>
           <p class="meta">
             {date && <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, locale)}</time>}
-            <span>{minutes} {t(locale, 'blog.min')}</span>
+            {minutes > 0 && <span>{minutes} {t(locale, 'blog.min')}</span>}
             {tags.map((tag) => <span class="tag">{tag}</span>)}
           </p>
         </>

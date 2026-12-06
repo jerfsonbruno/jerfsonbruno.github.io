@@ -48,7 +48,7 @@ const navItems = [
               <p class="where">{localizeName(g.institution, locale)}{g.note && ` · ${g.note[locale]}`}</p>
               <ul class="tcourses">
                 {g.courses.map((c) => {
-                  const page = c.code ? courses.find((x) => x.program.includes(c.code!)) : undefined;
+                  const page = courses.find((x) => (c.code && x.program.includes(c.code)) || x.title === c.name);
                   const Tag = page ? 'a' : 'div';
                   return (
                     <li>

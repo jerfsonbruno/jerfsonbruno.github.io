@@ -17,3 +17,5 @@ export function listById(course: Course, id?: string) {
 
 /** ISO date (YYYY-MM-DD) as a UTC Date, so formatting never shifts the day. */
 export const isoDate = (d: string) => new Date(`${d}T00:00:00Z`);
+
+export { lessonPlan, type PlanItem } from './plan';

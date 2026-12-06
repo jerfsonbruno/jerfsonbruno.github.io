@@ -25,7 +25,7 @@ const blog = await getBlogEntries();
 const latest = listForLocale(blog, locale).slice(0, 4);
 const showBook = isBookVisible(book);
 const published = showBook ? publishedChapterCount(await getBookEntries()) : 0;
-const courseCards = await Promise.all(courses.slice(0, 4).map(async (c) => ({ course: c, lessons: (await getLessons(c.id)).length })));
+const courseCards = await Promise.all(courses.map(async (c) => ({ course: c, lessons: (await getLessons(c.id)).length })));
 const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], limit: 6 });
 ---
 <Base title={`Jerfson Bruno`} description={t(locale, 'home.metaDescription')} locale={locale}>

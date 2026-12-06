@@ -7,6 +7,8 @@
   hours: 60
   cover: /cursos/introducao-ao-calculo/capa.svg
   provisional: true
+  lessons: 18
+  building: true
   summary: >-
     Funções de uma variável real, limites, continuidade e derivadas, com
     aplicações. O objetivo é entender as ideias, e não só as regras de cálculo.
@@ -20,21 +22,7 @@
     - STEWART, J. Cálculo, volume 1. Cengage Learning.
     - GUIDORIZZI, H. L. Um Curso de Cálculo, volume 1. LTC.
     - THOMAS, G. B. Cálculo, volume 1. Pearson.
-  lists:
-    - id: lista-1
-      title: Lista 1 · Funções e limites
-      file: /cursos/introducao-ao-calculo/lista-1.pdf
-  current:
-    term: '2026.2'
-    example: true
-    schedule: Terças e quintas, 8h às 10h
-    room: Sala a definir
-    assessments:
-      - { name: 1ª avaliação, date: '2026-10-06' }
-      - { name: 2ª avaliação, date: '2026-11-17' }
-      - { name: Final, date: '2026-12-08' }
-    notices:
-      - Exemplo de aviso para a turma, como uma mudança de sala ou o conteúdo da próxima prova.
+  lists: []
 
 - id: probabilidade-e-estatistica
   title: Probabilidade e Estatística
@@ -42,6 +30,8 @@
   program: Bacharelado em Sistemas de Informação · MATM0034
   hours: 60
   provisional: true
+  lessons: 18
+  building: true
   summary: >-
     Como descrever dados, medir incerteza com probabilidade e tirar
     conclusões de amostras, com exemplos da área de computação.
@@ -65,6 +55,8 @@
   program: Bacharelado em Sistemas de Informação · MATM0031
   hours: 60
   provisional: true
+  lessons: 18
+  building: true
   summary: >-
     Vetores, retas, planos e cônicas: a linguagem que está por trás da
     computação gráfica, da otimização e do aprendizado de máquina.
@@ -80,25 +72,51 @@
     - BOULOS, P.; CAMARGO, I. Geometria Analítica: um tratamento vetorial. Pearson.
     - WINTERLE, P. Vetores e Geometria Analítica. Pearson.
   lists: []
-- id: estatistica-administracao
-  title: Estatística
+- id: inteligencia-artificial-na-pratica
+  title: Inteligência Artificial na Prática
   institution: Universidade de Pernambuco (UPE), Campus Caruaru
-  program: Bacharelado em Administração · ADMT0179
+  program: Bacharelado em Sistemas de Informação
   hours: 60
   provisional: true
+  lessons: 18
+  building: true
   summary: >-
-    Estatística para decidir com dados: resumir informação, entender
-    a incerteza e testar hipóteses em problemas de gestão.
+    Aprendizado de máquina com as mãos no código: preparar dados, treinar,
+    avaliar e explicar modelos, e usar modelos de linguagem com senso crítico.
   syllabus:
-    - Estatística descritiva, tabelas e gráficos
-    - Medidas de posição e de dispersão
-    - Noções de probabilidade
-    - Distribuições binomial e normal
-    - Amostragem e estimação
-    - Testes de hipóteses
-    - Correlação e regressão linear simples
+    - O que é inteligência artificial e aprendizado de máquina
+    - Preparação e exploração de dados
+    - Regressão e classificação
+    - Avaliação de modelos, validação cruzada e sobreajuste
+    - Árvores de decisão, florestas aleatórias e boosting
+    - Agrupamento e redução de dimensionalidade
+    - Redes neurais e noções de aprendizado profundo
+    - Modelos de linguagem, ética e uso responsável
   bibliography:
-    - BUSSAB, W. O.; MORETTIN, P. A. Estatística Básica. Saraiva.
-    - ANDERSON, D. R.; SWEENEY, D. J.; WILLIAMS, T. A. Estatística Aplicada à Administração e Economia. Cengage Learning.
-    - LEVINE, D. M. et al. Estatística: Teoria e Aplicações usando Microsoft Excel. LTC.
+    - JAMES, G.; WITTEN, D.; HASTIE, T.; TIBSHIRANI, R. An Introduction to Statistical Learning. Springer.
+    - GÉRON, A. Mãos à Obra Aprendizado de Máquina com Scikit-Learn, Keras e TensorFlow. Alta Books.
+    - RUSSELL, S.; NORVIG, P. Inteligência Artificial. GEN LTC.
+  lists: []
+- id: matematica
+  title: Matemática
+  institution: Universidade de Pernambuco (UPE), Campus Caruaru
+  program: ''
+  hours: 60
+  provisional: true
+  lessons: 18
+  building: true
+  summary: >-
+    Revisão e aprofundamento da matemática básica: conjuntos, funções,
+    equações e matemática financeira, com exemplos do dia a dia.
+  syllabus:
+    - Conjuntos numéricos e operações
+    - Razão, proporção e porcentagem
+    - Equações e inequações
+    - Funções do 1º e do 2º grau
+    - Funções exponencial e logarítmica
+    - Noções de matemática financeira
+  bibliography:
+    - IEZZI, G. et al. Fundamentos de Matemática Elementar. Atual.
+    - MEDEIROS, S. Matemática Básica para Cursos Superiores. Atlas.
+    - MORETTIN, P. A.; HAZZAN, S.; BUSSAB, W. O. Cálculo: Funções de Uma e Várias Variáveis. Saraiva.
   lists: []

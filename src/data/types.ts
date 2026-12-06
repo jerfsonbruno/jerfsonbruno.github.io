@@ -67,6 +67,10 @@ export interface Course {
   provisional?: boolean;
   /** Card image (e.g. /cursos/<id>/capa.svg); a generated cover is used when absent. */
   cover?: string;
+  /** Planned number of lessons; empty slots show as "under construction". */
+  lessons?: number;
+  /** Course page still being built. */
+  building?: boolean;
 }
 
 export interface Training { title: string; event: string; year: number; hours?: number }
