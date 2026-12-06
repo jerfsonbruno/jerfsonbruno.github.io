@@ -95,12 +95,6 @@
       "abstract": "Resumen",
       "ip": "Propiedad intelectual"
     },
-    "filter": {
-      "label": "Filtrar publicaciones",
-      "all": "Todos",
-      "articles": "Artículos",
-      "conferences": "Congresos y capítulos"
-    },
     "abstractToggle": "Resumen y palabras clave",
     "source": "Fuente: OpenAlex",
     "oa": "Acceso abierto",
@@ -109,7 +103,11 @@
       "one": "{n} cita · OpenAlex, {date}",
       "other": "{n} citas · OpenAlex, {date}"
     },
-    "copyBibtex": "Copiar BibTeX"
+    "copyBibtex": "Copiar BibTeX",
+    "sections": {
+      "articles": "Artículos en revistas",
+      "other": "Congresos, capítulos y propiedad intelectual"
+    }
   },
   "research": {
     "title": "Investigación",

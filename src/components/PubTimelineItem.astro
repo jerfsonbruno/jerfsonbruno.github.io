@@ -12,7 +12,6 @@ import { formatMonthYear } from '../lib/date';
 interface Props { pub: Pub; locale: Locale }
 const { pub, locale } = Astro.props;
 const isArticle = pub.type === 'article' || pub.type === 'accepted';
-const group = isArticle ? 'articles' : 'conf';
 const journal = isArticle && pub.issn ? findJournal(journals, pub.issn) : undefined;
 const info = isArticle ? infoForDoi(openalex, pub.doi) : undefined;
 const authors = highlightAuthor(pub.authors, ME);
@@ -24,7 +23,7 @@ const citedText = cited
   ? t(locale, `pub.citedBy.${cited === 1 ? 'one' : 'other'}`).replace('{n}', String(cited)).replace('{date}', formatMonthYear(info!.fetchedAt, locale))
   : '';
 ---
-<li class={`item ${isArticle ? 'is-article' : 'is-other'}`} data-group={group}>
+<li class={`item ${isArticle ? 'is-article' : 'is-other'}`}>
   <div class="rank">
     {journal?.sjr ? (
       <a class={`q q${journal.sjr.quartile.slice(1)}`} href={journal.sjr.url} rel="noopener" title={formatSjr(journal.sjr, locale)}>

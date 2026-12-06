@@ -95,12 +95,6 @@
       "abstract": "Abstract",
       "ip": "Intellectual property"
     },
-    "filter": {
-      "label": "Filter publications",
-      "all": "All",
-      "articles": "Articles",
-      "conferences": "Conferences and chapters"
-    },
     "abstractToggle": "Abstract and keywords",
     "source": "Source: OpenAlex",
     "oa": "Open access",
@@ -109,7 +103,11 @@
       "one": "{n} citation · OpenAlex, {date}",
       "other": "{n} citations · OpenAlex, {date}"
     },
-    "copyBibtex": "Copy BibTeX"
+    "copyBibtex": "Copy BibTeX",
+    "sections": {
+      "articles": "Journal articles",
+      "other": "Conference papers, chapters and intellectual property"
+    }
   },
   "research": {
     "title": "Research",
