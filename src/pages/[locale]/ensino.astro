@@ -2,13 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import { LOCALES, t, type Locale } from '../../i18n';
 import '../../styles/page.css';
-import { formatPeriod } from '../../lib/period';
 import { localizeName, localizePlace } from '../../lib/names';
 export function getStaticPaths() {
   return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
 }
 const { locale } = Astro.props as { locale: Locale };
-import { talks, committees, positions } from '../../data';
+import { talks, committees } from '../../data';
 const courses = talks.filter((x) => x.kind === 'course' || x.kind === 'keynote');
 const years = [...new Set(committees.map((c) => c.year))].sort((a, b) => b - a);
 ---
@@ -45,18 +44,6 @@ const years = [...new Set(committees.map((c) => c.year))].sort((a, b) => b - a);
           </ul>
         </>
       ))}
-    </section>
-    <section>
-      <h2>{t(locale, 'teaching.positions')}</h2>
-      <ul class="rows">
-        {positions.map((p) => (
-          <li class="row">
-            <b>{p.role[locale]} · {localizeName(p.institution, locale)}</b>
-            <span class="meta">{localizePlace(p.place, locale)} · {formatPeriod(p.period, locale)}</span>
-            {p.note && <p>{p.note[locale]}</p>}
-          </li>
-        ))}
-      </ul>
     </section>
   </div>
 </Base>

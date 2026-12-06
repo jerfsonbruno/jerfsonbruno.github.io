@@ -34,8 +34,7 @@
     "lead": "Profesor del Departamento de Sistemas de Información de la Universidad de Pernambuco (UPE), Campus Caruaru. Doctor en Estadística por la UFPE, con una estancia de cotutela en la Pontificia Universidad Católica de Chile. Mi investigación se centra en el diagnóstico de influencia y la visualización estadística para datos espacialmente correlacionados, el análisis estadístico de tamaño y forma, el análisis de imágenes y aplicaciones de inteligencia artificial en estadística.",
     "chips": [
       "Doctor en Estadística · UFPE, 2026",
-      "UPE Caruaru",
-      "PT · EN · ES"
+      "UPE Caruaru"
     ],
     "photoAlt": "Foto de Jerfson Bruno",
     "stats": {
@@ -86,7 +85,7 @@
     "qualis": "Qualis",
     "jcr": "JCR",
     "footnote": "El SJR proviene de SCImago para el año indicado; los valores cambian cada año. Qualis y JCR se muestran cuando están disponibles.",
-    "selectedTitle": "Publicaciones seleccionadas",
+    "selectedTitle": "Publicaciones recientes",
     "seeAll": "Ver todas las publicaciones →",
     "accepted": "aceptado para publicación",
     "kind": {
@@ -156,7 +155,7 @@
   },
   "teaching": {
     "title": "Docencia",
-    "lead": "Cursos, charlas, tribunales y cargos académicos.",
+    "lead": "Cursos, charlas y tribunales.",
     "courses": "Cursos y charlas",
     "kind": {
       "course": "Curso",
@@ -170,7 +169,7 @@
   "about": {
     "title": "Sobre mí",
     "lead": "Estadístico y profesor en la Universidad de Pernambuco (Campus Caruaru).",
-    "bio": "Estadístico, licenciado por la Universidad Federal de Campina Grande (2019), magíster (2022) y doctor (2026) en Estadística por la Universidad Federal de Pernambuco, con doctorado sándwich en la Pontificia Universidad Católica de Chile (2024–2025). Profesor profesor del Departamento de Sistemas de Información de la Universidad de Pernambuco, Campus Caruaru. Su tesis de maestría obtuvo el 1.er lugar en el Concurso de Tesis de Maestría de la Región Brasileña de la Sociedad Internacional de Biometría (RBras) en 2023.",
+    "bio": "Estadístico, licenciado por la Universidad Federal de Campina Grande (2019), magíster (2022) y doctor (2026) en Estadística por la Universidad Federal de Pernambuco, con doctorado sándwich en la Pontificia Universidad Católica de Chile (2024–2025). Profesor profesor del Departamento de Sistemas de Información de la Universidad de Pernambuco, Campus Caruaru.",
     "bio2": "Su investigación se centra en el diagnóstico de influencia y la visualización estadística para estructuras de dependencia, con énfasis en datos espacialmente correlacionados y herramientas gráficas para identificar observaciones influyentes. Tiene experiencia en estadística espacial, análisis estadístico de formas, análisis de imágenes, análisis multivariado y detección de valores atípicos, e investiga aplicaciones de la inteligencia artificial en estadística. Entusiasta de los lenguajes de programación de código abierto, con interés en desarrollo de paquetes, docencia e investigación.",
     "education": "Formación",
     "thesis": "Tesis",

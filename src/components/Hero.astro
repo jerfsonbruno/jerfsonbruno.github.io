@@ -5,7 +5,7 @@ import CvButton from './CvButton.astro';
 import StatStrip from './StatStrip.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
-const chips = [0, 1, 2].map((i) => t(locale, `home.chips.${i}`));
+const chips = [0, 1].map((i) => t(locale, `home.chips.${i}`));
 ---
 <div class="hero">
   <DensityCurves />

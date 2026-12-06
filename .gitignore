@@ -1,4 +1,5 @@
 node_modules
+deps.nosync
 dist
 .astro
 .superpowers/

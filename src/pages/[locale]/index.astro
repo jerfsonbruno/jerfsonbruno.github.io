@@ -23,7 +23,7 @@ const blog = await getBlogEntries();
 const latest = listForLocale(blog, locale).slice(0, 3);
 const showBook = isBookVisible(book);
 const published = showBook ? publishedChapterCount(await getBookEntries()) : 0;
-const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], limit: 4 });
+const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], limit: 3 });
 ---
 <Base title={`Jerfson Bruno`} description={t(locale, 'home.metaDescription')} locale={locale}>
   <div class="wrap">
