@@ -1,36 +1,121 @@
 ---
 import 'katex/dist/katex.min.css';
 import Base from './Base.astro';
+import CoverArt from '../components/CoverArt.astro';
 import { formatDate } from '../lib/date';
+import { readingMinutes, type Listed } from '../lib/posts';
 import { t, localePath, type Locale } from '../i18n';
+interface Heading { depth: number; slug: string; text: string }
 interface Props {
   title: string; summary?: string; locale: Locale; date?: Date; tags?: string[];
   minutes: number; fallback: boolean; alternates?: { lang: Locale; href: string }[];
   backHref?: string; backLabel?: string; kicker?: string; accent?: 'blog' | 'book';
   /** Path of the original-language page; used as canonical when `fallback` is true. */
   canonicalPath?: string;
+  /** Blog-only extras: magazine header with byline and cover, table of contents, author box and related posts. */
+  byline?: boolean; cover?: string; headings?: Heading[]; related?: Listed[];
 }
-const { title, summary, locale, date, tags = [], minutes, fallback, alternates = [], backHref, backLabel, kicker, accent = 'blog', canonicalPath } = Astro.props;
+const { title, summary, locale, date, tags = [], minutes, fallback, alternates = [], backHref, backLabel, kicker, accent = 'blog', canonicalPath,
+  byline = false, cover, headings = [], related = [] } = Astro.props;
+// A table of contents only helps when the text has at least three sections.
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const showToc = toc.filter((h) => h.depth === 2).length >= 3;
 ---
 <Base title={`${title} · Jerfson Bruno`} description={summary} locale={locale} alternates={false} ogType="article"
   canonicalPath={fallback ? canonicalPath : undefined} noindex={fallback}>
   {alternates.map((a) => <link slot="head" rel="alternate" hreflang={a.lang} href={a.href} />)}
-  <article class={`wrap post ${accent}`}>
-    <p class="back"><a href={backHref ?? localePath(locale, 'blog')}>{backLabel ?? t(locale, 'blog.back')}</a></p>
-    <slot name="top" />
-    {fallback && <p class="notice" role="note">{t(locale, 'common.onlyInPt')}</p>}
-    {kicker && <p class="kick">{kicker}</p>}
-    <h1>{title}</h1>
-    <p class="meta">
-      {date && <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, locale)}</time>}
-      <span>{minutes} {t(locale, 'blog.min')}</span>
-      {tags.map((tag) => <span class="tag">{tag}</span>)}
-    </p>
-    <div class="prose"><slot /></div>
+  <article class:list={['post', accent, { mag: byline }]}>
+    <header class="wrap head">
+      <p class="back"><a href={backHref ?? localePath(locale, 'blog')}>{backLabel ?? t(locale, 'blog.back')}</a></p>
+      <slot name="top" />
+      {fallback && <p class="notice" role="note">{t(locale, 'common.onlyInPt')}</p>}
+      {byline ? (
+        <div class="hgrid">
+          <div class="htxt">
+            {tags.length > 0 && <p class="tags">{tags.map((tag) => <span>{tag}</span>)}</p>}
+            <h1>{title}</h1>
+            {summary && <p class="dek">{summary}</p>}
+            <div class="by">
+              <img src="/img/foto.jpg" alt="" width="44" height="44" decoding="async" />
+              <div>
+                <b>{t(locale, 'blog.by')} Jerfson Bruno</b>
+                <span>
+                  {date && <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, locale)}</time>}
+                  {date && ' · '}{minutes} {t(locale, 'blog.min')}
+                </span>
+              </div>
+            </div>
+          </div>
+          <figure class="cover">
+            {cover ? <img src={cover} alt="" decoding="async" /> : <CoverArt seed={title} />}
+          </figure>
+        </div>
+      ) : (
+        <>
+          {kicker && <p class="kick">{kicker}</p>}
+          <h1>{title}</h1>
+          <p class="meta">
+            {date && <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, locale)}</time>}
+            <span>{minutes} {t(locale, 'blog.min')}</span>
+            {tags.map((tag) => <span class="tag">{tag}</span>)}
+          </p>
+        </>
+      )}
+    </header>
+    <div class:list={['wrap', 'body', { 'has-toc': showToc }]}>
+      {showToc && (
+        <details class="toc-m">
+          <summary>{t(locale, 'common.onThisPage')}</summary>
+          <nav aria-label={t(locale, 'common.onThisPage')}><ol>{toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}</ol></nav>
+        </details>
+      )}
+      <div class="prose" data-copy={t(locale, 'blog.copy')} data-copied={t(locale, 'common.copied')}><slot /></div>
+      {showToc && (
+        <aside class="toc">
+          <nav aria-label={t(locale, 'common.onThisPage')}>
+            <p>{t(locale, 'common.onThisPage')}</p>
+            <ol>{toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}</ol>
+          </nav>
+        </aside>
+      )}
+    </div>
+    {byline && (
+      <footer class="wrap foot">
+        <div class="author">
+          <img src="/img/foto.jpg" alt="" width="72" height="72" loading="lazy" decoding="async" />
+          <div>
+            <b>Jerfson Bruno</b>
+            <p>{t(locale, 'blog.authorBio')}</p>
+            <a href={localePath(locale, 'sobre')}>{t(locale, 'blog.aboutLink')}</a>
+          </div>
+        </div>
+        {related.length > 0 && (
+          <section class="related" aria-labelledby="related-h">
+            <div class="rhead">
+              <h2 id="related-h">{t(locale, 'blog.related')}</h2>
+              <a href={localePath(locale, 'blog')}>{t(locale, 'blog.allPosts')} →</a>
+            </div>
+            <ul>
+              {related.map(({ entry }) => (
+                <li>
+                  <a href={localePath(locale, `blog/${entry.id}`)}>
+                    <div class="rthumb">{entry.cover ? <img src={entry.cover} alt="" loading="lazy" decoding="async" /> : <CoverArt seed={entry.title} />}</div>
+                    <b>{entry.title}</b>
+                    <span>{entry.date && formatDate(entry.date, locale)} · {readingMinutes(entry.body)} {t(locale, 'blog.min')}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </footer>
+    )}
   </article>
 </Base>
 <style>
-  .post { padding-block: 48px 24px; max-width: 70ch; }
+  .head { padding-top: 48px; max-width: calc(70ch + 48px); }
+  .mag .head { max-width: 1060px; }
+  .body { max-width: calc(70ch + 48px); padding-bottom: 24px; }
   .back a { color: var(--ink); text-underline-offset: 3px; font-size: 14.5px; }
   h1 { font-size: clamp(32px, 6vw, 46px); margin: 18px 0 10px; }
   .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--mute); font-size: 14px; margin-bottom: 28px; }
@@ -40,12 +125,135 @@ const { title, summary, locale, date, tags = [], minutes, fallback, alternates =
   .book .tag { border-color: var(--acc-book); }
   .kick { margin: 18px 0 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); }
   .kick + h1 { margin-top: 4px; }
-  .prose { line-height: 1.7; overflow-wrap: break-word; }
-  .prose :global(img) { max-width: 100%; height: auto; }
-  .prose :global(pre) { overflow-x: auto; max-width: 100%; padding: 14px; background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; }
-  .prose :global(table) { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; }
-  .prose :global(th), .prose :global(td) { border: 1px solid var(--line); padding: 6px 10px; }
-  .prose :global(.katex-display) { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
-  .prose :global(a) { text-underline-offset: 3px; }
-  .prose :global(h2) { margin-top: 36px; }
+
+  /* Magazine header (blog posts) */
+  .hgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 40px; align-items: center; margin: 26px 0 44px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .tags span { font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acc-blog); background: color-mix(in srgb, var(--acc-blog) 12%, transparent); border-radius: 999px; padding: 3px 10px; }
+  .mag h1 { font-size: clamp(34px, 5.4vw, 54px); line-height: 1.08; margin: 0 0 16px; text-wrap: balance; }
+  .dek { font-family: var(--font-serif); font-size: clamp(18px, 2.2vw, 21px); line-height: 1.5; color: var(--mute); margin: 0 0 24px; max-width: 46ch; }
+  .by { display: flex; align-items: center; gap: 12px; }
+  .by img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--acc-blog); }
+  .by div { display: grid; line-height: 1.35; }
+  .by b { color: var(--ink); font-weight: 600; font-size: 15px; }
+  .by span { color: var(--mute); font-size: 14px; }
+  .cover { margin: 0; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--acc-blog) 60%, transparent); }
+  .cover img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+  .cover :global(.art) { background: var(--bg); }
+
+  /* Body with table of contents */
+  .mag .body.has-toc { max-width: 1060px; display: grid; grid-template-columns: minmax(0, 70ch) 220px; gap: 56px; justify-content: space-between; }
+  .toc { position: relative; }
+  .toc nav { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; padding-left: 16px; border-left: 1px solid var(--line); }
+  .toc p { margin: 0 0 10px; font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
+  .toc ol, .toc-m ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .toc a, .toc-m a { display: block; color: var(--mute); text-decoration: none; font-size: 14px; line-height: 1.35; }
+  .toc a:hover, .toc-m a:hover { color: var(--ink); }
+  .toc a.on { color: var(--acc-blog); }
+  .toc .d3, .toc-m .d3 { padding-left: 12px; }
+  .toc .d3 a, .toc-m .d3 a { font-size: 13px; }
+  .toc-m { display: none; margin-bottom: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg2); }
+  .toc-m summary { cursor: pointer; padding: 12px 16px; font-size: 14.5px; color: var(--ink); }
+  .toc-m nav { padding: 0 16px 14px; }
+  @media (max-width: 900px) {
+    .hgrid { grid-template-columns: 1fr; gap: 28px; }
+    .cover { max-width: 520px; }
+    .mag .body.has-toc { display: block; max-width: calc(70ch + 48px); }
+    .toc { display: none; }
+    .toc-m { display: block; }
+  }
+
+  /* Reading typography */
+  .prose { line-height: 1.75; overflow-wrap: break-word; min-width: 0; }
+  .mag .prose { font-size: 17px; }
+  .prose :global(p) { margin: 0 0 1.15em; }
+  .prose :global(img) { display: block; max-width: 100%; height: auto; margin: 28px auto; border-radius: 12px; background: #fff; padding: 8px; border: 1px solid var(--line); }
+  .prose :global(pre) { overflow-x: auto; max-width: 100%; padding: 16px 18px; background: var(--bg2) !important; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; line-height: 1.6; margin: 0; }
+  .prose :global(.codebox) { position: relative; margin: 24px 0; }
+  .prose :global(.codebox[data-lang]:not([data-lang='plaintext']))::before { content: attr(data-lang); position: absolute; top: -10px; left: 14px; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acc-blog); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; z-index: 1; }
+  .prose :global(.copy) { position: absolute; top: 8px; right: 8px; font: inherit; font-size: 12.5px; color: var(--mute); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; cursor: pointer; opacity: 0; transition: opacity 0.15s; }
+  .prose :global(.codebox:hover .copy), .prose :global(.copy:focus-visible) { opacity: 1; }
+  @media (hover: none) { .prose :global(.copy) { opacity: 1; } }
+  .prose :global(:not(pre) > code) { font-size: 0.9em; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  .prose :global(blockquote) { margin: 28px 0; padding: 6px 0 6px 22px; border-left: 3px solid var(--acc-blog); font-family: var(--font-serif); font-size: 1.1em; font-style: italic; color: var(--ink); }
+  .prose :global(table) { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 15px; }
+  .prose :global(th) { background: var(--bg2); text-align: left; color: var(--ink); }
+  .prose :global(th), .prose :global(td) { border: 1px solid var(--line); padding: 8px 12px; }
+  .prose :global(.katex-display) { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 4px 0; }
+  .prose :global(a) { text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--acc-blog) 60%, transparent); }
+  .prose :global(a:hover) { text-decoration-color: currentColor; }
+  .prose :global(h2) { margin: 52px 0 16px; font-size: 28px; scroll-margin-top: 24px; }
+  .mag .prose :global(h2)::before { content: ''; display: block; width: 36px; height: 3px; border-radius: 3px; background: var(--acc-blog); margin-bottom: 14px; }
+  .prose :global(h3) { margin: 34px 0 12px; font-size: 21px; scroll-margin-top: 24px; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; margin: 0 0 1.15em; }
+  .prose :global(li) { margin-bottom: 6px; }
+  .prose :global(li::marker) { color: var(--acc-blog); }
+  .prose :global(hr) { border: 0; height: 1px; background: var(--line); margin: 40px 0; }
+
+  /* Author box and related posts */
+  .foot { max-width: 1060px; padding-bottom: 32px; }
+  .author { display: flex; gap: 18px; align-items: flex-start; max-width: 70ch; margin: 24px 0 0; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg2); }
+  .author img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; }
+  .author b { color: var(--ink); font-family: var(--font-serif); font-size: 19px; }
+  .author p { margin: 4px 0 8px; color: var(--mute); font-size: 15px; }
+  .author a { font-size: 14.5px; color: var(--acc-blog); text-underline-offset: 3px; }
+  .related { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .rhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .rhead h2 { margin: 0; font-size: 26px; }
+  .rhead a { color: var(--mute); font-size: 14.5px; text-underline-offset: 3px; }
+  .related ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .related li a { display: grid; gap: 8px; text-decoration: none; }
+  .rthumb { aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--line); transition: transform 0.25s, border-color 0.25s; }
+  .rthumb img { width: 100%; height: 100%; object-fit: cover; }
+  .related li a:hover .rthumb, .related li a:focus-visible .rthumb { transform: translateY(-4px); border-color: var(--acc-blog); }
+  .related b { color: var(--ink); font-family: var(--font-serif); font-size: 18px; line-height: 1.25; font-weight: 600; }
+  .related span { color: var(--mute); font-size: 13.5px; }
+  @media (max-width: 700px) {
+    .related ul { grid-template-columns: 1fr; }
+    .related li a { grid-template-columns: 96px 1fr; grid-template-rows: auto 1fr; column-gap: 14px; row-gap: 4px; }
+    .rthumb { grid-row: 1 / 3; aspect-ratio: 1; }
+    .related b { font-size: 16.5px; }
+    .author { flex-direction: column; }
+  }
 </style>
+<script>
+  // Code blocks: language badge and copy button.
+  for (const prose of document.querySelectorAll<HTMLElement>('.prose')) {
+    for (const pre of prose.querySelectorAll<HTMLPreElement>('pre')) {
+      if (pre.parentElement?.classList.contains('codebox')) continue;
+      const box = document.createElement('div');
+      box.className = 'codebox';
+      if (pre.dataset.language) box.dataset.lang = pre.dataset.language;
+      pre.replaceWith(box);
+      box.append(pre);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy';
+      btn.textContent = prose.dataset.copy ?? 'Copy';
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.innerText);
+          btn.textContent = prose.dataset.copied ?? '✓';
+          setTimeout(() => { btn.textContent = prose.dataset.copy ?? 'Copy'; }, 1600);
+        } catch { /* clipboard blocked: leave the button as is */ }
+      });
+      box.append(btn);
+    }
+  }
+  // Table of contents: highlight the section being read.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a[data-toc]'));
+  if (links.length) {
+    const targets = links.map((a) => document.getElementById(a.dataset.toc ?? '')).filter((x): x is HTMLElement => !!x);
+    const update = () => {
+      let cur = targets[0];
+      for (const el of targets) if (el.getBoundingClientRect().top <= 120) cur = el;
+      for (const a of links) a.classList.toggle('on', a.dataset.toc === cur?.id);
+    };
+    addEventListener('scroll', update, { passive: true });
+    update();
+  }
+  // Mobile contents: close after picking a section.
+  for (const d of document.querySelectorAll<HTMLDetailsElement>('.toc-m')) {
+    d.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) d.open = false; });
+  }
+</script>

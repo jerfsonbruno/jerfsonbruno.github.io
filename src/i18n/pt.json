@@ -29,7 +29,15 @@
     "tags": "Filtrar por tema",
     "all": "Todos",
     "back": "← Voltar ao blog",
-    "min": "min de leitura"
+    "min": "min de leitura",
+    "by": "Por",
+    "related": "Leia também",
+    "authorBio": "Professor da UPE, Campus Caruaru, e doutor em Estatística pela UFPE. Escrevo sobre estatística, R e visualização de dados.",
+    "aboutLink": "Sobre mim →",
+    "copy": "Copiar",
+    "latest": "Mais recente",
+    "count": "textos",
+    "allPosts": "Todos os textos"
   },
   "home": {
     "eyebrow": "Universidade de Pernambuco · Campus Caruaru · Sistemas de Informação",
@@ -45,7 +53,8 @@
       "sub": "Os textos mais recentes.",
       "soon": "Os primeiros textos chegam em breve.",
       "all": "Todos os textos",
-      "min": "min de leitura"
+      "min": "min de leitura",
+      "intro": "Esses projetos são feitos para que eu possa ampliar e compartilhar minhas experiências acadêmicas em análise de dados, modelagem estatística e aprendizado de máquina. E, claro, sempre que possível compartilho os códigos em R (algumas vezes em Python e Ox também)."
     },
     "book": {
       "kicker": "Livro",
@@ -59,7 +68,7 @@
       "kicker": "Publicações",
       "all": "Ver todas"
     },
-    "role": "Estatístico · Professor · Empresário",
+    "role": "Estatístico, professor, cientista de dados, pesquisador, programador, empresário e outras coisas.",
     "metaDescription": "Professor da Universidade de Pernambuco (UPE), Campus Caruaru, doutor em Estatística pela UFPE, com pesquisa em diagnóstico de influência, visualização estatística para dados espacialmente correlacionados, análise estatística de tamanho e forma, análise de imagens e aplicações de inteligência artificial em estatística.",
     "courses": {
       "title": "Cursos",

@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Post from '../../../layouts/Post.astro';
 import { LOCALES, localePath, type Locale } from '../../../i18n';
-import { listForLocale, readingMinutes } from '../../../lib/posts';
+import { listForLocale, readingMinutes, relatedPosts } from '../../../lib/posts';
 import { getBlogEntries } from '../../../lib/collections';
 
 export async function getStaticPaths() {
@@ -15,15 +15,17 @@ export async function getStaticPaths() {
         .map((e) => ({ lang: e.lang, href: new URL(localePath(e.lang, `blog/${e.id}`), 'https://jerfsonbruno.github.io').href }));
       return {
         params: { locale, slug: entry.id },
-        props: { locale, entry, fallback, alternates, doc: docs.find((d) => d.id === entry.id)! },
+        props: { locale, entry, fallback, alternates, doc: docs.find((d) => d.id === entry.id)!,
+          related: relatedPosts(listForLocale(entries, locale), entry) },
       };
     }));
 }
-const { locale, entry, fallback, alternates, doc } = Astro.props;
-const { Content } = await render(doc);
+const { locale, entry, fallback, alternates, doc, related } = Astro.props;
+const { Content, headings } = await render(doc);
 ---
 <Post title={entry.title} summary={entry.summary} locale={locale} date={entry.date} tags={entry.tags}
   minutes={readingMinutes(entry.body)} fallback={fallback} alternates={alternates}
-  canonicalPath={localePath(entry.lang, `blog/${entry.id}`)}>
+  canonicalPath={localePath(entry.lang, `blog/${entry.id}`)}
+  byline cover={entry.cover} headings={headings} related={related}>
   <Content />
 </Post>

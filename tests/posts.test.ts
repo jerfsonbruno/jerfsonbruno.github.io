@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { listForLocale, readingMinutes, filterPosts, type Entry } from '../src/lib/posts';
+import { listForLocale, readingMinutes, filterPosts, relatedPosts, type Entry } from '../src/lib/posts';
 import { normalize } from '../src/lib/text';
 
 const e = (o: Partial<Entry> & { id: string }): Entry => ({
@@ -71,4 +71,14 @@ describe('firstImage', () => {
     expect(firstImage('text ![a](/x/a.gif) and ![b](/x/b.png "t") ![c](/x/c.jpg)')).toBe('/x/b.png');
   });
   it('is undefined without images', () => expect(firstImage('no images here')).toBeUndefined());
+});
+
+describe('relatedPosts', () => {
+  const items = [
+    e({ id: 'a', tags: ['R'] }), e({ id: 'b', tags: ['IA'] }), e({ id: 'c', tags: ['R', 'IA'] }), e({ id: 'd' }),
+  ].map((entry) => ({ entry, fallback: false }));
+  it('puts posts sharing tags first, keeps order otherwise, skips the current one', () => {
+    expect(relatedPosts(items, items[2].entry, 3).map((x) => x.entry.id)).toEqual(['a', 'b', 'd']);
+    expect(relatedPosts(items, items[0].entry, 2).map((x) => x.entry.id)).toEqual(['c', 'b']);
+  });
 });

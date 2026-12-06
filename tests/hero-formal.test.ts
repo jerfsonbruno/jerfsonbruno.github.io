@@ -17,10 +17,10 @@ describe.skipIf(!has)('formal hero (dist)', () => {
       expect(dict.home.role).not.toMatch(/efetivo|tenured|titular|planta/i);
       expect(dict.home.lead).toContain('UPE');
       const k = { pt: ['Empresário', 'tamanho e forma', 'imagens'], en: ['Entrepreneur', 'size and shape', 'image'], es: ['Empresario', 'tamaño y forma', 'imágenes'] }[l]!;
-      expect(dict.home.role).toContain(k[0]);
+      expect(dict.home.role.toLowerCase()).toContain(k[0].toLowerCase());
       expect(dict.home.lead).toContain(k[1]);
       expect(dict.home.lead).toContain(k[2]);
-      expect(html).toContain(k[0]);
+      expect(html.toLowerCase()).toContain(k[0].toLowerCase());
       expect(html).toContain(k[1]);
     });
   }

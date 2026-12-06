@@ -8,8 +8,11 @@ describe('wrap gutter', () => {
     const rule = readFileSync('src/styles/page.css', 'utf8').match(/^\.page\s*\{([^}]*)\}/m)![1];
     expect(rule).not.toMatch(bad);
   });
-  it('Post.astro .post rule keeps .wrap inline padding', () => {
-    const rule = readFileSync('src/layouts/Post.astro', 'utf8').match(/^\s*\.post\s*\{([^}]*)\}/m)![1];
-    expect(rule).not.toMatch(bad);
-  });
+  // .head, .body and .foot in Post.astro carry `.wrap`.
+  for (const sel of ['head', 'body', 'foot']) {
+    it(`Post.astro .${sel} rule keeps .wrap inline padding`, () => {
+      const rule = readFileSync('src/layouts/Post.astro', 'utf8').match(new RegExp(`^\\s*\\.${sel}\\s*\\{([^}]*)\\}`, 'm'))![1];
+      expect(rule).not.toMatch(bad);
+    });
+  }
 });

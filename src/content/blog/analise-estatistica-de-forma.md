@@ -8,8 +8,6 @@ draft: false
 summary: "Este trabalho foi apresentado no CNMAC e Conapesc 2022, e teve orientação da Prof. Dr. Getúlio José Amorim Do Amaral."
 ---
 
-**``Este trabalho foi apresentado no CNMAC e Conapesc 2022, e teve orientação da Prof. Dr. Getúlio José Amorim Do Amaral.``**
-
 O objetivo deste artigo é dá uma introdução sobre análise estatística de
 forma e posteriormente propor um método de classificação não supervisionado
 ($K$-médias) para dados de tamanho e forma considerando imagens

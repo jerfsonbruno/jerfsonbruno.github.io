@@ -29,7 +29,15 @@
     "tags": "Filter by topic",
     "all": "All",
     "back": "← Back to blog",
-    "min": "min read"
+    "min": "min read",
+    "by": "By",
+    "related": "Read also",
+    "authorBio": "Professor at UPE, Caruaru campus, and PhD in Statistics from UFPE. I write about statistics, R and data visualization.",
+    "aboutLink": "About me →",
+    "copy": "Copy",
+    "latest": "Latest",
+    "count": "posts",
+    "allPosts": "All posts"
   },
   "home": {
     "eyebrow": "University of Pernambuco · Caruaru Campus · Information Systems",
@@ -45,7 +53,8 @@
       "sub": "The latest posts.",
       "soon": "The first posts are coming soon.",
       "all": "All posts",
-      "min": "min read"
+      "min": "min read",
+      "intro": "These projects are a way to extend and share my academic experience in data analysis, statistical modeling and machine learning. And, whenever possible, I share the code in R (sometimes in Python and Ox too)."
     },
     "book": {
       "kicker": "Book",
@@ -59,7 +68,7 @@
       "kicker": "Publications",
       "all": "See all"
     },
-    "role": "Statistician · Professor · Entrepreneur",
+    "role": "Statistician, professor, data scientist, researcher, programmer, entrepreneur and a few other things.",
     "metaDescription": "Professor at the University of Pernambuco (UPE), Caruaru Campus, with a PhD in Statistics from UFPE, researching influence diagnostics, statistical visualization for spatially correlated data, statistical analysis of size and shape, image analysis and applications of artificial intelligence in statistics.",
     "courses": {
       "title": "Courses",

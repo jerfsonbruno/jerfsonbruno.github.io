@@ -46,3 +46,15 @@ export function filterPosts(items: Listed[], opts: { query: string; tag: string 
     (!opts.tag || (entry.tags ?? []).includes(opts.tag)) &&
     (!q || normalize(entry.title).includes(q) || normalize(entry.summary).includes(q)));
 }
+
+/** Up to `n` other posts for "Read also": shared tags first, then newest. */
+export function relatedPosts(items: Listed[], current: Entry, n = 3): Listed[] {
+  const mine = new Set(current.tags ?? []);
+  const shared = (e: Entry) => (e.tags ?? []).filter((t) => mine.has(t)).length;
+  return items
+    .filter(({ entry }) => entry.translationKey !== current.translationKey)
+    .map((it, i) => ({ it, i, s: shared(it.entry) }))
+    .sort((a, b) => b.s - a.s || a.i - b.i)
+    .slice(0, n)
+    .map(({ it }) => it);
+}

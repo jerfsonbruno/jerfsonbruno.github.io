@@ -8,8 +8,6 @@ draft: false
 summary: "Este trabalho foi apresentado no Conapesc 2019, e teve orientação da Prof. Dr. Amanda dos Santos Gomes."
 ---
 
-**``Este trabalho foi apresentado no Conapesc 2019, e teve orientação da Prof. Dr. Amanda dos Santos Gomes.``**
-
 Temos como objetivo mostrar o desempenho dos mais populares testes de
 normalidade para dados com e sem a presença de *outliers* e verificar o
 nível de concordância dos testes nestes tipos de situações. De maneira

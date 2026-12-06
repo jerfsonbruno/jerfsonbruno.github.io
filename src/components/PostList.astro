@@ -7,19 +7,20 @@ interface Props { items: Listed[]; locale: Locale }
 const { items, locale } = Astro.props;
 ---
 <ul class="posts" id="post-list">
-  {items.map(({ entry, fallback }) => (
-    <li class="post" data-title={entry.title} data-summary={entry.summary} data-tags={JSON.stringify(entry.tags ?? [])}>
+  {items.map(({ entry, fallback }, i) => (
+    <li class="post" class:list={[{ featured: i === 0 }]} data-title={entry.title} data-summary={entry.summary} data-tags={JSON.stringify(entry.tags ?? [])}>
       <a href={localePath(locale, `blog/${entry.id}`)}>
-        <div class="thumb">{entry.cover ? <img src={entry.cover} alt="" loading="lazy" decoding="async" /> : <CoverArt seed={entry.title} />}</div>
+        <div class="thumb">{entry.cover ? <img src={entry.cover} alt="" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" /> : <CoverArt seed={entry.title} />}</div>
         <div class="txt">
-        <h2>{entry.title}</h2>
-        <p>{entry.summary}</p>
-        <p class="meta">
-          {entry.date && <span>{formatDate(entry.date, locale)}</span>}
-          <span>{readingMinutes(entry.body)} {t(locale, 'blog.min')}</span>
-          {(entry.tags ?? []).map((tag) => <span class="tag">{tag}</span>)}
-          {fallback && <span class="notice">{t(locale, 'common.onlyInPt')}</span>}
-        </p>
+          {i === 0 && <p class="flag">{t(locale, 'blog.latest')}</p>}
+          {(entry.tags ?? []).length > 0 && <p class="tags">{(entry.tags ?? []).map((tag) => <span>{tag}</span>)}</p>}
+          <h2>{entry.title}</h2>
+          <p class="sum">{entry.summary}</p>
+          <p class="meta">
+            {entry.date && <span>{formatDate(entry.date, locale)}</span>}
+            <span>{readingMinutes(entry.body)} {t(locale, 'blog.min')}</span>
+            {fallback && <span class="notice">{t(locale, 'common.onlyInPt')}</span>}
+          </p>
         </div>
       </a>
     </li>
@@ -27,24 +28,43 @@ const { items, locale } = Astro.props;
 </ul>
 <p id="no-results" class="empty" hidden>{t(locale, 'common.noResults')}</p>
 <style>
-  .posts { list-style: none; padding: 0; margin: 0; }
-  .post { border-top: 1px solid var(--line); }
+  .posts { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   .post[hidden] { display: none; }
-  .post a { display: grid; grid-template-columns: 1fr 168px; gap: 4px 22px; align-items: center; padding: 20px 0 20px 14px; text-decoration: none; border-left: 3px solid transparent; transition: transform 0.25s, border-color 0.25s; }
-  .post a:hover, .post a:focus-visible { transform: translateX(8px); border-left-color: var(--acc-blog); }
-  .thumb { grid-column: 2; grid-row: 1; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .txt { grid-column: 1; grid-row: 1; min-width: 0; }
-  @media (max-width: 600px) {
-    .post a { grid-template-columns: 1fr 76px; gap: 4px 14px; align-items: start; }
-    .thumb { aspect-ratio: 1; }
-    .post h2 { font-size: 19px; }
-  }
-  h2 { font-size: 22px; margin: 0 0 4px; color: var(--ink); }
-  p { margin: 0; color: var(--mute); }
-  .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; margin-top: 8px; }
-  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
+  .post a { display: flex; flex-direction: column; height: 100%; text-decoration: none; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--bg2); transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
+  .post a:hover, .post a:focus-visible { transform: translateY(-4px); border-color: var(--acc-blog); box-shadow: 0 20px 50px -30px color-mix(in srgb, var(--acc-blog) 70%, transparent); }
+  .thumb { aspect-ratio: 16 / 10; background: #fff; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .post a:hover .thumb img { transform: scale(1.03); }
+  .txt { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; flex: 1; min-width: 0; }
+  p { margin: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acc-blog); background: color-mix(in srgb, var(--acc-blog) 12%, transparent); border-radius: 999px; padding: 2px 9px; }
+  h2 { font-size: 20px; line-height: 1.25; margin: 0; color: var(--ink); }
+  .sum { color: var(--mute); font-size: 15px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--mute); margin-top: auto; padding-top: 6px; }
   .notice { border: 1px dashed var(--acc-blog); border-radius: 999px; padding: 0 8px; color: var(--ink); }
-  .empty { margin-top: 20px; border: 1px dashed var(--line); border-radius: 12px; padding: 20px; }
+  .flag { font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); }
+  .flag::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--acc-blog); margin-right: 8px; vertical-align: 1px; }
+
+  /* The newest post spans the row, image beside the text. */
+  .featured { grid-column: 1 / -1; }
+  .featured a { flex-direction: row; }
+  .featured .thumb { flex: 0 0 52%; aspect-ratio: 16 / 10; border-bottom: 0; border-right: 1px solid var(--line); }
+  .featured .txt { justify-content: center; padding: 28px 32px; gap: 12px; }
+  .featured h2 { font-size: clamp(26px, 3.2vw, 34px); line-height: 1.15; }
+  .featured .sum { font-size: 16.5px; -webkit-line-clamp: 4; }
+  .featured .meta { margin-top: 4px; }
+
+  @media (max-width: 900px) {
+    .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .featured a { flex-direction: column; }
+    .featured .thumb { flex: none; border-right: 0; border-bottom: 1px solid var(--line); }
+    .featured .txt { padding: 20px 22px; }
+  }
+  @media (max-width: 600px) {
+    .posts { grid-template-columns: 1fr; gap: 16px; }
+    h2 { font-size: 19px; }
+  }
+  .empty { margin-top: 20px; border: 1px dashed var(--line); border-radius: 12px; padding: 20px; color: var(--mute); }
   .empty[hidden] { display: none; }
 </style>
