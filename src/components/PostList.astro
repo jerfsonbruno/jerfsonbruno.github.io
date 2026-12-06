@@ -35,7 +35,11 @@ const { items, locale } = Astro.props;
   .thumb { grid-column: 2; grid-row: 1; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
   .thumb img { width: 100%; height: 100%; object-fit: cover; }
   .txt { grid-column: 1; grid-row: 1; min-width: 0; }
-  @media (max-width: 600px) { .post a { grid-template-columns: 1fr 96px; gap: 4px 14px; } }
+  @media (max-width: 600px) {
+    .post a { grid-template-columns: 1fr 76px; gap: 4px 14px; align-items: start; }
+    .thumb { aspect-ratio: 1; }
+    .post h2 { font-size: 19px; }
+  }
   h2 { font-size: 22px; margin: 0 0 4px; color: var(--ink); }
   p { margin: 0; color: var(--mute); }
   .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; margin-top: 8px; }
