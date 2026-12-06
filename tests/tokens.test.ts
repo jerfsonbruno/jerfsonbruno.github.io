@@ -29,9 +29,9 @@ describe('design tokens', () => {
     expect(hero).not.toContain('--acc-blog');
     expect(hero.toLowerCase()).not.toContain('#1a1200');
   });
-  it('declares a true italic Fraunces face and ships the file', () => {
-    expect(css).toMatch(/@font-face\s*\{[^}]*fraunces-latin-wght-italic\.woff2[^}]*font-style:\s*italic[^}]*\}/);
-    expect(existsSync('public/fonts/fraunces-latin-wght-italic.woff2')).toBe(true);
+  it('declares a true italic Source Serif 4 face and ships the file', () => {
+    expect(css).toMatch(/@font-face\s*\{[^}]*source-serif-4-latin-wght-italic\.woff2[^}]*font-style:\s*italic[^}]*\}/);
+    expect(existsSync('public/fonts/source-serif-4-latin-wght-italic.woff2')).toBe(true);
   });
   it('disables synthesized font styles on body', () => {
     expect(readFileSync('src/styles/global.css', 'utf8')).toMatch(/font-synthesis:\s*none/);
