@@ -56,7 +56,7 @@ dist('built output (requires a prior npm run build)', () => {
       const emails = text.match(/[\w.+-]+@[\w-]+\.[\w.-]+/g) ?? [];
       for (const e of emails) {
         if (/\.(png|jpe?g|svg|webp|woff2?)$/i.test(e)) continue; // e.g. image@2x.png
-        expect(e, f).toBe('jerfson35@gmail.com');
+        expect(['jerfson35@gmail.com', 'jerfson.bruno@upe.br'], f).toContain(e);
       }
     }
   });

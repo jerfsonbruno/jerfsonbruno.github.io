@@ -21,7 +21,12 @@ const profiles = [
     <div class="cards">
       <div class="box">
         <p class="label">{t(locale, 'contact.email')}</p>
-        <a class="big" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <dl class="mails">
+          <dt>{t(locale, 'contact.emailAcademic')}</dt>
+          <dd><a class="big" href={`mailto:${SITE.emailAcademic}`}>{SITE.emailAcademic}</a></dd>
+          <dt>{t(locale, 'contact.emailPersonal')}</dt>
+          <dd><a class="big" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+        </dl>
       </div>
       <div class="box">
         <p class="label">{t(locale, 'contact.where')}</p>
@@ -48,6 +53,10 @@ const profiles = [
   .box p { margin: 0; }
   .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--acc-research); margin-bottom: 8px !important; }
   .big { font-size: 1.1rem; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+  .mails { margin: 0; display: grid; gap: 2px; }
+  .mails dt { font-size: 13px; color: var(--mute); }
+  .mails dt + dd + dt { margin-top: 10px; }
+  .mails dd { margin: 0; }
   .addr { line-height: 1.6; }
   .profiles { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .profiles a { display: inline-block; border: 1px solid var(--line); border-radius: 99px; padding: 6px 15px; font-weight: 600; color: var(--ink); text-decoration: none; }

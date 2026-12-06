@@ -306,7 +306,9 @@
     "where": "Where I am",
     "department": "Department of Information Systems",
     "students": "For students",
-    "studentsText": "Course materials, exam dates and notices are on each course page."
+    "studentsText": "Course materials, exam dates and notices are on each course page.",
+    "emailAcademic": "Institutional (UPE)",
+    "emailPersonal": "Personal"
   },
   "search": {
     "title": "Search",

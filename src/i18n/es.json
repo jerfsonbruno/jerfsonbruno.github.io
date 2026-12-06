@@ -306,7 +306,9 @@
     "where": "Dónde estoy",
     "department": "Departamento de Sistemas de Información",
     "students": "Para estudiantes",
-    "studentsText": "El material de las asignaturas, las fechas de evaluación y los avisos están en la página de cada curso."
+    "studentsText": "El material de las asignaturas, las fechas de evaluación y los avisos están en la página de cada curso.",
+    "emailAcademic": "Institucional (UPE)",
+    "emailPersonal": "Personal"
   },
   "search": {
     "title": "Búsqueda",

@@ -306,7 +306,9 @@
     "where": "Onde estou",
     "department": "Departamento de Sistemas de Informação",
     "students": "Para alunos",
-    "studentsText": "Material das disciplinas, datas de avaliação e avisos ficam na página de cada curso."
+    "studentsText": "Material das disciplinas, datas de avaliação e avisos ficam na página de cada curso.",
+    "emailAcademic": "Institucional (UPE)",
+    "emailPersonal": "Pessoal"
   },
   "search": {
     "title": "Busca",

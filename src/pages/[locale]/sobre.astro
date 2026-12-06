@@ -126,7 +126,7 @@ const navItems = [
     <section id="contato" data-section>
       <h2>{t(locale, 'about.contact')}</h2>
       <ul class="rows">
-        <li class="row"><b>{t(locale, 'about.email')}</b><span class="meta"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></span></li>
+        <li class="row"><b>{t(locale, 'about.email')}</b><span class="meta"><a href={`mailto:${SITE.emailAcademic}`}>{SITE.emailAcademic}</a> · <a href={`mailto:${SITE.email}`}>{SITE.email}</a></span></li>
         <li class="row"><b>{t(locale, 'about.links')}</b><span class="meta">{links.map(([n, u], i) => (<>{i > 0 && ' · '}<a href={u} rel="noopener">{n}</a></>))}</span></li>
       </ul>
     </section>
