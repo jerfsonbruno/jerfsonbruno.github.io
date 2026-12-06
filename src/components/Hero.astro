@@ -1,6 +1,7 @@
 ---
 import { t, type Locale } from '../i18n';
 import DensityCurves from './DensityCurves.astro';
+import ProfileIcon from './ProfileIcon.astro';
 import { SITE } from '../lib/site';
 import { cvFor, listAvailableCvs } from '../lib/cv';
 interface Props { locale: Locale }
@@ -20,7 +21,7 @@ const profiles = [
       <p class="lead">{t(locale, 'home.lead')}</p>
       <p class="award"><span aria-hidden="true">★</span> {t(locale, 'home.highlight')}</p>
       <ul class="profiles" aria-label={t(locale, 'home.profiles')}>
-        {profiles.map(([label, href]) => <li><a href={href} rel={href.startsWith('http') ? 'me noopener' : undefined}>{label}</a></li>)}
+        {profiles.map(([label, href]) => <li><a href={href} rel={href.startsWith('http') ? 'me noopener' : undefined}><ProfileIcon name={label} />{label}</a></li>)}
       </ul>
     </div>
     <div class="photo">
@@ -36,7 +37,7 @@ const profiles = [
   .role { color: var(--acc-research); font-size: 1.2rem; line-height: 1.45; font-weight: 500; margin: 0 0 18px; max-width: 560px; text-wrap: balance; }
   .lead { color: var(--mute); font-size: 18.5px; max-width: 580px; }
   .profiles { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
-  .profiles a { display: inline-block; border: 1px solid var(--line); border-radius: 99px; padding: 4px 13px; font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: none; transition: border-color .15s, color .15s; }
+  .profiles a { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 99px; padding: 5px 13px 5px 9px; font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: none; transition: border-color .15s, color .15s; }
   .profiles a:hover { border-color: var(--acc-research); color: var(--acc-research); }
   .award { margin-top: 10px; font-size: 13px; color: var(--mute); }
   .award span { color: var(--acc-research); }

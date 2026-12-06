@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { LOCALES, t, localePath, type Locale } from '../../i18n';
 import '../../styles/page.css';
 import { SITE } from '../../lib/site';
+import ProfileIcon from '../../components/ProfileIcon.astro';
 import { cvFor, listAvailableCvs } from '../../lib/cv';
 export function getStaticPaths() {
   return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
@@ -41,8 +42,8 @@ const profiles = [
     <section>
       <h2>{t(locale, 'home.profiles')}</h2>
       <ul class="profiles">
-        {profiles.map(([label, href]) => <li><a href={href} rel="me noopener">{label}</a></li>)}
-        {cv && <li><a href={cv.href} download>{t(locale, 'common.cv')} (PDF)</a></li>}
+        {profiles.map(([label, href]) => <li><a href={href} rel="me noopener"><ProfileIcon name={label} />{label}</a></li>)}
+        {cv && <li><a href={cv.href} download><ProfileIcon name="cv" />{t(locale, 'common.cv')} (PDF)</a></li>}
       </ul>
     </section>
   </div>
@@ -59,6 +60,6 @@ const profiles = [
   .mails dd { margin: 0; }
   .addr { line-height: 1.6; }
   .profiles { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .profiles a { display: inline-block; border: 1px solid var(--line); border-radius: 99px; padding: 6px 15px; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .profiles a { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 99px; padding: 6px 15px; font-weight: 600; color: var(--ink); text-decoration: none; }
   .profiles a:hover { border-color: var(--acc-research); color: var(--acc-research); }
 </style>

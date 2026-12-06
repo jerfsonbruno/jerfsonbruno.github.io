@@ -18,6 +18,7 @@ const navItems = [
   ['formacao', 'about.education'], ...(training.length > 0 ? [['complementar', 'about.training']] : []), ['cargos', 'about.positions'],
   ['premios', 'about.awards'], ['experiencia', 'about.experience'], ['atividades', 'about.service'], ['habilidades', 'about.skills'], ['contato', 'about.contact'],
 ].map(([id, key]) => ({ id, label: t(locale, key) }));
+import ProfileIcon from '../../components/ProfileIcon.astro';
 ---
 <Base title={`${t(locale, 'about.title')} · Jerfson Bruno`} description={t(locale, 'about.lead')} locale={locale}>
   <div class="wrap page">
@@ -32,7 +33,7 @@ const navItems = [
         <img src="/img/foto.jpg" alt={t(locale, 'about.photoAlt')} width="96" height="96" loading="lazy" decoding="async" />
         <p class="fname">Jerfson Bruno do Nascimento Honório</p>
         <dl>{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
-        <ul class="chips">{links.map(([n, u]) => <li><a href={u} rel="noopener">{n}</a></li>)}</ul>
+        <ul class="chips">{links.map(([n, u]) => <li><a href={u} rel="noopener"><ProfileIcon name={n} />{n}</a></li>)}</ul>
       </aside>
     </div>
     <PageNav items={navItems} label={t(locale, 'common.onThisPage')} />
@@ -143,7 +144,7 @@ const navItems = [
   .facts dt { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--acc-research); }
   .facts dd { margin: 0; font-size: 14px; color: var(--ink); }
   .chips { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .chips a { display: block; padding: 3px 11px; border: 1px solid var(--line); border-radius: 99px; font-size: 13px; color: var(--ink); text-decoration: none; }
+  .chips a { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px 3px 7px; border: 1px solid var(--line); border-radius: 99px; font-size: 13px; color: var(--ink); text-decoration: none; }
   .chips a:hover { border-color: var(--acc-research); }
   .tl { list-style: none; padding: 0; margin: 0; }
   .tl li { display: grid; grid-template-columns: 150px 1fr; gap: 0 22px; }
