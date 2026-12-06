@@ -1,5 +1,5 @@
 ---
-import { t, localePath, type Locale } from '../i18n';
+import { t, type Locale } from '../i18n';
 import DensityCurves from './DensityCurves.astro';
 import CvButton from './CvButton.astro';
 import StatStrip from './StatStrip.astro';
@@ -18,9 +18,6 @@ const chips = [0, 1].map((i) => t(locale, `home.chips.${i}`));
       <ul class="facts">{chips.map((c) => <li>{c}</li>)}</ul>
       <p class="award"><span aria-hidden="true">★</span> {t(locale, 'home.highlight')}</p>
       <div class="cta">
-        <a class="btn p" href={localePath(locale, 'publicacoes')}>{t(locale, 'nav.publications')}</a>
-        <a class="btn s" href={localePath(locale, 'pesquisa')}>{t(locale, 'nav.research')}</a>
-        <a class="btn s" href={localePath(locale, 'sobre')}>{t(locale, 'nav.about')}</a>
         <CvButton locale={locale} />
       </div>
     </div>
@@ -42,11 +39,8 @@ const chips = [0, 1].map((i) => t(locale, `home.chips.${i}`));
   .facts li { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; font-size: 13px; color: var(--mute); }
   .award { margin-top: 10px; font-size: 13px; color: var(--mute); }
   .award span { color: var(--acc-research); }
+  .cta:empty { display: none; }
   .cta { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
-  .btn { padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; display: inline-block; transition: transform 0.15s; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn.p { background: var(--acc-research); color: var(--on-accent); }
-  .btn.s { border: 1px solid var(--line); }
   .frame { position: relative; border-radius: 50% 50% 50% 14%; overflow: hidden; aspect-ratio: 1; border: 1px solid var(--line); background: var(--bg2); }
   .frame img { width: 100%; height: 100%; object-fit: cover; }
   .photo::before { content: ''; position: absolute; inset: -14px; border-radius: 50% 50% 50% 20%; border: 1.5px dashed var(--acc-research); opacity: 0.6; animation: spin 40s linear infinite; }
