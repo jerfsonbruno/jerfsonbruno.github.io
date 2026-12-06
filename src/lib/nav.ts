@@ -1,6 +1,6 @@
 import { t, localePath, type Locale } from '../i18n';
 
-export const NAV_KEYS = ['research', 'publications', 'teaching', 'blog', 'book', 'about'] as const;
+export const NAV_KEYS = ['research', 'publications', 'teaching', 'blog', 'book', 'about', 'contact'] as const;
 // Routes named after the keys, except publications/teaching/book which use the same slugs in every locale.
 const SLUGS: Record<(typeof NAV_KEYS)[number], string> = {
   research: 'pesquisa',
@@ -9,6 +9,7 @@ const SLUGS: Record<(typeof NAV_KEYS)[number], string> = {
   blog: 'blog',
   book: 'livro',
   about: 'sobre',
+  contact: 'contato',
 };
 
 export function buildNav(locale: Locale, opts: { bookVisible?: boolean } = {}): { key: string; href: string; label: string }[] {

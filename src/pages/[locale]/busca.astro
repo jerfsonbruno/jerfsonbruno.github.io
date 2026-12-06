@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LOCALES, t, localePath, type Locale } from '../../i18n';
+import '../../styles/page.css';
+import { courses, publications } from '../../data';
+import { getLessons } from '../../lib/courses';
+import { getBlogEntries } from '../../lib/collections';
+import { listForLocale } from '../../lib/posts';
+import { plainText, type SearchDoc } from '../../lib/search';
+import { cleanVenue } from '../../lib/bibtex';
+import { formatDate } from '../../lib/date';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+
+const docs: SearchDoc[] = [];
+for (const [slug, key] of [['pesquisa', 'research'], ['publicacoes', 'publications'], ['cursos', 'teaching'], ['blog', 'blog'], ['sobre', 'about'], ['contato', 'contact']]) {
+  const leadKey = { research: 'research.lead', publications: 'pub.lead', teaching: 'teaching.lead', blog: 'blog.lead', about: 'about.lead', contact: 'contact.lead' }[key]!;
+  docs.push({ kind: 'page', title: t(locale, `nav.${key}`), text: t(locale, leadKey), url: localePath(locale, slug) });
+}
+for (const c of courses) {
+  docs.push({ kind: 'course', title: c.title, text: [c.summary, ...c.syllabus].join(' '), meta: c.program, url: localePath(locale, `cursos/${c.id}`) });
+  for (const l of await getLessons(c.id)) {
+    docs.push({
+      kind: 'lesson', title: l.data.title, meta: `${c.title} · ${t(locale, 'courses.lesson')} ${l.data.lesson}`,
+      text: [l.data.summary, ...l.data.goals, plainText(l.body ?? '')].join(' '),
+      url: localePath(locale, `cursos/${c.id}/${l.slug}`),
+    });
+  }
+}
+for (const { entry } of listForLocale(await getBlogEntries(), locale)) {
+  docs.push({
+    kind: 'post', title: entry.title, meta: entry.date ? formatDate(entry.date, locale) : undefined,
+    text: [entry.summary, ...(entry.tags ?? []), plainText(entry.body, 1500)].join(' '),
+    url: localePath(locale, `blog/${entry.id}`),
+  });
+}
+for (const p of publications) {
+  const isArticle = p.type === 'article' || p.type === 'accepted';
+  docs.push({
+    kind: 'publication', title: p.title, meta: `${isArticle ? cleanVenue(p.venue) : p.venue} · ${p.year}`,
+    text: p.authors.join(' '), url: localePath(locale, 'publicacoes'),
+  });
+}
+const labels = Object.fromEntries((['lesson', 'course', 'post', 'publication', 'page'] as const).map((k) => [k, t(locale, `search.kind.${k}`)]));
+---
+<Base title={`${t(locale, 'search.title')} · Jerfson Bruno`} description={t(locale, 'search.lead')} locale={locale}>
+  <div class="wrap page search">
+    <h1>{t(locale, 'search.title')}</h1>
+    <form class="sform" role="search" action="" method="get">
+      <label class="sr" for="q">{t(locale, 'search.title')}</label>
+      <input id="q" name="q" type="search" autocomplete="off" placeholder={t(locale, 'search.placeholder')} autofocus />
+    </form>
+    <p class="status" id="status" aria-live="polite">{t(locale, 'search.lead')}</p>
+    <ol class="results" id="results"></ol>
+    <noscript><p class="empty">{t(locale, 'search.noscript')}</p></noscript>
+  </div>
+  <script type="application/json" id="search-data" set:html={JSON.stringify({ docs, labels, none: t(locale, 'common.noResults'), count: t(locale, 'search.count'), lead: t(locale, 'search.lead') }).replace(/</g, '\\u003c')} />
+</Base>
+<style>
+  .sform { margin: 20px 0 8px; }
+  .sform input { width: 100%; font: inherit; font-size: 1.2rem; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); }
+  .sform input:focus { outline: 2px solid var(--acc-research); outline-offset: 1px; border-color: transparent; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .status { color: var(--mute); font-size: 14px; }
+  .results { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 4px; }
+  .results :global(li a) { display: grid; gap: 2px; padding: 12px 14px; border-radius: 10px; color: var(--ink); text-decoration: none; border: 1px solid transparent; }
+  .results :global(li a:hover), .results :global(li a:focus-visible) { border-color: var(--line); background: var(--bg2); }
+  .results :global(.k) { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--acc-research); }
+  .results :global(.t) { font-weight: 600; font-size: 1.05rem; }
+  .results :global(.m) { color: var(--mute); font-size: 13.5px; }
+</style>
+<script>
+  import { searchDocs, type SearchDoc } from '../../lib/search';
+  const data = JSON.parse(document.getElementById('search-data')!.textContent!) as { docs: SearchDoc[]; labels: Record<string, string>; none: string; count: string; lead: string };
+  const input = document.getElementById('q') as HTMLInputElement;
+  const list = document.getElementById('results')!;
+  const status = document.getElementById('status')!;
+  const el = (tag: string, cls: string, text: string) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+  function run() {
+    const q = input.value;
+    const hits = searchDocs(data.docs, q);
+    list.replaceChildren(...hits.map((d) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = d.url;
+      a.append(el('span', 'k', data.labels[d.kind]), el('span', 't', d.title));
+      if (d.meta) a.append(el('span', 'm', d.meta));
+      li.append(a);
+      return li;
+    }));
+    status.textContent = !q.trim() ? data.lead : hits.length === 0 ? data.none : data.count.replace('{n}', String(hits.length));
+    const url = new URL(location.href);
+    if (q.trim()) url.searchParams.set('q', q); else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+  }
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  input.addEventListener('input', run);
+  input.form!.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  if (input.value) run();
+</script>

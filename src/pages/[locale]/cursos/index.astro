@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { LOCALES, t, localePath, type Locale } from '../../../i18n';
+import { LOCALES, t, type Locale } from '../../../i18n';
 import '../../../styles/page.css';
 import { localizeName, localizePlace } from '../../../lib/names';
 export function getStaticPaths() {
@@ -9,6 +9,7 @@ export function getStaticPaths() {
 const { locale } = Astro.props as { locale: Locale };
 import { talks, committees, courses } from '../../../data';
 import { getLessons } from '../../../lib/courses';
+import CourseCard from '../../../components/CourseCard.astro';
 const shortCourses = talks.filter((x) => x.kind === 'course' || x.kind === 'keynote');
 const counts = Object.fromEntries(await Promise.all(courses.map(async (c) => [c.id, (await getLessons(c.id)).length])));
 const years = [...new Set(committees.map((c) => c.year))].sort((a, b) => b - a);
@@ -22,12 +23,7 @@ const years = [...new Set(committees.map((c) => c.year))].sort((a, b) => b - a);
       {courses.length === 0 ? <p class="empty">{t(locale, 'courses.empty')}</p> : (
         <div class="cgrid">
           {courses.map((c) => (
-            <a class="ccard" href={localePath(locale, `cursos/${c.id}`)} lang="pt">
-              <span class="cmeta">{c.program}</span>
-              <b class="ctitle">{c.title}</b>
-              <span class="csum">{c.summary}</span>
-              <span class="cfoot">{t(locale, 'courses.lessonCount').replace('{n}', String(counts[c.id]))}{c.lists.length > 0 && ` · ${c.lists.length} ${t(locale, 'courses.lists').toLowerCase()}`}</span>
-            </a>
+            <CourseCard course={c} lessons={counts[c.id]} locale={locale} />
           ))}
         </div>
       )}
@@ -66,10 +62,4 @@ const years = [...new Set(committees.map((c) => c.year))].sort((a, b) => b - a);
 </Base>
 <style>
   .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
-  .ccard { display: grid; gap: 6px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
-  .ccard:hover { border-color: var(--acc-research); transform: translateY(-2px); }
-  .cmeta { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
-  .ctitle { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; line-height: 1.15; }
-  .csum { color: var(--mute); font-size: 14.5px; }
-  .cfoot { margin-top: 6px; font-size: 13px; color: var(--acc-research); font-weight: 600; }
 </style>

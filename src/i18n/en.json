@@ -6,7 +6,8 @@
     "teaching": "Courses",
     "blog": "Blog",
     "book": "Book",
-    "about": "About"
+    "about": "About",
+    "contact": "Contact"
   },
   "common": {
     "menu": "Menu",
@@ -16,7 +17,8 @@
     "onlyInPt": "Available only in Portuguese",
     "noResults": "No results found",
     "copied": "copied ✓",
-    "present": "present"
+    "present": "present",
+    "cv": "CV"
   },
   "blog": {
     "title": "Blog",
@@ -30,17 +32,8 @@
   },
   "home": {
     "eyebrow": "University of Pernambuco · Caruaru Campus · Information Systems",
-    "lead": "Professor in the Department of Information Systems at the University of Pernambuco (UPE), Caruaru Campus. PhD in Statistics from UFPE, with a joint-supervision (cotutelle) period at the Pontificia Universidad Católica de Chile. My research addresses influence diagnostics and statistical visualization for spatially correlated data, statistical analysis of size and shape, image analysis and applications of artificial intelligence in statistics.",
-    "chips": [
-      "PhD in Statistics · UFPE, 2026",
-      "UPE Caruaru"
-    ],
+    "lead": "Professor in the Department of Information Systems at UPE, Caruaru Campus, with a PhD in Statistics from UFPE. I work on influence diagnostics and visualization for spatial data, statistical size and shape analysis and image analysis, and artificial intelligence in statistics. Here you will find my courses, publications and writing.",
     "photoAlt": "Photo of Jerfson Bruno",
-    "stats": {
-      "articles": "published articles",
-      "presentations": "presentations",
-      "committees": "committees"
-    },
     "highlight": "1st place, Master's Dissertation Contest, RBras (2023)",
     "research": {
       "area": "Area"
@@ -50,7 +43,7 @@
       "title": "Notes, tutorials and code",
       "sub": "The latest posts.",
       "soon": "The first posts are coming soon.",
-      "all": "See all posts →",
+      "all": "All posts",
       "min": "min read"
     },
     "book": {
@@ -62,10 +55,16 @@
       "coverTitle": "Working title"
     },
     "publications": {
-      "kicker": "Publications"
+      "kicker": "Publications",
+      "all": "See all"
     },
     "role": "Statistician · Professor · Entrepreneur",
-    "metaDescription": "Professor at the University of Pernambuco (UPE), Caruaru Campus, with a PhD in Statistics from UFPE, researching influence diagnostics, statistical visualization for spatially correlated data, statistical analysis of size and shape, image analysis and applications of artificial intelligence in statistics."
+    "metaDescription": "Professor at the University of Pernambuco (UPE), Caruaru Campus, with a PhD in Statistics from UFPE, researching influence diagnostics, statistical visualization for spatially correlated data, statistical analysis of size and shape, image analysis and applications of artificial intelligence in statistics.",
+    "courses": {
+      "title": "Courses",
+      "all": "See all"
+    },
+    "profiles": "Academic profiles"
   },
   "pub": {
     "title": "Publications",
@@ -229,5 +228,29 @@
     "lessonCount": "{n} lessons",
     "empty": "No courses yet.",
     "open": "Open course →"
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "The quickest way to reach me is by e-mail.",
+    "email": "E-mail",
+    "where": "Where I am",
+    "department": "Department of Information Systems",
+    "students": "For students",
+    "studentsText": "Course materials, exam dates and notices are on each course page."
+  },
+  "search": {
+    "title": "Search",
+    "lead": "Search lessons, courses, posts and publications.",
+    "placeholder": "e.g. limits, derivative, outliers, R",
+    "count": "{n} results",
+    "noscript": "Search needs JavaScript enabled.",
+    "open": "Search the site",
+    "kind": {
+      "lesson": "Lesson",
+      "course": "Course",
+      "post": "Blog",
+      "publication": "Publication",
+      "page": "Page"
+    }
   }
 }

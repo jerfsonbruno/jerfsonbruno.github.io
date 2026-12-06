@@ -8,7 +8,9 @@ import { formatDate } from '../../lib/date';
 import { getBlogEntries, getBookEntries } from '../../lib/collections';
 import PubTimeline from '../../components/PubTimeline.astro';
 import { groupByYear } from '../../lib/pubs';
-import { book, publications } from '../../data';
+import { book, publications, courses } from '../../data';
+import CourseCard from '../../components/CourseCard.astro';
+import { getLessons } from '../../lib/courses';
 import { isBookVisible } from '../../lib/visibility';
 import BookCover from '../../components/BookCover.astro';
 import BookProgress from '../../components/BookProgress.astro';
@@ -23,35 +25,45 @@ const blog = await getBlogEntries();
 const latest = listForLocale(blog, locale).slice(0, 3);
 const showBook = isBookVisible(book);
 const published = showBook ? publishedChapterCount(await getBookEntries()) : 0;
+const courseCards = await Promise.all(courses.slice(0, 3).map(async (c) => ({ course: c, lessons: (await getLessons(c.id)).length })));
 const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], limit: 3 });
 ---
 <Base title={`Jerfson Bruno`} description={t(locale, 'home.metaDescription')} locale={locale}>
   <div class="wrap">
     <Hero locale={locale} />
 
+    {courseCards.length > 0 && <section id="cursos" class="rv">
+      <div class="head">
+        <h2>{t(locale, 'home.courses.title')}</h2>
+        <a class="all" href={localePath(locale, 'cursos')}>{t(locale, 'home.courses.all')}</a>
+      </div>
+      <div class="grid">
+        {courseCards.map(({ course, lessons }) => <CourseCard course={course} lessons={lessons} locale={locale} />)}
+      </div>
+    </section>}
+
     <section id="publicacoes" class="rv">
-      <div class="kicker k-research">{t(locale, 'home.publications.kicker')}</div>
-      <h2>{t(locale, 'pub.selectedTitle')}</h2>
+      <div class="head">
+        <h2>{t(locale, 'pub.selectedTitle')}</h2>
+        <a class="all" href={localePath(locale, 'publicacoes')}>{t(locale, 'home.publications.all')}</a>
+      </div>
       <PubTimeline groups={pubGroups} locale={locale} headingLevel="h3" />
-      <p class="more"><a href={localePath(locale, 'publicacoes')}>{t(locale, 'pub.seeAll')}</a></p>
     </section>
 
     <section id="blog" class="rv">
-      <div class="kicker k-blog">{t(locale, 'home.blog.kicker')}</div>
-      <h2>{t(locale, 'home.blog.title')}</h2>
-      <p class="sub">{t(locale, 'home.blog.sub')}</p>
+      <div class="head">
+        <h2>{t(locale, 'home.blog.kicker')}</h2>
+        {latest.length > 0 && <a class="all" href={localePath(locale, 'blog')}>{t(locale, 'home.blog.all')}</a>}
+      </div>
       {latest.length === 0 ? (
         <p class="soon">{t(locale, 'home.blog.soon')}</p>
       ) : (
-        <>
-          <div class="grid">
-            {latest.map(({ entry }) => (
-              <Card accent="blog" href={localePath(locale, `blog/${entry.id}`)} title={entry.title} text={entry.summary}
-                meta={`${entry.date ? formatDate(entry.date, locale) + ' · ' : ''}${readingMinutes(entry.body)} ${t(locale, 'home.blog.min')}`} />
-            ))}
-          </div>
-          <p class="more"><a href={localePath(locale, 'blog')}>{t(locale, 'home.blog.all')}</a></p>
-        </>
+        <div class="grid">
+          {latest.map(({ entry }) => (
+            <Card accent="blog" href={localePath(locale, `blog/${entry.id}`)} title={entry.title} text={entry.summary}
+              meta={`${entry.date ? formatDate(entry.date, locale) + ' · ' : ''}${readingMinutes(entry.body)} ${t(locale, 'home.blog.min')}`} />
+          ))}
+        </div>
       )}
     </section>
 
@@ -71,11 +83,16 @@ const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], li
 </Base>
 
 <style>
-  section { padding: 60px 0; border-top: 1px solid var(--line); }
+  section { padding: 48px 0 8px; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 12px; margin-bottom: 24px; border-bottom: 2px solid var(--ink); }
+  .head h2 { margin: 0; }
+  .all { flex: none; font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: none; }
+  .all::before { content: '→ '; color: var(--acc-research); }
+  .all:hover { color: var(--acc-research); }
   .kicker { font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--mute); }
-  h2 { font-size: 34px; margin: 4px 0 6px; }
+  h2 { font-size: 30px; margin: 4px 0 6px; }
   .sub { color: var(--mute); margin-bottom: 24px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
   .soon { color: var(--mute); border: 1px dashed var(--line); border-radius: 12px; padding: 20px; }
   .more { margin-top: 16px; }
   .more a { text-underline-offset: 4px; }

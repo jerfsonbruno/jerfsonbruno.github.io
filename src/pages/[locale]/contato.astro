@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LOCALES, t, localePath, type Locale } from '../../i18n';
+import '../../styles/page.css';
+import { SITE } from '../../lib/site';
+import { cvFor, listAvailableCvs } from '../../lib/cv';
+export function getStaticPaths() {
+  return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const cv = cvFor(locale, listAvailableCvs());
+const profiles = [
+  ['Lattes', SITE.lattes], ['ORCID', SITE.orcid], ['GitHub', SITE.github], ['LinkedIn', SITE.linkedin],
+].filter(([, u]) => u) as [string, string][];
+---
+<Base title={`${t(locale, 'contact.title')} · Jerfson Bruno`} description={t(locale, 'contact.lead')} locale={locale}>
+  <div class="wrap page contact">
+    <h1>{t(locale, 'contact.title')}</h1>
+    <p class="lead">{t(locale, 'contact.lead')}</p>
+
+    <div class="cards">
+      <div class="box">
+        <p class="label">{t(locale, 'contact.email')}</p>
+        <a class="big" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </div>
+      <div class="box">
+        <p class="label">{t(locale, 'contact.where')}</p>
+        <p class="addr">{t(locale, 'contact.department')}<br />Universidade de Pernambuco (UPE)<br />Campus Caruaru</p>
+      </div>
+      <div class="box">
+        <p class="label">{t(locale, 'contact.students')}</p>
+        <p>{t(locale, 'contact.studentsText')} <a href={localePath(locale, 'cursos')}>{t(locale, 'nav.teaching')} →</a></p>
+      </div>
+    </div>
+
+    <section>
+      <h2>{t(locale, 'home.profiles')}</h2>
+      <ul class="profiles">
+        {profiles.map(([label, href]) => <li><a href={href} rel="me noopener">{label}</a></li>)}
+        {cv && <li><a href={cv.href} download>{t(locale, 'common.cv')} (PDF)</a></li>}
+      </ul>
+    </section>
+  </div>
+</Base>
+<style>
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
+  .box { border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); padding: 20px; }
+  .box p { margin: 0; }
+  .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--acc-research); margin-bottom: 8px !important; }
+  .big { font-size: 1.1rem; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+  .addr { line-height: 1.6; }
+  .profiles { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .profiles a { display: inline-block; border: 1px solid var(--line); border-radius: 99px; padding: 6px 15px; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .profiles a:hover { border-color: var(--acc-research); color: var(--acc-research); }
+</style>

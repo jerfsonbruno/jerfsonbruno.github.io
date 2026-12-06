@@ -6,7 +6,8 @@
     "teaching": "Cursos",
     "blog": "Blog",
     "book": "Livro",
-    "about": "Sobre"
+    "about": "Sobre",
+    "contact": "Contato"
   },
   "common": {
     "menu": "Menu",
@@ -16,7 +17,8 @@
     "onlyInPt": "Disponível apenas em português",
     "noResults": "Nenhum resultado encontrado",
     "copied": "copiado ✓",
-    "present": "atual"
+    "present": "atual",
+    "cv": "Currículo"
   },
   "blog": {
     "title": "Blog",
@@ -30,17 +32,8 @@
   },
   "home": {
     "eyebrow": "Universidade de Pernambuco · Campus Caruaru · Sistemas de Informação",
-    "lead": "Professor do Departamento de Sistemas de Informação da Universidade de Pernambuco (UPE), Campus Caruaru. Doutor em Estatística pela UFPE, com período de cotutela na Pontificia Universidad Católica de Chile. Minha pesquisa trata de diagnóstico de influência e visualização estatística para dados espacialmente correlacionados, análise estatística de tamanho e forma, análise de imagens e aplicações de inteligência artificial em estatística.",
-    "chips": [
-      "Doutor em Estatística · UFPE, 2026",
-      "UPE Caruaru"
-    ],
+    "lead": "Professor do Departamento de Sistemas de Informação da UPE, Campus Caruaru, e doutor em Estatística pela UFPE. Pesquiso diagnóstico de influência e visualização para dados espaciais, análise estatística de tamanho e forma e de imagens, e inteligência artificial em estatística. Aqui ficam minhas disciplinas, publicações e textos.",
     "photoAlt": "Foto de Jerfson Bruno",
-    "stats": {
-      "articles": "artigos publicados",
-      "presentations": "apresentações",
-      "committees": "bancas"
-    },
     "highlight": "1º lugar no Concurso de Dissertações da RBras (2023)",
     "research": {
       "area": "Área"
@@ -50,7 +43,7 @@
       "title": "Notas, tutoriais e código",
       "sub": "Os textos mais recentes.",
       "soon": "Os primeiros textos chegam em breve.",
-      "all": "Ver todos os textos →",
+      "all": "Todos os textos",
       "min": "min de leitura"
     },
     "book": {
@@ -62,10 +55,16 @@
       "coverTitle": "Título provisório"
     },
     "publications": {
-      "kicker": "Publicações"
+      "kicker": "Publicações",
+      "all": "Ver todas"
     },
     "role": "Estatístico · Professor · Empresário",
-    "metaDescription": "Professor da Universidade de Pernambuco (UPE), Campus Caruaru, doutor em Estatística pela UFPE, com pesquisa em diagnóstico de influência, visualização estatística para dados espacialmente correlacionados, análise estatística de tamanho e forma, análise de imagens e aplicações de inteligência artificial em estatística."
+    "metaDescription": "Professor da Universidade de Pernambuco (UPE), Campus Caruaru, doutor em Estatística pela UFPE, com pesquisa em diagnóstico de influência, visualização estatística para dados espacialmente correlacionados, análise estatística de tamanho e forma, análise de imagens e aplicações de inteligência artificial em estatística.",
+    "courses": {
+      "title": "Cursos",
+      "all": "Ver todos"
+    },
+    "profiles": "Perfis acadêmicos"
   },
   "pub": {
     "title": "Publicações",
@@ -229,5 +228,29 @@
     "lessonCount": "{n} aulas",
     "empty": "Nenhuma disciplina cadastrada.",
     "open": "Ver disciplina →"
+  },
+  "contact": {
+    "title": "Contato",
+    "lead": "A forma mais rápida de falar comigo é por e-mail.",
+    "email": "E-mail",
+    "where": "Onde estou",
+    "department": "Departamento de Sistemas de Informação",
+    "students": "Para alunos",
+    "studentsText": "Material das disciplinas, datas de avaliação e avisos ficam na página de cada curso."
+  },
+  "search": {
+    "title": "Busca",
+    "lead": "Procure em aulas, disciplinas, posts e publicações.",
+    "placeholder": "Ex.: limites, derivada, outliers, R",
+    "count": "{n} resultados",
+    "noscript": "A busca precisa de JavaScript ativado.",
+    "open": "Buscar no site",
+    "kind": {
+      "lesson": "Aula",
+      "course": "Disciplina",
+      "post": "Blog",
+      "publication": "Publicação",
+      "page": "Página"
+    }
   }
 }

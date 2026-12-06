@@ -1,0 +1,21 @@
+---
+import type { Course } from '../data/types';
+import { t, localePath, type Locale } from '../i18n';
+interface Props { course: Course; lessons: number; locale: Locale }
+const { course, lessons, locale } = Astro.props;
+const lists = course.lists.length;
+---
+<a class="ccard" href={localePath(locale, `cursos/${course.id}`)} lang="pt">
+  <span class="cmeta">{course.program}</span>
+  <b class="ctitle">{course.title}</b>
+  <span class="csum">{course.summary}</span>
+  <span class="cfoot">{t(locale, 'courses.lessonCount').replace('{n}', String(lessons))}{lists > 0 && ` · ${lists} ${t(locale, 'courses.lists').toLowerCase()}`}</span>
+</a>
+<style>
+  .ccard { display: grid; gap: 6px; align-content: start; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
+  .ccard:hover { border-color: var(--acc-research); transform: translateY(-2px); }
+  .cmeta { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  .ctitle { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; line-height: 1.15; }
+  .csum { color: var(--mute); font-size: 14.5px; }
+  .cfoot { margin-top: 6px; font-size: 13px; color: var(--acc-research); font-weight: 600; }
+</style>

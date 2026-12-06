@@ -6,7 +6,8 @@
     "teaching": "Cursos",
     "blog": "Blog",
     "book": "Libro",
-    "about": "Acerca de"
+    "about": "Acerca de",
+    "contact": "Contacto"
   },
   "common": {
     "menu": "Menú",
@@ -16,7 +17,8 @@
     "onlyInPt": "Disponible solo en portugués",
     "noResults": "No se encontraron resultados",
     "copied": "copiado ✓",
-    "present": "actual"
+    "present": "actual",
+    "cv": "Currículum"
   },
   "blog": {
     "title": "Blog",
@@ -30,17 +32,8 @@
   },
   "home": {
     "eyebrow": "Universidad de Pernambuco · Campus Caruaru · Sistemas de Información",
-    "lead": "Profesor del Departamento de Sistemas de Información de la Universidad de Pernambuco (UPE), Campus Caruaru. Doctor en Estadística por la UFPE, con una estancia de cotutela en la Pontificia Universidad Católica de Chile. Mi investigación se centra en el diagnóstico de influencia y la visualización estadística para datos espacialmente correlacionados, el análisis estadístico de tamaño y forma, el análisis de imágenes y aplicaciones de inteligencia artificial en estadística.",
-    "chips": [
-      "Doctor en Estadística · UFPE, 2026",
-      "UPE Caruaru"
-    ],
+    "lead": "Profesor del Departamento de Sistemas de Información de la UPE, Campus Caruaru, y doctor en Estadística por la UFPE. Investigo diagnóstico de influencia y visualización para datos espaciales, análisis estadístico de tamaño y forma y de imágenes, e inteligencia artificial en estadística. Aquí están mis asignaturas, publicaciones y textos.",
     "photoAlt": "Foto de Jerfson Bruno",
-    "stats": {
-      "articles": "artículos publicados",
-      "presentations": "presentaciones",
-      "committees": "tribunales"
-    },
     "highlight": "1.er lugar en el Concurso de Tesis de Maestría de la RBras (2023)",
     "research": {
       "area": "Área"
@@ -50,7 +43,7 @@
       "title": "Notas, tutoriales y código",
       "sub": "Los textos más recientes.",
       "soon": "Los primeros textos llegarán pronto.",
-      "all": "Ver todos los textos →",
+      "all": "Todos los textos",
       "min": "min de lectura"
     },
     "book": {
@@ -62,10 +55,16 @@
       "coverTitle": "Título provisional"
     },
     "publications": {
-      "kicker": "Publicaciones"
+      "kicker": "Publicaciones",
+      "all": "Ver todas"
     },
     "role": "Estadístico · Profesor · Empresario",
-    "metaDescription": "Profesor de la Universidad de Pernambuco (UPE), Campus Caruaru, doctor en Estadística por la UFPE, con investigación en diagnóstico de influencia, visualización estadística para datos espacialmente correlacionados, análisis estadístico de tamaño y forma, análisis de imágenes y aplicaciones de inteligencia artificial en estadística."
+    "metaDescription": "Profesor de la Universidad de Pernambuco (UPE), Campus Caruaru, doctor en Estadística por la UFPE, con investigación en diagnóstico de influencia, visualización estadística para datos espacialmente correlacionados, análisis estadístico de tamaño y forma, análisis de imágenes y aplicaciones de inteligencia artificial en estadística.",
+    "courses": {
+      "title": "Cursos",
+      "all": "Ver todos"
+    },
+    "profiles": "Perfiles académicos"
   },
   "pub": {
     "title": "Publicaciones",
@@ -229,5 +228,29 @@
     "lessonCount": "{n} clases",
     "empty": "Aún no hay asignaturas.",
     "open": "Ver asignatura →"
+  },
+  "contact": {
+    "title": "Contacto",
+    "lead": "La forma más rápida de hablar conmigo es por correo electrónico.",
+    "email": "Correo",
+    "where": "Dónde estoy",
+    "department": "Departamento de Sistemas de Información",
+    "students": "Para estudiantes",
+    "studentsText": "El material de las asignaturas, las fechas de evaluación y los avisos están en la página de cada curso."
+  },
+  "search": {
+    "title": "Búsqueda",
+    "lead": "Busca en clases, asignaturas, entradas y publicaciones.",
+    "placeholder": "Ej.: límites, derivada, outliers, R",
+    "count": "{n} resultados",
+    "noscript": "La búsqueda necesita JavaScript activado.",
+    "open": "Buscar en el sitio",
+    "kind": {
+      "lesson": "Clase",
+      "course": "Asignatura",
+      "post": "Blog",
+      "publication": "Publicación",
+      "page": "Página"
+    }
   }
 }
