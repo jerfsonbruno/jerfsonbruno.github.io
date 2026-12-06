@@ -9,6 +9,8 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(), date: z.coerce.date(), tags: z.array(z.string()),
     lang, translationKey: z.string(), draft: z.boolean().default(false), summary: z.string(),
+    /** Card image; defaults to the first static image in the post. */
+    cover: z.string().optional(),
   }),
 });
 

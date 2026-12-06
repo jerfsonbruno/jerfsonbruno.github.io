@@ -1,18 +1,27 @@
 # SJR block below: values read by the author from the SCImago journal pages on 2026-10-03 (SJR 2025); update yearly.
+# `short` and `hue` (0–360) draw the journal's cover tile on the publications list.
 # Qualis and JCR are intentionally absent (not verified). Add optional `qualis` / `jcr` per journal when available.
 - id: rce
+  short: RCE
+  hue: 150
   title: Revista Colombiana de Estadística
   issns: ['2389-8976', '0120-1751']
   sjr: { value: 0.228, quartile: Q4, year: 2025, url: 'https://www.scimagojr.com/journalsearch.php?q=19700175084&tip=sid' }
 - id: ajs
+  short: AJS
+  hue: 0
   title: Austrian Journal of Statistics
   issns: ['1026-597X', '2791-4852']
   sjr: { value: 0.265, quartile: Q3, year: 2025, url: 'https://www.scimagojr.com/journalsearch.php?q=21100444451&tip=sid&clean=0' }
 - id: csda-sc
+  short: CSSC
+  hue: 265
   title: Communications in Statistics – Simulation and Computation
   issns: ['1532-4141', '0361-0918']
   sjr: { value: 0.473, quartile: Q2, year: 2025, url: 'https://www.scimagojr.com/journalsearch.php?q=23526&tip=sid' }
 - id: jcgs
+  short: JCGS
+  hue: 210
   title: Journal of Computational and Graphical Statistics
   issns: ['1061-8600', '1537-2715']
   sjr: { value: 1.333, quartile: Q1, year: 2025, url: 'https://www.scimagojr.com/journalsearch.php?q=23863&tip=sid&clean=0' }

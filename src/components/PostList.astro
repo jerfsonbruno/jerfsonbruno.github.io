@@ -2,6 +2,7 @@
 import { t, localePath, type Locale } from '../i18n';
 import { formatDate } from '../lib/date';
 import { readingMinutes, type Listed } from '../lib/posts';
+import CoverArt from './CoverArt.astro';
 interface Props { items: Listed[]; locale: Locale }
 const { items, locale } = Astro.props;
 ---
@@ -9,6 +10,8 @@ const { items, locale } = Astro.props;
   {items.map(({ entry, fallback }) => (
     <li class="post" data-title={entry.title} data-summary={entry.summary} data-tags={JSON.stringify(entry.tags ?? [])}>
       <a href={localePath(locale, `blog/${entry.id}`)}>
+        <div class="thumb">{entry.cover ? <img src={entry.cover} alt="" loading="lazy" decoding="async" /> : <CoverArt seed={entry.title} />}</div>
+        <div class="txt">
         <h2>{entry.title}</h2>
         <p>{entry.summary}</p>
         <p class="meta">
@@ -17,6 +20,7 @@ const { items, locale } = Astro.props;
           {(entry.tags ?? []).map((tag) => <span class="tag">{tag}</span>)}
           {fallback && <span class="notice">{t(locale, 'common.onlyInPt')}</span>}
         </p>
+        </div>
       </a>
     </li>
   ))}
@@ -26,8 +30,12 @@ const { items, locale } = Astro.props;
   .posts { list-style: none; padding: 0; margin: 0; }
   .post { border-top: 1px solid var(--line); }
   .post[hidden] { display: none; }
-  .post a { display: block; padding: 20px 0 20px 14px; text-decoration: none; border-left: 3px solid transparent; transition: transform 0.25s, border-color 0.25s; }
+  .post a { display: grid; grid-template-columns: 1fr 168px; gap: 4px 22px; align-items: center; padding: 20px 0 20px 14px; text-decoration: none; border-left: 3px solid transparent; transition: transform 0.25s, border-color 0.25s; }
   .post a:hover, .post a:focus-visible { transform: translateX(8px); border-left-color: var(--acc-blog); }
+  .thumb { grid-column: 2; grid-row: 1; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .txt { grid-column: 1; grid-row: 1; min-width: 0; }
+  @media (max-width: 600px) { .post a { grid-template-columns: 1fr 96px; gap: 4px 14px; } }
   h2 { font-size: 22px; margin: 0 0 4px; color: var(--ink); }
   p { margin: 0; color: var(--mute); }
   .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; margin-top: 8px; }

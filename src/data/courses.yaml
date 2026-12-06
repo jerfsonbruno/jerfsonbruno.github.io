@@ -5,6 +5,7 @@
   institution: Universidade de Pernambuco (UPE), Campus Caruaru
   program: Bacharelado em Sistemas de Informação
   hours: 60
+  cover: /cursos/calculo-1/capa.svg
   summary: >-
     Funções de uma variável real, limites, continuidade e derivadas, com
     aplicações. O objetivo é entender as ideias, e não só as regras de cálculo.

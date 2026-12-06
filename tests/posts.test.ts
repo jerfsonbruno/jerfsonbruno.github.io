@@ -64,3 +64,11 @@ describe('normalize', () => {
     expect(normalize('  Máxima Curvatura ')).toBe('maxima curvatura');
   });
 });
+
+import { firstImage } from '../src/lib/posts';
+describe('firstImage', () => {
+  it('returns the first static image', () => {
+    expect(firstImage('text ![a](/x/a.gif) and ![b](/x/b.png "t") ![c](/x/c.jpg)')).toBe('/x/b.png');
+  });
+  it('is undefined without images', () => expect(firstImage('no images here')).toBeUndefined());
+});

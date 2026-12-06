@@ -25,12 +25,14 @@ const citedText = cited
 ---
 <li class={`item ${isArticle ? 'is-article' : 'is-other'}`}>
   <div class="rank">
-    {journal?.sjr ? (
-      <a class={`q q${journal.sjr.quartile.slice(1)}`} href={journal.sjr.url} rel="noopener" title={formatSjr(journal.sjr, locale)}>
-        <b>{journal.sjr.quartile}</b>
-        <small>SJR {new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(journal.sjr.value)}</small>
+    {journal && (
+      <a class="jt" href={journal.sjr?.url ?? `https://portal.issn.org/resource/ISSN/${journal.issns[0]}`} rel="noopener"
+        style={`--h: ${journal.hue ?? 30}`} title={journal.sjr ? `${journal.title} · ${formatSjr(journal.sjr, locale)}` : journal.title}>
+        <span class="jshort">{journal.short ?? journal.title.split(/\s+/).map((w) => w[0]).join('').slice(0, 4)}</span>
+        {journal.sjr && <span class={`q q${journal.sjr.quartile.slice(1)}`}>{journal.sjr.quartile}</span>}
+        {journal.sjr && <small>SJR {new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(journal.sjr.value)}</small>}
       </a>
-    ) : null}
+    )}
   </div>
   <div class="body">
     <h3 class="title">{pub.title}</h3>
@@ -69,13 +71,14 @@ const citedText = cited
   .item[hidden] { display: none; }
   .item::before { content: ''; position: absolute; left: -6px; top: 14px; width: 11px; height: 11px; border-radius: 50%; background: var(--acc-research); box-shadow: 0 0 0 4px var(--bg); }
   .body { min-width: 0; }
-  .q { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 52px; border-radius: 10px; border: 1.5px solid var(--line); text-decoration: none; color: var(--mute); }
-  .q b { font-family: var(--font-serif); font-size: 1.3rem; line-height: 1; font-weight: 700; }
-  .q small { font-size: 9.5px; letter-spacing: .02em; }
+  .jt { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px; height: 84px; padding: 9px 4px 7px; border-radius: 6px 10px 10px 6px; text-decoration: none;
+    background: linear-gradient(160deg, hsl(var(--h) 42% 34%), hsl(var(--h) 45% 16%)); box-shadow: inset 4px 0 0 rgba(0,0,0,.25), 0 2px 8px rgba(0,0,0,.35); transition: transform .15s; }
+  .jt:hover { transform: translateY(-2px) rotate(-1deg); }
+  .jshort { font-family: var(--font-serif); font-weight: 700; font-size: 14px; letter-spacing: .02em; color: #fff; }
+  .q { font-family: var(--font-serif); font-weight: 700; font-size: 1.05rem; line-height: 1; padding: 2px 8px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,.55); color: #fff; }
   .q1 { background: var(--acc-research); border-color: var(--acc-research); color: var(--on-accent); }
-  .q2 { border-color: var(--acc-research); color: var(--acc-research); }
-  .q3 { color: var(--ink); }
-  .q:hover { filter: brightness(1.1); border-color: var(--acc-research); }
+  .q2 { border-color: var(--acc-research); color: var(--acc-research); background: rgba(0,0,0,.35); }
+  .jt small { font-size: 9px; color: rgba(255,255,255,.8); }
   .title { margin: 0 0 3px; font-size: 1.02rem; font-weight: 600; line-height: 1.4; color: var(--ink); }
   .authors { margin: 0 0 3px; font-size: 13.5px; color: var(--mute); }
   .authors b { color: var(--ink); font-weight: 600; }
@@ -100,8 +103,7 @@ const citedText = cited
   .src { margin: 0; font-size: 12px; color: var(--mute); }
   @media (max-width: 600px) {
     .item { grid-template-columns: 50px 1fr; gap: 0 12px; padding-left: 16px; }
-    .q { height: 46px; }
-    .q b { font-size: 1.1rem; }
+    .jt { height: 74px; }
   }
 </style>
 <script>

@@ -5,8 +5,14 @@ import { normalize } from './text';
 export type Entry = {
   id: string; lang: Locale; translationKey: string; draft: boolean;
   date?: Date; tags?: string[]; title: string; summary: string; body: string;
-  chapter?: number;
+  chapter?: number; cover?: string;
 };
+
+/** First Markdown image that is a static picture (GIFs are too heavy for cards). */
+export function firstImage(md: string): string | undefined {
+  for (const m of md.matchAll(/!\[[^\]]*\]\(([^)\s]+)[^)]*\)/g)) if (!/\.gif$/i.test(m[1])) return m[1];
+  return undefined;
+}
 export type Listed = { entry: Entry; fallback: boolean };
 
 export function listForLocale(entries: Entry[], locale: Locale): Listed[] {

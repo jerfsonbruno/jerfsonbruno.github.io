@@ -30,7 +30,7 @@ export interface Book { visible?: boolean; title: L10n; subtitle: L10n; totalCha
 export interface Sjr { value: number; quartile: 'Q1' | 'Q2' | 'Q3' | 'Q4'; year: number; url: string }
 export interface Qualis { value: string; quadrennium: string; source: string }
 export interface Jcr { value: number; year: number; source: string }
-export interface Journal { id: string; title: string; issns: string[]; sjr?: Sjr; qualis?: Qualis; jcr?: Jcr }
+export interface Journal { id: string; title: string; short?: string; hue?: number; issns: string[]; sjr?: Sjr; qualis?: Qualis; jcr?: Jcr }
 
 export interface OpenAlexInfo {
   fetchedAt: string;
@@ -54,4 +54,6 @@ export interface Course {
   id: string; title: string; institution: string; program: string; hours?: number;
   summary: string; syllabus: string[]; bibliography: string[];
   lists: CourseList[]; current?: CourseTerm; draft?: boolean;
+  /** Card image (e.g. /cursos/<id>/capa.svg); a generated cover is used when absent. */
+  cover?: string;
 }

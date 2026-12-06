@@ -60,7 +60,7 @@ const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], li
       ) : (
         <div class="grid">
           {latest.map(({ entry }) => (
-            <Card accent="blog" href={localePath(locale, `blog/${entry.id}`)} title={entry.title} text={entry.summary}
+            <Card accent="blog" withCover image={entry.cover} href={localePath(locale, `blog/${entry.id}`)} title={entry.title} text={entry.summary}
               meta={`${entry.date ? formatDate(entry.date, locale) + ' · ' : ''}${readingMinutes(entry.body)} ${t(locale, 'home.blog.min')}`} />
           ))}
         </div>
