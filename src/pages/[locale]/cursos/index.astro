@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { LOCALES, t, type Locale } from '../../../i18n';
+import { LOCALES, t, localePath, type Locale } from '../../../i18n';
 import '../../../styles/page.css';
 import { localizeName, localizePlace } from '../../../lib/names';
 export function getStaticPaths() {
@@ -40,21 +40,31 @@ const navItems = [
     <section id="historico" data-section>
       <h2>{t(locale, 'teaching.taught')}</h2>
       <p class="lead">{t(locale, 'teaching.taughtNote')}</p>
-      <div class="terms">
+      <ol class="tl">
         {taught.map((g) => (
-          <div class="tterm">
-            <p class="tt"><b>{g.term}</b> · {localizeName(g.institution, locale)}{g.note && ` · ${g.note[locale]}`}</p>
-            <ul class="rows">
-              {g.courses.map((c) => (
-                <li class="row">
-                  <b lang="pt">{c.name}</b>
-                  <span class="meta">{[c.code, c.program && localizeName(c.program, locale)].filter(Boolean).join(' · ')}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <li>
+            <span class="when">{g.term}</span>
+            <div class="what">
+              <p class="where">{localizeName(g.institution, locale)}{g.note && ` · ${g.note[locale]}`}</p>
+              <ul class="tcourses">
+                {g.courses.map((c) => {
+                  const page = c.code ? courses.find((x) => x.program.includes(c.code!)) : undefined;
+                  const Tag = page ? 'a' : 'div';
+                  return (
+                    <li>
+                      <Tag class="tc" href={page && localePath(locale, `cursos/${page.id}`)}>
+                        <b lang="pt">{c.name}</b>
+                        <span>{[c.code, c.program && localizeName(c.program, locale)].filter(Boolean).join(' · ')}</span>
+                        {page && <span class="go">{t(locale, 'courses.open')}</span>}
+                      </Tag>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
     {supervision.length > 0 && (
       <section id="orientacoes" data-section>
@@ -105,9 +115,23 @@ const navItems = [
   </div>
 </Base>
 <style>
-  .terms { display: grid; gap: 18px; margin-top: 12px; }
-  .tt { margin: 0 0 4px; color: var(--mute); font-size: 14.5px; }
-  .tt b { color: var(--acc-research); font-size: 1.05rem; }
+  .tl { list-style: none; padding: 0; margin: 16px 0 0; }
+  .tl > li { display: grid; grid-template-columns: 90px 1fr; gap: 0 22px; }
+  .when { text-align: right; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; line-height: 1.1; color: var(--acc-research); font-variant-numeric: tabular-nums; }
+  .what { position: relative; padding: 2px 0 28px 22px; border-left: 2px solid var(--line); min-width: 0; }
+  .what::before { content: ''; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--acc-research); box-shadow: 0 0 0 4px var(--bg); }
+  .tl > li:last-child .what { padding-bottom: 4px; }
+  .where { margin: 0 0 10px; color: var(--mute); font-size: 14.5px; }
+  .tcourses { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .tc { display: grid; gap: 2px; height: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg2); color: var(--ink); text-decoration: none; }
+  .tc span { color: var(--mute); font-size: 13px; }
+  .tc .go { color: var(--acc-research); font-weight: 600; margin-top: 4px; }
+  a.tc { transition: border-color .15s, transform .15s; }
+  a.tc:hover { border-color: var(--acc-research); transform: translateY(-2px); }
+  @media (max-width: 600px) {
+    .tl > li { grid-template-columns: 1fr; }
+    .when { text-align: left; padding: 0 0 6px 22px; border-left: 2px solid var(--line); }
+  }
   .kind { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--acc-research); }
   .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-top: 16px; }
 </style>
