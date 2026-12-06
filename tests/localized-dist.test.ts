@@ -14,7 +14,7 @@ const DENY = [
 ];
 
 describe.skipIf(!has)('pt/es pages have no untranslated institution, place or course names', () => {
-  for (const l of ['pt', 'es']) for (const p of ['sobre', 'ensino', 'pesquisa']) {
+  for (const l of ['pt', 'es']) for (const p of ['sobre', 'cursos', 'pesquisa']) {
     it(`${l}/${p}`, () => {
       let text = visibleText(readFileSync(`dist/${l}/${p}/index.html`, 'utf8'));
       for (const a of ALLOW) text = text.split(a).join(' ');

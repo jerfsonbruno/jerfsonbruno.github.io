@@ -1,0 +1,75 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LOCALES, t, localePath, type Locale } from '../../../i18n';
+import '../../../styles/page.css';
+import { localizeName, localizePlace } from '../../../lib/names';
+export function getStaticPaths() {
+  return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+import { talks, committees, courses } from '../../../data';
+import { getLessons } from '../../../lib/courses';
+const shortCourses = talks.filter((x) => x.kind === 'course' || x.kind === 'keynote');
+const counts = Object.fromEntries(await Promise.all(courses.map(async (c) => [c.id, (await getLessons(c.id)).length])));
+const years = [...new Set(committees.map((c) => c.year))].sort((a, b) => b - a);
+---
+<Base title={`${t(locale, 'teaching.title')} · Jerfson Bruno`} description={t(locale, 'teaching.lead')} locale={locale}>
+  <div class="wrap page">
+    <h1>{t(locale, 'teaching.title')}</h1>
+    <p class="lead">{t(locale, 'teaching.lead')}</p>
+    <section>
+      <h2>{t(locale, 'courses.disciplines')}</h2>
+      {courses.length === 0 ? <p class="empty">{t(locale, 'courses.empty')}</p> : (
+        <div class="cgrid">
+          {courses.map((c) => (
+            <a class="ccard" href={localePath(locale, `cursos/${c.id}`)} lang="pt">
+              <span class="cmeta">{c.program}</span>
+              <b class="ctitle">{c.title}</b>
+              <span class="csum">{c.summary}</span>
+              <span class="cfoot">{t(locale, 'courses.lessonCount').replace('{n}', String(counts[c.id]))}{c.lists.length > 0 && ` · ${c.lists.length} ${t(locale, 'courses.lists').toLowerCase()}`}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
+    <section>
+      <h2>{t(locale, 'teaching.courses')}</h2>
+      {shortCourses.length === 0 ? <p class="empty">{t(locale, 'teaching.empty')}</p> : (
+        <ul class="rows">
+          {shortCourses.map((c) => (
+            <li class="row">
+              <b>{c.title}</b>
+              <span class="meta">{t(locale, `teaching.kind.${c.kind}`)} · {localizeName(c.event, locale)} · {localizePlace(c.city, locale)}, {c.year}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+    <section>
+      <h2>{t(locale, 'teaching.committees')}</h2>
+      <p class="lead">{t(locale, 'teaching.committeesNote')}</p>
+      {years.length === 0 ? <p class="empty">{t(locale, 'teaching.empty')}</p> : years.map((y) => (
+        <>
+          <h3>{y}</h3>
+          <ul class="rows">
+            {committees.filter((c) => c.year === y).map((c) => (
+              <li class="row">
+                <b>{c.title}</b>
+                <span class="meta">{localizeName(c.course, locale)} · {localizeName(c.institution, locale)}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+    </section>
+  </div>
+</Base>
+<style>
+  .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+  .ccard { display: grid; gap: 6px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
+  .ccard:hover { border-color: var(--acc-research); transform: translateY(-2px); }
+  .cmeta { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  .ctitle { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; line-height: 1.15; }
+  .csum { color: var(--mute); font-size: 14.5px; }
+  .cfoot { margin-top: 6px; font-size: 13px; color: var(--acc-research); font-weight: 600; }
+</style>

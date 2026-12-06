@@ -20,4 +20,15 @@ const livro = defineCollection({
   }),
 });
 
-export const collections = { blog, livro };
+// Course lessons: src/content/cursos/<course-id>/NN-slug.md (Portuguese only).
+const aulas = defineCollection({
+  loader: glob({ base: './src/content/cursos', pattern: '**/*.{md,mdx}' }),
+  schema: z.object({
+    title: z.string(), lesson: z.number(), summary: z.string(),
+    goals: z.array(z.string()).default([]),
+    list: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, livro, aulas };

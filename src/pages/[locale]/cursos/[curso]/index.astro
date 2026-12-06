@@ -1,0 +1,115 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { LOCALES, t, localePath, type Locale } from '../../../../i18n';
+import '../../../../styles/page.css';
+import { courses } from '../../../../data';
+import { getLessons, listById, isoDate } from '../../../../lib/courses';
+import { formatDate } from '../../../../lib/date';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale: Locale) => courses.map((course) => ({ params: { locale, curso: course.id }, props: { locale, course } })));
+}
+const { locale, course } = Astro.props;
+const lessons = await getLessons(course.id);
+const fallback = locale !== 'pt';
+const term = course.current;
+---
+<Base title={`${course.title} · Jerfson Bruno`} description={course.summary} locale={locale}
+  canonicalPath={fallback ? localePath('pt', `cursos/${course.id}`) : undefined} noindex={fallback}>
+  <div class="wrap page course">
+    <p class="back"><a href={localePath(locale, 'cursos')}>{t(locale, 'courses.back')}</a></p>
+    {fallback && <p class="notice" role="note">{t(locale, 'common.onlyInPt')}</p>}
+    <div lang="pt">
+      <p class="eyebrow">{course.institution} · {course.program}{course.hours && ` · ${course.hours} ${t(locale, 'courses.hours')}`}</p>
+      <h1>{course.title}</h1>
+      <p class="lead">{course.summary}</p>
+
+      {term && (
+        <aside class="term" aria-label={t(locale, 'courses.term').replace('{term}', term.term)}>
+          <p class="term-title">{t(locale, 'courses.term').replace('{term}', term.term)}{term.example && <span class="ex">{t(locale, 'courses.example')}</span>}</p>
+          <dl>
+            {term.schedule && <><dt>{t(locale, 'courses.schedule')}</dt><dd>{term.schedule}</dd></>}
+            {term.room && <><dt>{t(locale, 'courses.room')}</dt><dd>{term.room}</dd></>}
+            {term.assessments && term.assessments.length > 0 && <>
+              <dt>{t(locale, 'courses.assessments')}</dt>
+              <dd><ul class="plain">{term.assessments.map((a) => <li><b>{a.name}</b> · <time datetime={a.date}>{formatDate(isoDate(a.date), locale)}</time></li>)}</ul></dd>
+            </>}
+            {term.notices && term.notices.length > 0 && <>
+              <dt>{t(locale, 'courses.notices')}</dt>
+              <dd><ul class="plain">{term.notices.map((n) => <li>{n}</li>)}</ul></dd>
+            </>}
+          </dl>
+        </aside>
+      )}
+
+      <section>
+        <h2>{t(locale, 'courses.lessons')}</h2>
+        <ol class="lessons">
+          {lessons.map((l) => {
+            const list = listById(course, l.data.list);
+            return (
+              <li>
+                <span class="num">{String(l.data.lesson).padStart(2, '0')}</span>
+                <div>
+                  <a class="ltitle" href={localePath(locale, `cursos/${course.id}/${l.slug}`)}>{l.data.title}</a>
+                  <p class="lsum">{l.data.summary}</p>
+                </div>
+                {list && <a class="ldl" href={list.file} download>{list.title.split('·')[0].trim()} · PDF</a>}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      {course.lists.length > 0 && (
+        <section>
+          <h2>{t(locale, 'courses.lists')}</h2>
+          <ul class="dl">
+            {course.lists.map((l) => <li><a href={l.file} download>{l.title}</a> <span class="pdf">PDF</span></li>)}
+          </ul>
+        </section>
+      )}
+
+      <section>
+        <h2>{t(locale, 'courses.syllabus')}</h2>
+        <ul>{course.syllabus.map((s) => <li>{s}</li>)}</ul>
+      </section>
+
+      <section>
+        <h2>{t(locale, 'courses.bibliography')}</h2>
+        <ul class="bib">{course.bibliography.map((b) => <li>{b}</li>)}</ul>
+      </section>
+    </div>
+  </div>
+</Base>
+<style>
+  .back a { color: var(--ink); text-underline-offset: 3px; font-size: 14.5px; }
+  .notice { border: 1px dashed var(--acc-research); border-radius: 10px; padding: 10px 14px; margin: 18px 0 0; }
+  .eyebrow { margin: 22px 0 0; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  .course h1 { margin-top: 6px; }
+  .term { margin: 26px 0 0; padding: 18px 22px; border: 1px solid var(--acc-research); border-radius: 14px; background: color-mix(in srgb, var(--acc-research) 7%, var(--bg2)); }
+  .term-title { margin: 0 0 10px; font-weight: 700; color: var(--acc-research); display: flex; gap: 10px; align-items: center; }
+  .ex { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; border: 1px dashed var(--mute); color: var(--mute); border-radius: 99px; padding: 0 8px; }
+  .term dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; font-size: 14.5px; }
+  .term dt { color: var(--mute); }
+  .term dd { margin: 0; }
+  .plain { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+  .lessons { list-style: none; padding: 0; margin: 14px 0 0; border-top: 1px solid var(--line); }
+  .lessons li { display: grid; grid-template-columns: 48px 1fr auto; gap: 4px 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .num { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; color: var(--acc-research); line-height: 1; }
+  .ltitle { font-weight: 600; font-size: 1.05rem; color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--line); }
+  .ltitle:hover { text-decoration-color: var(--acc-research); }
+  .lsum { margin: 2px 0 0; color: var(--mute); font-size: 14px; }
+  .ldl { font-size: 12.5px; color: var(--mute); border: 1px solid var(--line); border-radius: 8px; padding: 2px 10px; text-decoration: none; white-space: nowrap; }
+  .ldl:hover { border-color: var(--acc-research); color: var(--ink); }
+  .dl { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .dl a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+  .pdf { font-size: 11px; border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; color: var(--mute); margin-left: 6px; }
+  .bib li { margin-bottom: 4px; }
+  @media (max-width: 600px) {
+    .lessons li { grid-template-columns: 38px 1fr; }
+    .ldl { grid-column: 2; justify-self: start; margin-top: 4px; }
+    .term dl { grid-template-columns: 1fr; gap: 2px; }
+    .term dd { margin-bottom: 8px; }
+  }
+</style>

@@ -44,3 +44,14 @@ export interface OpenAlexInfo {
   publicationDate?: string;
   biblio?: { volume?: string; issue?: string; firstPage?: string; lastPage?: string };
 }
+
+export interface CourseList { id: string; title: string; file: string }
+export interface CourseTerm {
+  term: string; example?: boolean; schedule?: string; room?: string;
+  assessments?: { name: string; date: string }[]; notices?: string[];
+}
+export interface Course {
+  id: string; title: string; institution: string; program: string; hours?: number;
+  summary: string; syllabus: string[]; bibliography: string[];
+  lists: CourseList[]; current?: CourseTerm; draft?: boolean;
+}

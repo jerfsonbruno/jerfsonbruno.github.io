@@ -1,0 +1,35 @@
+# Disciplinas. Cada uma tem uma pasta de aulas em src/content/cursos/<id>/
+# e os PDFs das listas em public/cursos/<id>/. Fontes LaTeX das listas: materiais/<id>/.
+- id: calculo-1
+  title: Cálculo 1
+  institution: Universidade de Pernambuco (UPE), Campus Caruaru
+  program: Bacharelado em Sistemas de Informação
+  hours: 60
+  summary: >-
+    Funções de uma variável real, limites, continuidade e derivadas, com
+    aplicações. O objetivo é entender as ideias, e não só as regras de cálculo.
+  syllabus:
+    - Funções reais de uma variável e seus gráficos
+    - Limites e continuidade
+    - Derivada e regras de derivação
+    - Aplicações da derivada (taxas de variação, máximos e mínimos)
+    - Introdução à integral
+  bibliography:
+    - STEWART, J. Cálculo, volume 1. Cengage Learning.
+    - GUIDORIZZI, H. L. Um Curso de Cálculo, volume 1. LTC.
+    - THOMAS, G. B. Cálculo, volume 1. Pearson.
+  lists:
+    - id: lista-1
+      title: Lista 1 · Funções e limites
+      file: /cursos/calculo-1/lista-1.pdf
+  current:
+    term: '2026.2'
+    example: true
+    schedule: Terças e quintas, 8h às 10h
+    room: Sala a definir
+    assessments:
+      - { name: 1ª avaliação, date: '2026-10-06' }
+      - { name: 2ª avaliação, date: '2026-11-17' }
+      - { name: Final, date: '2026-12-08' }
+    notices:
+      - Exemplo de aviso para a turma, como uma mudança de sala ou o conteúdo da próxima prova.

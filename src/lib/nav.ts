@@ -5,7 +5,7 @@ export const NAV_KEYS = ['research', 'publications', 'teaching', 'blog', 'book',
 const SLUGS: Record<(typeof NAV_KEYS)[number], string> = {
   research: 'pesquisa',
   publications: 'publicacoes',
-  teaching: 'ensino',
+  teaching: 'cursos',
   blog: 'blog',
   book: 'livro',
   about: 'sobre',

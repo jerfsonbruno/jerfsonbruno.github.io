@@ -3,7 +3,7 @@
     "home": "Inicio",
     "research": "Investigación",
     "publications": "Publicaciones",
-    "teaching": "Docencia",
+    "teaching": "Cursos",
     "blog": "Blog",
     "book": "Libro",
     "about": "Acerca de"
@@ -151,8 +151,8 @@
     }
   },
   "teaching": {
-    "title": "Docencia",
-    "lead": "Cursos, charlas y tribunales.",
+    "title": "Cursos",
+    "lead": "Asignaturas que imparto, con todas las clases y listas de ejercicios, además de cursos cortos y tribunales.",
     "courses": "Cursos y charlas",
     "kind": {
       "course": "Curso",
@@ -204,5 +204,30 @@
   "rss": {
     "description": "Blog de Jerfson Bruno: estadística, ciencia de datos e investigación.",
     "title": "Feed RSS"
+  },
+  "courses": {
+    "disciplines": "Asignaturas",
+    "lessons": "Clases",
+    "lesson": "Clase",
+    "lists": "Listas de ejercicios",
+    "syllabus": "Programa",
+    "bibliography": "Bibliografía",
+    "hours": "h",
+    "back": "← Cursos",
+    "backCourse": "← Volver a {course}",
+    "term": "Grupo {term}",
+    "example": "ejemplo",
+    "schedule": "Horario",
+    "room": "Aula",
+    "assessments": "Evaluaciones",
+    "notices": "Avisos",
+    "goals": "En esta clase",
+    "practice": "Para practicar",
+    "download": "Descargar PDF",
+    "prev": "← Clase anterior",
+    "next": "Siguiente clase →",
+    "lessonCount": "{n} clases",
+    "empty": "Aún no hay asignaturas.",
+    "open": "Ver asignatura →"
   }
 }

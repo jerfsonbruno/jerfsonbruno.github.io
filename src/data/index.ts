@@ -27,3 +27,6 @@ import type { Journal } from './types';
 export const journals: Journal[] = journalsRaw as Journal[];
 export const groups: Group[] = (groupsRaw ?? []) as Group[];
 export const openalex: Record<string, OpenAlexInfo> = openalexRaw as Record<string, OpenAlexInfo>;
+import coursesRaw from './courses.yaml';
+import type { Course } from './types';
+export const courses: Course[] = ((coursesRaw ?? []) as Course[]).filter((c) => !c.draft);

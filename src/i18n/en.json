@@ -3,7 +3,7 @@
     "home": "Home",
     "research": "Research",
     "publications": "Publications",
-    "teaching": "Teaching",
+    "teaching": "Courses",
     "blog": "Blog",
     "book": "Book",
     "about": "About"
@@ -151,8 +151,8 @@
     }
   },
   "teaching": {
-    "title": "Teaching",
-    "lead": "Courses, talks and thesis committees.",
+    "title": "Courses",
+    "lead": "Courses I teach, with every lesson and problem set, plus short courses and thesis committees.",
     "courses": "Courses and talks",
     "kind": {
       "course": "Course",
@@ -204,5 +204,30 @@
   "rss": {
     "description": "Jerfson Bruno's blog: statistics, data science and research.",
     "title": "RSS feed"
+  },
+  "courses": {
+    "disciplines": "Courses",
+    "lessons": "Lessons",
+    "lesson": "Lesson",
+    "lists": "Problem sets",
+    "syllabus": "Syllabus",
+    "bibliography": "Bibliography",
+    "hours": "h",
+    "back": "← Courses",
+    "backCourse": "← Back to {course}",
+    "term": "Class {term}",
+    "example": "example",
+    "schedule": "Schedule",
+    "room": "Room",
+    "assessments": "Exams",
+    "notices": "Notices",
+    "goals": "In this lesson",
+    "practice": "Practice",
+    "download": "Download PDF",
+    "prev": "← Previous lesson",
+    "next": "Next lesson →",
+    "lessonCount": "{n} lessons",
+    "empty": "No courses yet.",
+    "open": "Open course →"
   }
 }

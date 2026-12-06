@@ -3,7 +3,7 @@
     "home": "Início",
     "research": "Pesquisa",
     "publications": "Publicações",
-    "teaching": "Ensino",
+    "teaching": "Cursos",
     "blog": "Blog",
     "book": "Livro",
     "about": "Sobre"
@@ -151,8 +151,8 @@
     }
   },
   "teaching": {
-    "title": "Ensino",
-    "lead": "Cursos, palestras e bancas.",
+    "title": "Cursos",
+    "lead": "Disciplinas que leciono, com todas as aulas e listas de exercícios, além de minicursos e bancas.",
     "courses": "Cursos e palestras",
     "kind": {
       "course": "Curso",
@@ -204,5 +204,30 @@
   "rss": {
     "description": "Blog de Jerfson Bruno: estatística, ciência de dados e pesquisa.",
     "title": "Feed RSS"
+  },
+  "courses": {
+    "disciplines": "Disciplinas",
+    "lessons": "Aulas",
+    "lesson": "Aula",
+    "lists": "Listas de exercícios",
+    "syllabus": "Ementa",
+    "bibliography": "Bibliografia",
+    "hours": "h",
+    "back": "← Cursos",
+    "backCourse": "← Voltar para {course}",
+    "term": "Turma {term}",
+    "example": "exemplo",
+    "schedule": "Horário",
+    "room": "Sala",
+    "assessments": "Avaliações",
+    "notices": "Avisos",
+    "goals": "Nesta aula",
+    "practice": "Para praticar",
+    "download": "Baixar PDF",
+    "prev": "← Aula anterior",
+    "next": "Próxima aula →",
+    "lessonCount": "{n} aulas",
+    "empty": "Nenhuma disciplina cadastrada.",
+    "open": "Ver disciplina →"
   }
 }

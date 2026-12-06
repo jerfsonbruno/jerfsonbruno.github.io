@@ -1,0 +1,84 @@
+---
+import { render } from 'astro:content';
+import Post from '../../../../layouts/Post.astro';
+import { LOCALES, t, localePath, type Locale } from '../../../../i18n';
+import { courses } from '../../../../data';
+import { getLessons, listById } from '../../../../lib/courses';
+import { readingMinutes } from '../../../../lib/posts';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const course of courses) {
+    const lessons = await getLessons(course.id);
+    for (const locale of LOCALES as Locale[]) {
+      lessons.forEach((lesson, i) => {
+        const nav = (l?: (typeof lessons)[number]) => l && { href: localePath(locale, `cursos/${course.id}/${l.slug}`), title: l.data.title, n: l.data.lesson };
+        out.push({
+          params: { locale, curso: course.id, aula: lesson.slug },
+          props: { locale, course, lesson, prev: nav(lessons[i - 1]) ?? null, next: nav(lessons[i + 1]) ?? null },
+        });
+      });
+    }
+  }
+  return out;
+}
+const { locale, course, lesson, prev, next } = Astro.props;
+const { Content } = await render(lesson);
+const list = listById(course, lesson.data.list);
+const courseHref = localePath(locale, `cursos/${course.id}`);
+---
+<Post title={lesson.data.title} summary={lesson.data.summary} locale={locale} minutes={readingMinutes(lesson.body ?? '')}
+  fallback={locale !== 'pt'} canonicalPath={localePath('pt', `cursos/${course.id}/${lesson.slug}`)}
+  backHref={courseHref} backLabel={t(locale, 'courses.backCourse').replace('{course}', course.title)}
+  kicker={`${course.title} · ${t(locale, 'courses.lesson')} ${lesson.data.lesson}`}>
+  <div lang="pt">
+    {lesson.data.goals.length > 0 && (
+      <aside class="goals">
+        <p class="box-title">{t(locale, 'courses.goals')}</p>
+        <ul>{lesson.data.goals.map((g) => <li>{g}</li>)}</ul>
+      </aside>
+    )}
+    <Content />
+    {list && (
+      <aside class="practice">
+        <div>
+          <p class="box-title">{t(locale, 'courses.practice')}</p>
+          <p class="list-name">{list.title}</p>
+        </div>
+        <a class="dlbtn" href={list.file} download>{t(locale, 'courses.download')}</a>
+      </aside>
+    )}
+  </div>
+  <nav class="pn" aria-label={t(locale, 'courses.lessons')}>
+    {prev ? <a href={prev.href} rel="prev">{t(locale, 'courses.prev')}<b>{prev.n}. {prev.title}</b></a> : <span></span>}
+    {next ? <a href={next.href} rel="next" class="nx">{t(locale, 'courses.next')}<b>{next.n}. {next.title}</b></a> : <span></span>}
+  </nav>
+</Post>
+<style>
+  .goals, .practice { border: 1px solid var(--line); border-radius: 12px; background: var(--bg2); padding: 14px 18px; margin: 0 0 28px; }
+  .goals ul { margin: 6px 0 0; padding-left: 20px; }
+  .box-title { margin: 0; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--acc-research); }
+  .practice { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 40px 0 0; border-color: var(--acc-research); }
+  .list-name { margin: 4px 0 0; font-weight: 600; }
+  .dlbtn { background: var(--acc-research); color: var(--on-accent); font-weight: 700; padding: 10px 18px; border-radius: 10px; text-decoration: none; }
+  .dlbtn:hover { filter: brightness(1.08); }
+  .pn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .pn a { display: grid; gap: 2px; color: var(--ink); text-underline-offset: 3px; max-width: 100%; }
+  .pn .nx { text-align: right; margin-left: auto; }
+  .pn b { font-weight: 600; }
+  /* Lesson content (Markdown) */
+  :global(.prose details) { margin: 12px 0 20px; border-left: 3px solid var(--acc-research); padding: 4px 0 4px 16px; }
+  :global(.prose details > summary) { cursor: pointer; color: var(--acc-research); font-weight: 600; font-size: 15px; }
+  :global(.prose details[open] > summary) { margin-bottom: 6px; }
+  :global(.prose blockquote) { margin: 24px 0; padding: 12px 18px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--line); }
+  :global(.prose blockquote p) { margin: 0; }
+  :global(.prose .plot) { margin: 24px 0; }
+  :global(.prose .plot svg) { width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; }
+  :global(.prose .plot .ax) { stroke: var(--mute); stroke-width: 1; opacity: .6; }
+  :global(.prose .plot .c1) { fill: none; stroke: var(--acc-research); stroke-width: 2.5; }
+  :global(.prose .plot .c2) { fill: none; stroke: var(--acc-blog); stroke-width: 2.5; }
+  :global(.prose .plot text) { font: 600 13px var(--font-sans); }
+  :global(.prose .plot .l1) { fill: var(--acc-research); }
+  :global(.prose .plot .l2) { fill: var(--acc-blog); }
+  :global(.prose figcaption) { text-align: center; color: var(--mute); font-size: 13.5px; margin-top: 8px; }
+</style>
