@@ -32,3 +32,6 @@ export const openalex: Record<string, OpenAlexInfo> = openalexRaw as Record<stri
 import coursesRaw from './courses.yaml';
 import type { Course } from './types';
 export const courses: Course[] = ((coursesRaw ?? []) as Course[]).filter((c) => !c.draft);
+import trainingRaw from './training.yaml';
+import type { Training } from './types';
+export const training: Training[] = (trainingRaw ?? []) as Training[];

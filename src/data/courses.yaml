@@ -6,6 +6,7 @@
   program: Bacharelado em Sistemas de Informação · MATM0029
   hours: 60
   cover: /cursos/introducao-ao-calculo/capa.svg
+  provisional: true
   summary: >-
     Funções de uma variável real, limites, continuidade e derivadas, com
     aplicações. O objetivo é entender as ideias, e não só as regras de cálculo.
@@ -34,3 +35,70 @@
       - { name: Final, date: '2026-12-08' }
     notices:
       - Exemplo de aviso para a turma, como uma mudança de sala ou o conteúdo da próxima prova.
+
+- id: probabilidade-e-estatistica
+  title: Probabilidade e Estatística
+  institution: Universidade de Pernambuco (UPE), Campus Caruaru
+  program: Bacharelado em Sistemas de Informação · MATM0034
+  hours: 60
+  provisional: true
+  summary: >-
+    Como descrever dados, medir incerteza com probabilidade e tirar
+    conclusões de amostras, com exemplos da área de computação.
+  syllabus:
+    - Estatística descritiva, tabelas e gráficos
+    - Probabilidade, probabilidade condicional e teorema de Bayes
+    - Variáveis aleatórias discretas e contínuas
+    - Distribuições binomial, Poisson e normal
+    - Amostragem e distribuições amostrais
+    - Estimação pontual e intervalos de confiança
+    - Testes de hipóteses
+    - Correlação e regressão linear simples
+  bibliography:
+    - BUSSAB, W. O.; MORETTIN, P. A. Estatística Básica. Saraiva.
+    - MONTGOMERY, D. C.; RUNGER, G. C. Estatística Aplicada e Probabilidade para Engenheiros. LTC.
+    - MAGALHÃES, M. N.; LIMA, A. C. P. Noções de Probabilidade e Estatística. Edusp.
+  lists: []
+- id: geometria-analitica
+  title: Geometria Analítica
+  institution: Universidade de Pernambuco (UPE), Campus Caruaru
+  program: Bacharelado em Sistemas de Informação · MATM0031
+  hours: 60
+  provisional: true
+  summary: >-
+    Vetores, retas, planos e cônicas: a linguagem que está por trás da
+    computação gráfica, da otimização e do aprendizado de máquina.
+  syllabus:
+    - Vetores no plano e no espaço
+    - Produto escalar, produto vetorial e produto misto
+    - Retas e planos
+    - Posições relativas, ângulos e distâncias
+    - Cônicas
+    - Noções de quádricas
+  bibliography:
+    - STEINBRUCH, A.; WINTERLE, P. Geometria Analítica. Pearson.
+    - BOULOS, P.; CAMARGO, I. Geometria Analítica: um tratamento vetorial. Pearson.
+    - WINTERLE, P. Vetores e Geometria Analítica. Pearson.
+  lists: []
+- id: estatistica-administracao
+  title: Estatística
+  institution: Universidade de Pernambuco (UPE), Campus Caruaru
+  program: Bacharelado em Administração · ADMT0179
+  hours: 60
+  provisional: true
+  summary: >-
+    Estatística para decidir com dados: resumir informação, entender
+    a incerteza e testar hipóteses em problemas de gestão.
+  syllabus:
+    - Estatística descritiva, tabelas e gráficos
+    - Medidas de posição e de dispersão
+    - Noções de probabilidade
+    - Distribuições binomial e normal
+    - Amostragem e estimação
+    - Testes de hipóteses
+    - Correlação e regressão linear simples
+  bibliography:
+    - BUSSAB, W. O.; MORETTIN, P. A. Estatística Básica. Saraiva.
+    - ANDERSON, D. R.; SWEENEY, D. J.; WILLIAMS, T. A. Estatística Aplicada à Administração e Economia. Cengage Learning.
+    - LEVINE, D. M. et al. Estatística: Teoria e Aplicações usando Microsoft Excel. LTC.
+  lists: []

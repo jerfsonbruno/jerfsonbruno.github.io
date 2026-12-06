@@ -29,6 +29,10 @@ names:
     {pt: Bacharelado em Sistemas de Informação, en: B.Sc. in Information Systems, es: Licenciatura en Sistemas de Información}
   B.Sc. in Business Administration:
     {pt: Bacharelado em Administração, en: B.Sc. in Business Administration, es: Licenciatura en Administración}
+  B.Sc. in Computer Engineering:
+    {pt: Bacharelado em Engenharia da Computação, en: B.Sc. in Computer Engineering, es: Ingeniería en Computación}
+  Ph.D. in Statistics (qualifying exam):
+    {pt: Doutorado em Estatística (qualificação), en: Ph.D. in Statistics (qualifying exam), es: Doctorado en Estadística (examen de calificación)}
   B.Sc. in Statistics:
     {pt: Bacharelado em Estatística, en: B.Sc. in Statistics, es: Licenciatura en Estadística}
   Mathematics Teaching Degree:

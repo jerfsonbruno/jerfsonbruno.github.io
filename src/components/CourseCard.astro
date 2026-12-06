@@ -11,7 +11,7 @@ const lists = course.lists.length;
   <span class="cmeta">{course.program}</span>
   <b class="ctitle">{course.title}</b>
   <span class="csum">{course.summary}</span>
-  <span class="cfoot">{t(locale, 'courses.lessonCount').replace('{n}', String(lessons))}{lists > 0 && ` · ${lists} ${t(locale, 'courses.lists').toLowerCase()}`}</span>
+  <span class="cfoot">{lessons > 0 ? t(locale, 'courses.lessonCount').replace('{n}', String(lessons)) : t(locale, 'courses.soon')}{lists > 0 && ` · ${lists} ${t(locale, 'courses.lists').toLowerCase()}`}</span>
 </a>
 <style>
   .ccover { aspect-ratio: 16 / 10; margin: -20px -20px 8px; overflow: hidden; border-bottom: 1px solid var(--line); }

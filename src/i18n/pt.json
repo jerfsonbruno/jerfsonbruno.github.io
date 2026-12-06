@@ -169,8 +169,8 @@
       "course": "Curso",
       "keynote": "Palestra convidada"
     },
-    "committees": "Bancas de TCC",
-    "committeesNote": "Participação como membro de banca de trabalho de conclusão de curso.",
+    "committees": "Bancas examinadoras",
+    "committeesNote": "Participação como membro de bancas de trabalho de conclusão de curso e de qualificação de doutorado.",
     "positions": "Cargos acadêmicos",
     "empty": "Nada cadastrado.",
     "taught": "Disciplinas ministradas",
@@ -187,7 +187,7 @@
     "positions": "Cargos acadêmicos",
     "awards": "Prêmios e honrarias",
     "experience": "Experiência profissional",
-    "service": "Atividades editoriais e de revisão",
+    "service": "Atividades acadêmicas e de revisão",
     "skills": "Linguagens e habilidades",
     "skillsProg": "Programação",
     "skillsWeb": "Web e versionamento",
@@ -196,7 +196,8 @@
     "spoken": "Português (nativo); inglês (leitura, fala e compreensão razoáveis; escrita básica); espanhol (compreensão razoável; leitura, fala e escrita básicas).",
     "contact": "Contato",
     "email": "E-mail",
-    "links": "Perfis"
+    "links": "Perfis",
+    "training": "Formação complementar"
   },
   "book": {
     "title": "Livro",
@@ -242,7 +243,10 @@
     "next": "Próxima aula →",
     "lessonCount": "{n} aulas",
     "empty": "Nenhuma disciplina cadastrada.",
-    "open": "Ver disciplina →"
+    "open": "Ver disciplina →",
+    "soon": "Aulas em preparação",
+    "noLessons": "As aulas serão publicadas aqui ao longo do semestre.",
+    "provisional": "Ementa e bibliografia provisórias. A versão oficial é a do plano de ensino da disciplina."
   },
   "contact": {
     "title": "Contato",

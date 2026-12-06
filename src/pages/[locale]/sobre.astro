@@ -9,7 +9,7 @@ export function getStaticPaths() {
   return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
 }
 const { locale } = Astro.props as { locale: Locale };
-import { education, positions, awards, work, service } from '../../data';
+import { education, positions, awards, work, service, training } from '../../data';
 import { SITE } from '../../lib/site';
 const links = [['GitHub', SITE.github], ['LinkedIn', SITE.linkedin], ['ORCID', SITE.orcid], ['Lattes', SITE.lattes]].filter(([, u]) => u);
 ---
@@ -28,6 +28,17 @@ const links = [['GitHub', SITE.github], ['LinkedIn', SITE.linkedin], ['ORCID', S
             <span class="meta">{localizePlace(e.place, locale)} · {formatPeriod(e.period, locale)}</span>
             {e.thesis && <p>{t(locale, 'about.thesis')}: {e.thesis[locale]}</p>}
             {e.note && <p>{e.note[locale]}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section>
+      <h2>{t(locale, 'about.training')}</h2>
+      <ul class="rows">
+        {training.map((c) => (
+          <li class="row">
+            <b lang="pt">{c.title}</b>
+            <span class="meta"><span lang="pt">{c.event}</span> · {c.year}{c.hours && ` · ${c.hours} h`}</span>
           </li>
         ))}
       </ul>

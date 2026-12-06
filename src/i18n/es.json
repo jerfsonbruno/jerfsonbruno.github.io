@@ -169,8 +169,8 @@
       "course": "Curso",
       "keynote": "Charla invitada"
     },
-    "committees": "Tribunales de tesis de grado",
-    "committeesNote": "Participación como miembro de tribunal de trabajos de fin de grado.",
+    "committees": "Tribunales examinadores",
+    "committeesNote": "Participación como miembro de tribunales de trabajos de fin de grado y de calificación doctoral.",
     "positions": "Cargos académicos",
     "empty": "Nada registrado aún.",
     "taught": "Asignaturas impartidas",
@@ -187,7 +187,7 @@
     "positions": "Cargos académicos",
     "awards": "Premios y distinciones",
     "experience": "Experiencia profesional",
-    "service": "Actividades editoriales y de revisión",
+    "service": "Actividades académicas y de revisión",
     "skills": "Idiomas y habilidades",
     "skillsProg": "Programación",
     "skillsWeb": "Web y versionado",
@@ -196,7 +196,8 @@
     "spoken": "Portugués (nativo); inglés (lectura, habla y comprensión razonables; escritura básica); español (comprensión razonable; lectura, habla y escritura básicas).",
     "contact": "Contacto",
     "email": "Correo electrónico",
-    "links": "Perfiles"
+    "links": "Perfiles",
+    "training": "Formación complementaria"
   },
   "book": {
     "title": "Libro",
@@ -242,7 +243,10 @@
     "next": "Siguiente clase →",
     "lessonCount": "{n} clases",
     "empty": "Aún no hay asignaturas.",
-    "open": "Ver asignatura →"
+    "open": "Ver asignatura →",
+    "soon": "Clases en preparación",
+    "noLessons": "Las clases se publicarán aquí a lo largo del semestre.",
+    "provisional": "Programa y bibliografía provisionales. La versión oficial es el plan de enseñanza de la asignatura."
   },
   "contact": {
     "title": "Contacto",

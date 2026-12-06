@@ -169,8 +169,8 @@
       "course": "Course",
       "keynote": "Invited talk"
     },
-    "committees": "Undergraduate thesis committees",
-    "committeesNote": "Served as committee member for undergraduate theses.",
+    "committees": "Examination committees",
+    "committeesNote": "Served on committees for undergraduate theses and a doctoral qualifying exam.",
     "positions": "Academic positions",
     "empty": "Nothing listed yet.",
     "taught": "Courses taught",
@@ -187,7 +187,7 @@
     "positions": "Academic positions",
     "awards": "Awards and honors",
     "experience": "Professional experience",
-    "service": "Editorial and reviewing activities",
+    "service": "Academic service and peer review",
     "skills": "Languages and skills",
     "skillsProg": "Programming",
     "skillsWeb": "Web and versioning",
@@ -196,7 +196,8 @@
     "spoken": "Portuguese (native); English (fair reading, speaking and comprehension; basic writing); Spanish (fair comprehension; basic reading, speaking and writing).",
     "contact": "Contact",
     "email": "E-mail",
-    "links": "Profiles"
+    "links": "Profiles",
+    "training": "Complementary training"
   },
   "book": {
     "title": "Book",
@@ -242,7 +243,10 @@
     "next": "Next lesson →",
     "lessonCount": "{n} lessons",
     "empty": "No courses yet.",
-    "open": "Open course →"
+    "open": "Open course →",
+    "soon": "Lessons in preparation",
+    "noLessons": "Lessons will be published here during the term.",
+    "provisional": "Provisional syllabus and bibliography. The official version is the course teaching plan."
   },
   "contact": {
     "title": "Contact",

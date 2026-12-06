@@ -8,9 +8,13 @@ talks:
   - {title: Detection of Influential Observations in Geostatistics, event: 67th RBras and 20th SEAGRO, city: Londrina, year: 2023, kind: poster}
   - {title: New Clustering Methods for Planar Shapes, event: 41st Brazilian Congress on Applied and Computational Mathematics (CNMAC), city: Campinas/SP (online), year: 2022, kind: oral}
   - {title: An Introduction to Statistical Shape Analysis and Unsupervised Classification in the Non-Euclidean Context, event: 7th National Congress of Research and Teaching in Sciences (CONAPESC), city: Campina Grande (online), year: 2022, kind: oral}
+  - {title: 'Relato de experiência: curso de nivelamento em trigonometria', event: 17th Paraíba Forum of PET Groups, city: Campina Grande, year: 2019, kind: oral}
   - {title: 'PageRank: The Probabilistic Methods Behind Google Search', event: 2nd Paraíba Statistics Meeting (EPBEST), city: João Pessoa, year: 2018, kind: poster}
   - {title: Abraham de Moivre and his Work on the Normal Distribution, event: 3rd Meeting on Education, Science and Technology (ENECT), city: Campina Grande, year: 2018, kind: poster}
+  - {title: Introduction to the R Software, event: Federal University of Campina Grande (three-day extension course with PET Mathematics and Statistics), city: Campina Grande, year: 2018, kind: course}
 committees:
+  - {course: Ph.D. in Statistics (qualifying exam), institution: Federal University of Pernambuco (UFPE), year: 2026, title: Variable Selection using Machine Learning Algorithms for Semiparametric Models}
+  - {course: B.Sc. in Information Systems, institution: University of Pernambuco (UPE), year: 2026, title: Mapas Corporais e Gráficos de Coordenadas Paralelas como Suporte à Análise Longitudinal de Avaliações de Sensibilidade Tátil de Casos de Hanseníase}
   - {course: B.Sc. in Information Systems, institution: University of Pernambuco (UPE), year: 2026, title: 'Avaliação da qualidade do código-fonte gerado por loop engineering usando harnesses distintos: uma pesquisa experimental'}
   - {course: B.Sc. in Information Systems, institution: University of Pernambuco (UPE), year: 2026, title: 'Implantação de infraestrutura de servidores para inferência de IA, processamento de Machine Learning e hospedagem de aplicações em um laboratório multiusuário: uma pesquisa-ação'}
   - {course: Mathematics Teaching Degree, institution: University of Pernambuco (UPE), year: 2026, title: 'Matemática Financeira aplicada aos sistemas de amortização SAC e PRICE: uma análise comparativa'}
@@ -18,6 +22,9 @@ committees:
   - {course: Data Science, institution: Virtual University of the State of São Paulo (UNIVESP), year: 2025, title: Otimização de vendas e do atendimento ao cliente utilizando a análise preditiva em um pet shop}
   - {course: Data Science, institution: Virtual University of the State of São Paulo (UNIVESP), year: 2025, title: 'Análise de Dados Educacionais em Instituições de Ensino Superior: Um sistema para monitoramento de dados'}
   - {course: Data Science, institution: Virtual University of the State of São Paulo (UNIVESP), year: 2025, title: 'Ciência de Dados Aplicada à Segurança Pública: Modelagem Preditiva de Ocorrências Criminais a partir de dados da Secretaria de Segurança Pública do Estado de São Paulo'}
+  - {course: B.Sc. in Computer Engineering, institution: Virtual University of the State of São Paulo (UNIVESP), year: 2025, title: 'A Inteligência Artificial no Apoio ao Diagnóstico Clínico do Transtorno do Espectro Autista: Desenvolvimento de um Agente Inteligente'}
+  - {course: B.Sc. in Computer Engineering, institution: Virtual University of the State of São Paulo (UNIVESP), year: 2025, title: 'Aplicação do Micro SaaS no Mercado de Anúncio e Venda de Automóveis: Desafios, Benefícios e Tendências'}
+  - {course: B.Sc. in Computer Engineering, institution: Virtual University of the State of São Paulo (UNIVESP), year: 2025, title: Sistema Web para Otimização da Produtividade Diária da Polícia Militar do Estado de São Paulo}
   - {course: Mathematics Teaching Degree, institution: Federal University of Campina Grande (UFCG), year: 2024, title: 'Descrição da Relação Bolsa Família x Habitação com Base na Pesquisa Nacional por Amostra de Domicílios Contínua – 1ª Visita do Ano de 2022'}
 # Courses taught, newest term first. Course names stay in Portuguese (they are official names).
 taught:
@@ -55,7 +62,7 @@ positions:
     place: Caruaru, Brazil
     period: Aug/2026–present
     role: {pt: 'Professor efetivo', en: 'Tenured Professor', es: 'Profesor titular'}
-    note: {pt: 'Departamento de Sistemas de Informação. 40 horas semanais. Em 2026.2: Probabilidade e Estatística, Geometria Analítica e Introdução ao Cálculo (Sistemas de Informação) e Estatística (Administração).', en: 'Department of Information Systems. 40 hours per week. In 2026.2: Probability and Statistics, Analytic Geometry and Introduction to Calculus (Information Systems) and Statistics (Business Administration).', es: 'Departamento de Sistemas de Información. 40 horas semanales. En 2026.2: Probabilidad y Estadística, Geometría Analítica e Introducción al Cálculo (Sistemas de Información) y Estadística (Administración).'}
+    note: {pt: 'Departamento de Sistemas de Informação. 40 horas semanais, dedicação exclusiva. Em 2026.2: Probabilidade e Estatística, Geometria Analítica e Introdução ao Cálculo (Sistemas de Informação) e Estatística (Administração).', en: 'Department of Information Systems. 40 hours per week, exclusive dedication. In 2026.2: Probability and Statistics, Analytic Geometry and Introduction to Calculus (Information Systems) and Statistics (Business Administration).', es: 'Departamento de Sistemas de Información. 40 horas semanales, dedicación exclusiva. En 2026.2: Probabilidad y Estadística, Geometría Analítica e Introducción al Cálculo (Sistemas de Información) y Estadística (Administración).'}
   - institution: Federal University of Campina Grande (UFCG)
     place: Campina Grande, Brazil
     period: May/2026–Aug/2026

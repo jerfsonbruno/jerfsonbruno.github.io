@@ -44,7 +44,8 @@ const term = course.current;
 
       <section>
         <h2>{t(locale, 'courses.lessons')}</h2>
-        <ol class="lessons">
+        {lessons.length === 0 && <p class="empty">{t(locale, 'courses.noLessons')}</p>}
+        {lessons.length > 0 && <ol class="lessons">
           {lessons.map((l) => {
             const list = listById(course, l.data.list);
             return (
@@ -58,7 +59,7 @@ const term = course.current;
               </li>
             );
           })}
-        </ol>
+        </ol>}
       </section>
 
       {course.lists.length > 0 && (
@@ -72,6 +73,7 @@ const term = course.current;
 
       <section>
         <h2>{t(locale, 'courses.syllabus')}</h2>
+        {course.provisional && <p class="prov">{t(locale, 'courses.provisional')}</p>}
         <ul>{course.syllabus.map((s) => <li>{s}</li>)}</ul>
       </section>
 
@@ -105,6 +107,7 @@ const term = course.current;
   .dl { list-style: none; padding: 0; display: grid; gap: 8px; }
   .dl a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
   .pdf { font-size: 11px; border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; color: var(--mute); margin-left: 6px; }
+  .prov { color: var(--mute); font-size: 14px; font-style: italic; margin: 0 0 8px; }
   .bib li { margin-bottom: 4px; }
   @media (max-width: 600px) {
     .lessons li { grid-template-columns: 38px 1fr; }

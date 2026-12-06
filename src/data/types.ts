@@ -61,6 +61,10 @@ export interface Course {
   id: string; title: string; institution: string; program: string; hours?: number;
   summary: string; syllabus: string[]; bibliography: string[];
   lists: CourseList[]; current?: CourseTerm; draft?: boolean;
+  /** Syllabus and bibliography not yet checked against the official teaching plan. */
+  provisional?: boolean;
   /** Card image (e.g. /cursos/<id>/capa.svg); a generated cover is used when absent. */
   cover?: string;
 }
+
+export interface Training { title: string; event: string; year: number; hours?: number }
