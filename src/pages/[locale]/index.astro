@@ -32,16 +32,6 @@ const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], li
   <div class="wrap">
     <Hero locale={locale} />
 
-    {courseCards.length > 0 && <section id="cursos" class="rv">
-      <div class="head">
-        <h2>{t(locale, 'home.courses.title')}</h2>
-        <a class="all" href={localePath(locale, 'cursos')}>{t(locale, 'home.courses.all')}</a>
-      </div>
-      <div class="grid cgrid">
-        {courseCards.map(({ course, lessons }) => <CourseCard course={course} lessons={lessons} locale={locale} />)}
-      </div>
-    </section>}
-
     <section id="publicacoes" class="rv">
       <div class="head">
         <h2>{t(locale, 'pub.selectedTitle')}</h2>
@@ -67,6 +57,16 @@ const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], li
         </div>
       )}
     </section>
+
+    {courseCards.length > 0 && <section id="cursos" class="rv">
+      <div class="head">
+        <h2>{t(locale, 'home.courses.title')}</h2>
+        <a class="all" href={localePath(locale, 'cursos')}>{t(locale, 'home.courses.all')}</a>
+      </div>
+      <div class="grid cgrid">
+        {courseCards.map(({ course, lessons }) => <CourseCard course={course} lessons={lessons} locale={locale} />)}
+      </div>
+    </section>}
 
     {showBook && <section id="livro" class="rv">
       <div class="book">
