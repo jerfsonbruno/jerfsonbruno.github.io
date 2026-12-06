@@ -1,11 +1,11 @@
 # Disciplinas. Cada uma tem uma pasta de aulas em src/content/cursos/<id>/
 # e os PDFs das listas em public/cursos/<id>/. Fontes LaTeX das listas: materiais/<id>/.
-- id: calculo-1
-  title: Cálculo 1
+- id: introducao-ao-calculo
+  title: Introdução ao Cálculo
   institution: Universidade de Pernambuco (UPE), Campus Caruaru
-  program: Bacharelado em Sistemas de Informação
+  program: Bacharelado em Sistemas de Informação · MATM0029
   hours: 60
-  cover: /cursos/calculo-1/capa.svg
+  cover: /cursos/introducao-ao-calculo/capa.svg
   summary: >-
     Funções de uma variável real, limites, continuidade e derivadas, com
     aplicações. O objetivo é entender as ideias, e não só as regras de cálculo.
@@ -22,7 +22,7 @@
   lists:
     - id: lista-1
       title: Lista 1 · Funções e limites
-      file: /cursos/calculo-1/lista-1.pdf
+      file: /cursos/introducao-ao-calculo/lista-1.pdf
   current:
     term: '2026.2'
     example: true

@@ -19,6 +19,37 @@ committees:
   - {course: Data Science, institution: Virtual University of the State of São Paulo (UNIVESP), year: 2025, title: 'Análise de Dados Educacionais em Instituições de Ensino Superior: Um sistema para monitoramento de dados'}
   - {course: Data Science, institution: Virtual University of the State of São Paulo (UNIVESP), year: 2025, title: 'Ciência de Dados Aplicada à Segurança Pública: Modelagem Preditiva de Ocorrências Criminais a partir de dados da Secretaria de Segurança Pública do Estado de São Paulo'}
   - {course: Mathematics Teaching Degree, institution: Federal University of Campina Grande (UFCG), year: 2024, title: 'Descrição da Relação Bolsa Família x Habitação com Base na Pesquisa Nacional por Amostra de Domicílios Contínua – 1ª Visita do Ano de 2022'}
+# Courses taught, newest term first. Course names stay in Portuguese (they are official names).
+taught:
+  - term: '2026.2'
+    institution: University of Pernambuco (UPE)
+    courses:
+      - {name: Probabilidade e Estatística, code: MATM0034, program: B.Sc. in Information Systems}
+      - {name: Geometria Analítica, code: MATM0031, program: B.Sc. in Information Systems}
+      - {name: Introdução ao Cálculo, code: MATM0029, program: B.Sc. in Information Systems}
+      - {name: Estatística, code: ADMT0179, program: B.Sc. in Business Administration}
+  - term: '2026.1'
+    institution: Federal University of Campina Grande (UFCG)
+    courses:
+      - {name: Introdução à Probabilidade, code: '1114129'}
+      - {name: Estatística Aplicada, code: '1114222'}
+  - term: '2023.1'
+    institution: Federal University of Pernambuco (UFPE)
+    courses:
+      - {name: Análise Estatística de Formas, code: ET596, program: B.Sc. in Statistics}
+    note: {pt: 'Estágio de docência', en: 'Teaching internship', es: 'Pasantía docente'}
+supervision:
+  - kind: {pt: 'Coorientação de TCC (concluída)', en: 'Undergraduate thesis co-supervision (completed)', es: 'Codirección de trabajo de fin de grado (concluida)'}
+    year: 2026
+    title: 'Avaliação da qualidade do código-fonte gerado por loop engineering usando harnesses distintos: uma pesquisa experimental'
+    student: Kevin Luís Alves de Lima
+    program: B.Sc. in Information Systems
+    institution: University of Pernambuco (UPE)
+  - kind: {pt: 'Orientação de monitoria', en: 'Teaching assistant supervision', es: 'Orientación de monitoría'}
+    year: 2026
+    title: {pt: 'Probabilidade e Estatística e Geometria Analítica (2026.2)', en: 'Probabilidade e Estatística and Geometria Analítica (2026.2)', es: 'Probabilidade e Estatística y Geometria Analítica (2026.2)'}
+    program: B.Sc. in Information Systems
+    institution: University of Pernambuco (UPE)
 positions:
   - institution: University of Pernambuco (UPE)
     place: Caruaru, Brazil

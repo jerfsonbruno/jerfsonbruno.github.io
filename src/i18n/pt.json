@@ -110,9 +110,9 @@
   },
   "research": {
     "title": "Pesquisa",
-    "lead": "Linhas de pesquisa e projetos em andamento.",
+    "lead": "Linhas de pesquisa e projetos.",
     "lines": "Linhas de pesquisa",
-    "projects": "Projetos de pesquisa",
+    "projects": "Projetos de pesquisa e extensão",
     "fundedBy": "Financiamento",
     "empty": "Nenhum projeto cadastrado.",
     "coordinator": "Coordenação",
@@ -163,7 +163,7 @@
   },
   "teaching": {
     "title": "Cursos",
-    "lead": "Disciplinas que leciono, com todas as aulas e listas de exercícios, além de minicursos e bancas.",
+    "lead": "Disciplinas que leciono, com aulas e listas de exercícios, além do histórico de ensino, orientações e bancas.",
     "courses": "Cursos e palestras",
     "kind": {
       "course": "Curso",
@@ -172,7 +172,10 @@
     "committees": "Bancas de TCC",
     "committeesNote": "Participação como membro de banca de trabalho de conclusão de curso.",
     "positions": "Cargos acadêmicos",
-    "empty": "Nada cadastrado."
+    "empty": "Nada cadastrado.",
+    "taught": "Disciplinas ministradas",
+    "taughtNote": "Disciplinas em que fui o professor responsável, por semestre.",
+    "supervision": "Orientações"
   },
   "about": {
     "title": "Sobre",

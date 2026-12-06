@@ -1,3 +1,11 @@
+- title: {pt: 'SUPER 2026: Integração entre Ensino, Pesquisa, Extensão e Sociedade', en: 'SUPER 2026: Integrating Teaching, Research, Outreach and Society', es: 'SUPER 2026: Integración entre Docencia, Investigación, Extensión y Sociedad'}
+  institution: University of Pernambuco (UPE)
+  period: May/2026–Nov/2026
+  status: finished
+  startYear: 2026
+  support: {pt: 'Projeto de extensão (PROEC/UPE)', en: 'Outreach project (PROEC/UPE)', es: 'Proyecto de extensión (PROEC/UPE)'}
+  role: {pt: 'Docente colaborador', en: 'Collaborating faculty member', es: 'Docente colaborador'}
+  students: {undergrad: 2}
 - title: {pt: 'Ferramentas gráficas para identificar observações influentes em dados espacialmente correlacionados', en: 'Graphical tools for identifying influential observations in spatially correlated data', es: 'Herramientas gráficas para identificar observaciones influyentes en datos espacialmente correlacionados'}
   institution: Federal University of Pernambuco
   period: 2023–present
@@ -25,8 +33,8 @@
   team: [Getúlio José Amorim do Amaral, Fernanda De Bastiani, Manuel Galea, Marcelo dos Santos, Isabel Soares Diniz de Oliveira, Miguel Ángel Uribe Opazo, Camila Ferreira da Silva, Alisson de Lima Brito, Daniel Matos de Carvalho, Dimitrius Mikis Stasinopoulos, Luis Gonzaga Pinheiro Felix, Jose Lucas da Silva Melo, Cristiano Ferraz, Luciana Pagliosa Carvalho Guedes]
 - title: {pt: 'Gráficos para identificação de observações influentes em dados espacialmente correlacionados', en: 'Graphics for identifying influential observations in spatially correlated data', es: 'Gráficos para identificar observaciones influyentes en datos espacialmente correlacionados'}
   institution: Federal University of Pernambuco
-  period: 2022–present
-  status: ongoing
+  period: 2022–2026
+  status: finished
   startYear: 2022
   funding: FACEPE
   support: {pt: Bolsa, en: Scholarship, es: Beca}

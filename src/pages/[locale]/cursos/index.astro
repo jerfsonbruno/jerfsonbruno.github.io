@@ -7,7 +7,7 @@ export function getStaticPaths() {
   return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
 }
 const { locale } = Astro.props as { locale: Locale };
-import { talks, committees, courses } from '../../../data';
+import { talks, committees, courses, taught, supervision } from '../../../data';
 import { getLessons } from '../../../lib/courses';
 import CourseCard from '../../../components/CourseCard.astro';
 const shortCourses = talks.filter((x) => x.kind === 'course' || x.kind === 'keynote');
@@ -29,8 +29,42 @@ const years = [...new Set(committees.map((c) => c.year))].sort((a, b) => b - a);
       )}
     </section>
     <section>
+      <h2>{t(locale, 'teaching.taught')}</h2>
+      <p class="lead">{t(locale, 'teaching.taughtNote')}</p>
+      <div class="terms">
+        {taught.map((g) => (
+          <div class="tterm">
+            <p class="tt"><b>{g.term}</b> · {localizeName(g.institution, locale)}{g.note && ` · ${g.note[locale]}`}</p>
+            <ul class="rows">
+              {g.courses.map((c) => (
+                <li class="row">
+                  <b lang="pt">{c.name}</b>
+                  <span class="meta">{[c.code, c.program && localizeName(c.program, locale)].filter(Boolean).join(' · ')}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+    {supervision.length > 0 && (
+      <section>
+        <h2>{t(locale, 'teaching.supervision')}</h2>
+        <ul class="rows">
+          {supervision.map((s) => (
+            <li class="row">
+              <span class="kind">{s.kind[locale]} · {s.year}</span>
+              <b>{typeof s.title === 'string' ? s.title : s.title[locale]}</b>
+              <span class="meta">{[s.student, s.program && localizeName(s.program, locale), localizeName(s.institution, locale)].filter(Boolean).join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {shortCourses.length > 0 && (
+    <section>
       <h2>{t(locale, 'teaching.courses')}</h2>
-      {shortCourses.length === 0 ? <p class="empty">{t(locale, 'teaching.empty')}</p> : (
+      {(
         <ul class="rows">
           {shortCourses.map((c) => (
             <li class="row">
@@ -41,6 +75,7 @@ const years = [...new Set(committees.map((c) => c.year))].sort((a, b) => b - a);
         </ul>
       )}
     </section>
+    )}
     <section>
       <h2>{t(locale, 'teaching.committees')}</h2>
       <p class="lead">{t(locale, 'teaching.committeesNote')}</p>
@@ -61,5 +96,9 @@ const years = [...new Set(committees.map((c) => c.year))].sort((a, b) => b - a);
   </div>
 </Base>
 <style>
+  .terms { display: grid; gap: 18px; margin-top: 12px; }
+  .tt { margin: 0 0 4px; color: var(--mute); font-size: 14.5px; }
+  .tt b { color: var(--acc-research); font-size: 1.05rem; }
+  .kind { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--acc-research); }
   .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
 </style>

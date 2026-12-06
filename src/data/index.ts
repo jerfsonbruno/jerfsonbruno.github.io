@@ -1,10 +1,12 @@
 import pubs from './publications.yaml';
 import teaching from './teaching.yaml';
-import type { Pub, Talk, Committee } from './types';
+import type { Pub, Talk, Committee, TaughtTerm, Supervision } from './types';
 
 export const publications: Pub[] = pubs as Pub[];
 export const talks: Talk[] = (teaching as { talks: Talk[] }).talks;
 export const committees: Committee[] = (teaching as { committees: Committee[] }).committees;
+export const taught: TaughtTerm[] = (teaching as { taught?: TaughtTerm[] }).taught ?? [];
+export const supervision: Supervision[] = (teaching as { supervision?: Supervision[] }).supervision ?? [];
 import projectsRaw from './projects.yaml';
 import workRaw from './work.yaml';
 import awardsRaw from './awards.yaml';

@@ -27,6 +27,8 @@ names:
     {pt: 'Universidade Federal de Campina Grande (curso de extensão de três dias com o PET Matemática e Estatística)', en: 'Federal University of Campina Grande (three-day extension course with PET Mathematics and Statistics)', es: 'Universidad Federal de Campina Grande (curso de extensión de tres días con el PET Matemática y Estadística)'}
   B.Sc. in Information Systems:
     {pt: Bacharelado em Sistemas de Informação, en: B.Sc. in Information Systems, es: Licenciatura en Sistemas de Información}
+  B.Sc. in Business Administration:
+    {pt: Bacharelado em Administração, en: B.Sc. in Business Administration, es: Licenciatura en Administración}
   B.Sc. in Statistics:
     {pt: Bacharelado em Estatística, en: B.Sc. in Statistics, es: Licenciatura en Estadística}
   Mathematics Teaching Degree:

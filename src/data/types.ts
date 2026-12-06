@@ -9,13 +9,20 @@ export interface Talk {
   title: string; event: string; city: string; year: number;
   kind: 'oral' | 'poster' | 'keynote' | 'course';
 }
+export interface TaughtTerm {
+  term: string; institution: string; note?: L10n;
+  courses: { name: string; code?: string; program?: string }[];
+}
+export interface Supervision {
+  kind: L10n; year: number; title: string | L10n; student?: string; program?: string; institution: string;
+}
 export interface Committee { course: string; institution: string; year: number; title: string }
 
 import type { Locale } from '../i18n';
 export type L10n = Record<Locale, string>;
 export interface Project {
   title: L10n; institution: string; period: string; funding?: string; role: L10n;
-  status: 'ongoing' | 'finished'; startYear: number; coordinator: string; support: L10n;
+  status: 'ongoing' | 'finished'; startYear: number; coordinator?: string; support: L10n;
   students?: { undergrad?: number; masters?: number; phd?: number };
   team?: string[]; showTeam?: boolean;
 }

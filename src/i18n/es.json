@@ -110,9 +110,9 @@
   },
   "research": {
     "title": "Investigación",
-    "lead": "Líneas de investigación y proyectos en curso.",
+    "lead": "Líneas de investigación y proyectos.",
     "lines": "Líneas de investigación",
-    "projects": "Proyectos de investigación",
+    "projects": "Proyectos de investigación y extensión",
     "fundedBy": "Financiamiento",
     "empty": "Aún no hay proyectos.",
     "coordinator": "Coordinación",
@@ -163,7 +163,7 @@
   },
   "teaching": {
     "title": "Cursos",
-    "lead": "Asignaturas que imparto, con todas las clases y listas de ejercicios, además de cursos cortos y tribunales.",
+    "lead": "Asignaturas que imparto, con clases y listas de ejercicios, además del historial docente, orientaciones y tribunales.",
     "courses": "Cursos y charlas",
     "kind": {
       "course": "Curso",
@@ -172,7 +172,10 @@
     "committees": "Tribunales de tesis de grado",
     "committeesNote": "Participación como miembro de tribunal de trabajos de fin de grado.",
     "positions": "Cargos académicos",
-    "empty": "Nada registrado aún."
+    "empty": "Nada registrado aún.",
+    "taught": "Asignaturas impartidas",
+    "taughtNote": "Asignaturas en las que fui el profesor responsable, por semestre.",
+    "supervision": "Orientaciones"
   },
   "about": {
     "title": "Sobre mí",

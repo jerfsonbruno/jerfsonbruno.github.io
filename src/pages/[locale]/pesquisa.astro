@@ -34,7 +34,7 @@ const shownGroups = visibleGroups(groups);
           {projects.map((p) => (
             <li class="row">
               <b>{p.title[locale]}</b>
-              <span class="meta">{t(locale, 'research.coordinator')}: {p.coordinator}</span>
+              <span class="meta">{localizeName(p.institution, locale)} · {p.role[locale]}{p.coordinator && ` · ${t(locale, 'research.coordinator')}: ${p.coordinator}`}</span>
               <span class="meta">{p.funding ? `${p.funding} · ` : ''}{p.support[locale]} · {formatPeriod(p.period, locale)} · <span class={`chip ${p.status}`}>{t(locale, `research.status.${p.status}`)}</span></span>
               {studentCounts(p.students).length > 0 && (
                 <span class="meta">{studentCounts(p.students).map(([lv, n]) => `${n} ${t(locale, `research.students.${lv}.${n === 1 ? 'one' : 'other'}`)}`).join(', ')}</span>

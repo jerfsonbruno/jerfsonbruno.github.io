@@ -110,9 +110,9 @@
   },
   "research": {
     "title": "Research",
-    "lead": "Research lines and ongoing projects.",
+    "lead": "Research lines and projects.",
     "lines": "Research lines",
-    "projects": "Research projects",
+    "projects": "Research and outreach projects",
     "fundedBy": "Funding",
     "empty": "No projects yet.",
     "coordinator": "Coordinator",
@@ -163,7 +163,7 @@
   },
   "teaching": {
     "title": "Courses",
-    "lead": "Courses I teach, with every lesson and problem set, plus short courses and thesis committees.",
+    "lead": "Courses I teach, with lessons and exercise lists, plus my teaching history, supervision and thesis committees.",
     "courses": "Courses and talks",
     "kind": {
       "course": "Course",
@@ -172,7 +172,10 @@
     "committees": "Undergraduate thesis committees",
     "committeesNote": "Served as committee member for undergraduate theses.",
     "positions": "Academic positions",
-    "empty": "Nothing listed yet."
+    "empty": "Nothing listed yet.",
+    "taught": "Courses taught",
+    "taughtNote": "Courses I have taught as the instructor in charge, by term.",
+    "supervision": "Supervision"
   },
   "about": {
     "title": "About",
