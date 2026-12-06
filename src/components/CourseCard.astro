@@ -14,13 +14,13 @@ const lists = course.lists.length;
   <span class="cfoot">{lessons > 0 ? t(locale, 'courses.lessonCount').replace('{n}', String(lessons)) : t(locale, 'courses.soon')}{lists > 0 && ` · ${lists} ${t(locale, 'courses.lists').toLowerCase()}`}</span>
 </a>
 <style>
-  .ccover { aspect-ratio: 16 / 10; margin: -20px -20px 8px; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .ccover { aspect-ratio: 16 / 9; margin: -16px -16px 6px; overflow: hidden; border-bottom: 1px solid var(--line); }
   .ccover img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
   .ccard:hover .ccover img { transform: scale(1.04); }
-  .ccard { display: grid; gap: 6px; align-content: start; padding: 20px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
+  .ccard { display: grid; gap: 5px; align-content: start; padding: 16px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
   .ccard:hover { border-color: var(--acc-research); transform: translateY(-2px); }
-  .cmeta { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
-  .ctitle { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; line-height: 1.15; }
-  .csum { color: var(--mute); font-size: 14.5px; }
-  .cfoot { margin-top: 6px; font-size: 13px; color: var(--acc-research); font-weight: 600; }
+  .cmeta { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  .ctitle { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; line-height: 1.15; }
+  .csum { color: var(--mute); font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .cfoot { margin-top: 4px; font-size: 12.5px; color: var(--acc-research); font-weight: 600; }
 </style>

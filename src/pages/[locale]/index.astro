@@ -22,10 +22,10 @@ export function getStaticPaths() {
 const { locale } = Astro.props as { locale: Locale };
 
 const blog = await getBlogEntries();
-const latest = listForLocale(blog, locale).slice(0, 3);
+const latest = listForLocale(blog, locale).slice(0, 4);
 const showBook = isBookVisible(book);
 const published = showBook ? publishedChapterCount(await getBookEntries()) : 0;
-const courseCards = await Promise.all(courses.slice(0, 3).map(async (c) => ({ course: c, lessons: (await getLessons(c.id)).length })));
+const courseCards = await Promise.all(courses.slice(0, 4).map(async (c) => ({ course: c, lessons: (await getLessons(c.id)).length })));
 const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], limit: 3 });
 ---
 <Base title={`Jerfson Bruno`} description={t(locale, 'home.metaDescription')} locale={locale}>
@@ -37,7 +37,7 @@ const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], li
         <h2>{t(locale, 'home.courses.title')}</h2>
         <a class="all" href={localePath(locale, 'cursos')}>{t(locale, 'home.courses.all')}</a>
       </div>
-      <div class="grid">
+      <div class="grid cgrid">
         {courseCards.map(({ course, lessons }) => <CourseCard course={course} lessons={lessons} locale={locale} />)}
       </div>
     </section>}
@@ -58,7 +58,7 @@ const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], li
       {latest.length === 0 ? (
         <p class="soon">{t(locale, 'home.blog.soon')}</p>
       ) : (
-        <div class="grid">
+        <div class="grid cgrid compact">
           {latest.map(({ entry }) => (
             <Card accent="blog" withCover image={entry.cover} href={localePath(locale, `blog/${entry.id}`)} title={entry.title} text={entry.summary}
               meta={`${entry.date ? formatDate(entry.date, locale) + ' · ' : ''}${readingMinutes(entry.body)} ${t(locale, 'home.blog.min')}`} />
@@ -93,6 +93,12 @@ const pubGroups = groupByYear(publications, { types: ['article', 'accepted'], li
   h2 { font-size: 30px; margin: 4px 0 6px; }
   .sub { color: var(--mute); margin-bottom: 24px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .compact :global(.covered) { padding-bottom: 16px; }
+  .compact :global(.cover) { aspect-ratio: 16 / 9; margin-bottom: 10px; }
+  .compact :global(h3) { font-size: 17px; }
+  .compact :global(p) { font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .compact :global(.meta) { font-size: 12.5px; }
+  .cgrid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
   .soon { color: var(--mute); border: 1px dashed var(--line); border-radius: 12px; padding: 20px; }
   .more { margin-top: 16px; }
   .more a { text-underline-offset: 4px; }
