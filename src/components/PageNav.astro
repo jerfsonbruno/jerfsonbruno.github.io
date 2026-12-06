@@ -1,0 +1,36 @@
+---
+/** In-page section menu: sticky row of links to the page's sections, the visible one highlighted. */
+interface Props { items: { id: string; label: string }[]; label: string }
+const { items, label } = Astro.props;
+---
+<nav class="pnav" aria-label={label} data-pnav>
+  <ul>{items.map((i) => <li><a href={`#${i.id}`}>{i.label}</a></li>)}</ul>
+</nav>
+<style>
+  .pnav { position: sticky; top: 0; z-index: 4; margin: 22px 0 0; padding: 10px 0; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+  .pnav::-webkit-scrollbar { display: none; }
+  .pnav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
+  .pnav a { display: block; white-space: nowrap; padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; font-size: 13.5px; color: var(--mute); text-decoration: none; transition: color .15s, border-color .15s, background .15s; }
+  .pnav a:hover { color: var(--ink); border-color: var(--mute); }
+  .pnav a.on { color: var(--on-accent); background: var(--acc-research); border-color: var(--acc-research); font-weight: 600; }
+  :global(.page [data-section]) { scroll-margin-top: 70px; }
+</style>
+<script>
+  for (const nav of document.querySelectorAll<HTMLElement>('[data-pnav]')) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a')];
+    const targets = links.map((a) => document.getElementById(a.hash.slice(1))).filter((x): x is HTMLElement => !!x);
+    const mark = (id: string) => links.forEach((a) => {
+      const on = a.hash === `#${id}`;
+      a.classList.toggle('on', on);
+      if (on) { a.setAttribute('aria-current', 'location'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else a.removeAttribute('aria-current');
+    });
+    const update = () => {
+      let cur = targets[0]?.id;
+      for (const t of targets) if (t.getBoundingClientRect().top <= 120) cur = t.id;
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = targets[targets.length - 1]?.id ?? cur;
+      if (cur) mark(cur);
+    };
+    addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>

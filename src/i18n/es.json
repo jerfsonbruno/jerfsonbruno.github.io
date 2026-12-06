@@ -18,7 +18,8 @@
     "noResults": "No se encontraron resultados",
     "copied": "copiado ✓",
     "present": "actual",
-    "cv": "Currículum"
+    "cv": "Currículum",
+    "onThisPage": "En esta página"
   },
   "blog": {
     "title": "Blog",
@@ -105,7 +106,13 @@
     "copyBibtex": "Copiar BibTeX",
     "sections": {
       "articles": "Artículos en revistas",
-      "other": "Congresos, capítulos y propiedad intelectual"
+      "other": "Trabajos en congresos y propiedad intelectual"
+    },
+    "stats": {
+      "articles": "artículos en revistas",
+      "top": "en revistas Q1 o Q2 (SJR)",
+      "other": "trabajos en congresos y otros",
+      "talks": "presentaciones en eventos"
     }
   },
   "research": {
@@ -159,7 +166,9 @@
     "line6": {
       "title": "Datos funcionales y kriging",
       "text": "Cuando cada observación es una curva entera y no un número, y esas curvas están correlacionadas en el espacio."
-    }
+    },
+    "works": "Trabajos en esta línea",
+    "inProgress": "Trabajos en curso"
   },
   "teaching": {
     "title": "Cursos",
@@ -197,7 +206,35 @@
     "contact": "Contacto",
     "email": "Correo electrónico",
     "links": "Perfiles",
-    "training": "Formación complementaria"
+    "training": "Formación complementaria",
+    "photoAlt": "Foto de Jerfson Bruno",
+    "facts": {
+      "title": "En resumen",
+      "position": {
+        "label": "Cargo",
+        "value": "Profesor titular · UPE, Campus Caruaru"
+      },
+      "degree": {
+        "label": "Formación",
+        "value": "Doctor en Estadística · UFPE (2026)"
+      },
+      "focus": {
+        "label": "Investigación",
+        "value": "Diagnósticos de influencia y visualización para datos dependientes"
+      },
+      "company": {
+        "label": "Empresa",
+        "value": "CEO de OPINDATA Solutions"
+      },
+      "member": {
+        "label": "Sociedad",
+        "value": "Miembro de la RBras"
+      },
+      "languages": {
+        "label": "Idiomas",
+        "value": "Portugués, inglés y español"
+      }
+    }
   },
   "book": {
     "title": "Libro",

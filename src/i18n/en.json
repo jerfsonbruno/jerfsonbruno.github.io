@@ -18,7 +18,8 @@
     "noResults": "No results found",
     "copied": "copied ✓",
     "present": "present",
-    "cv": "CV"
+    "cv": "CV",
+    "onThisPage": "On this page"
   },
   "blog": {
     "title": "Blog",
@@ -105,7 +106,13 @@
     "copyBibtex": "Copy BibTeX",
     "sections": {
       "articles": "Journal articles",
-      "other": "Conference papers, chapters and intellectual property"
+      "other": "Conference papers and intellectual property"
+    },
+    "stats": {
+      "articles": "journal articles",
+      "top": "in Q1 or Q2 journals (SJR)",
+      "other": "conference papers and other work",
+      "talks": "conference presentations"
     }
   },
   "research": {
@@ -159,7 +166,9 @@
     "line6": {
       "title": "Functional data and kriging",
       "text": "When each observation is a whole curve rather than a number, and the curves are spatially correlated."
-    }
+    },
+    "works": "Work in this line",
+    "inProgress": "Work in progress"
   },
   "teaching": {
     "title": "Courses",
@@ -197,7 +206,35 @@
     "contact": "Contact",
     "email": "E-mail",
     "links": "Profiles",
-    "training": "Complementary training"
+    "training": "Complementary training",
+    "photoAlt": "Photo of Jerfson Bruno",
+    "facts": {
+      "title": "At a glance",
+      "position": {
+        "label": "Position",
+        "value": "Tenured Professor · UPE, Caruaru Campus"
+      },
+      "degree": {
+        "label": "Degree",
+        "value": "Ph.D. in Statistics · UFPE (2026)"
+      },
+      "focus": {
+        "label": "Research",
+        "value": "Influence diagnostics and visualization for dependent data"
+      },
+      "company": {
+        "label": "Company",
+        "value": "CEO of OPINDATA Solutions"
+      },
+      "member": {
+        "label": "Society",
+        "value": "Member of RBras"
+      },
+      "languages": {
+        "label": "Languages",
+        "value": "Portuguese, English and Spanish"
+      }
+    }
   },
   "book": {
     "title": "Book",

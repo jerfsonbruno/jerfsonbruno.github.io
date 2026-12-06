@@ -8,10 +8,11 @@ export function getStaticPaths() {
   return LOCALES.map((locale: Locale) => ({ params: { locale }, props: { locale } }));
 }
 const { locale } = Astro.props as { locale: Locale };
-import Card from '../../components/Card.astro';
-import { projects, groups } from '../../data';
+import { projects, groups, publications } from '../../data';
+import { cleanVenue } from '../../lib/bibtex';
 import { visibleTeam, visibleGroups, studentCounts } from '../../lib/research';
-const lines = ['line1', 'line2', 'line3', 'line4', 'line5', 'line6'];
+const lines = [['line1', 'influence'], ['line2', 'visualization'], ['line3', 'spatial'], ['line4', 'geostatistics'], ['line5', 'shape'], ['line6', 'functional']] as const;
+const worksFor = (topic: string) => publications.filter((p) => p.topics?.includes(topic as never)).sort((a, b) => b.year - a.year);
 const shownGroups = visibleGroups(groups);
 ---
 <Base title={`${t(locale, 'research.title')} · Jerfson Bruno`} description={t(locale, 'research.lead')} locale={locale}>
@@ -20,22 +21,42 @@ const shownGroups = visibleGroups(groups);
     <p class="lead">{t(locale, 'research.lead')}</p>
     <section>
       <h2>{t(locale, 'research.lines')}</h2>
-      <div class="grid">
-        {lines.map((a, i) => (
-          <Card accent="research" kicker={`${t(locale, 'home.research.area')} 0${i + 1}`}
-            title={t(locale, `research.${a}.title`)} text={t(locale, `research.${a}.text`)} />
-        ))}
+      <div class="lgrid">
+        {lines.map(([key, topic], i) => {
+          const works = worksFor(topic);
+          return (
+            <article class="line">
+              <small>{t(locale, 'home.research.area')} 0{i + 1}</small>
+              <h3>{t(locale, `research.${key}.title`)}</h3>
+              <p class="ltext">{t(locale, `research.${key}.text`)}</p>
+              <div class="works">
+                <p class="wlabel">{works.length > 0 ? t(locale, 'research.works') : t(locale, 'research.inProgress')}</p>
+                {works.length > 0 && (
+                  <ul>
+                    {works.map((w) => (
+                      <li>
+                        {w.doi ? <a href={`https://doi.org/${w.doi}`} rel="noopener">{w.title}</a> : <a href={`${'/' + locale}/publicacoes/`}>{w.title}</a>}
+                        <span>{(w.type === 'article' || w.type === 'accepted') ? cleanVenue(w.venue) : w.venue.split(',')[0]} · {w.year}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
     <section>
       <h2>{t(locale, 'research.projects')}</h2>
       {projects.length === 0 ? <p class="empty">{t(locale, 'research.empty')}</p> : (
-        <ul class="rows">
+        <ul class="pgrid">
           {projects.map((p) => (
-            <li class="row">
+            <li class={`proj ${p.status}`}>
+              <span class={`chip ${p.status}`}>{t(locale, `research.status.${p.status}`)}</span>
               <b>{p.title[locale]}</b>
               <span class="meta">{localizeName(p.institution, locale)} · {p.role[locale]}{p.coordinator && ` · ${t(locale, 'research.coordinator')}: ${p.coordinator}`}</span>
-              <span class="meta">{p.funding ? `${p.funding} · ` : ''}{p.support[locale]} · {formatPeriod(p.period, locale)} · <span class={`chip ${p.status}`}>{t(locale, `research.status.${p.status}`)}</span></span>
+              <span class="meta">{p.funding ? `${p.funding} · ` : ''}{p.support[locale]} · {formatPeriod(p.period, locale)}</span>
               {studentCounts(p.students).length > 0 && (
                 <span class="meta">{studentCounts(p.students).map(([lv, n]) => `${n} ${t(locale, `research.students.${lv}.${n === 1 ? 'one' : 'other'}`)}`).join(', ')}</span>
               )}
@@ -61,6 +82,25 @@ const shownGroups = visibleGroups(groups);
   </div>
 </Base>
 <style>
+  .lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .line { display: flex; flex-direction: column; gap: 6px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg2); }
+  .line small { color: var(--mute); font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .line h3 { font-size: 21px; margin: 2px 0 0; line-height: 1.25; }
+  .ltext { margin: 0; color: var(--mute); font-size: 14.5px; }
+  .works { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .wlabel { margin: 0 0 6px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--acc-research); }
+  .works ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .works li { display: grid; gap: 1px; font-size: 14px; line-height: 1.35; }
+  .works a { color: var(--ink); text-decoration-color: var(--line); }
+  .works a:hover { text-decoration-color: var(--acc-research); }
+  .works li span { color: var(--mute); font-size: 12.5px; font-style: italic; }
+  .pgrid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .proj { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg2); }
+  .proj.ongoing { border-color: color-mix(in srgb, var(--acc-research) 55%, var(--line)); }
+  .proj b { color: var(--ink); font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.3; }
+  .proj .meta { color: var(--mute); font-size: 13.5px; }
+  .chip.finished { color: var(--mute); }
+  .chip.ongoing { color: var(--acc-research); }
   .chip { border: 1px solid var(--line); border-radius: 99px; padding: 0 8px; font-size: 12px; color: var(--ink); }
   .chip.ongoing { border-color: var(--acc-research); }
 </style>

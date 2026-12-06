@@ -11,31 +11,54 @@ import { groupByYear } from '../../lib/pubs';
 import { publications, talks, journals } from '../../data';
 import { anyMetrics } from '../../lib/journals';
 import { presentationsByYear } from '../../lib/talks';
+import { findJournal } from '../../lib/journals';
+import PageNav from '../../components/PageNav.astro';
 const ARTICLE_TYPES = ['article', 'accepted'] as const;
 const articleGroups = groupByYear(publications, { types: [...ARTICLE_TYPES] });
 const otherGroups = groupByYear(publications, { types: ['chapter', 'full-paper', 'abstract', 'ip'] });
 const showFootnote = anyMetrics(journals, publications);
 const talkGroups = presentationsByYear(talks);
+const articles = publications.filter((p) => (ARTICLE_TYPES as readonly string[]).includes(p.type));
+const nOther = otherGroups.reduce((n, g) => n + g.items.length, 0);
+const nTalks = talkGroups.reduce((n, g) => n + g.items.length, 0);
+const nTop = articles.filter((p) => { const q = p.issn && findJournal(journals, p.issn)?.sjr?.quartile; return q === 'Q1' || q === 'Q2'; }).length;
+const stats = [
+  { n: articles.length, label: t(locale, 'pub.stats.articles'), href: '#artigos' },
+  { n: nTop, label: t(locale, 'pub.stats.top'), href: '#artigos' },
+  { n: nOther, label: t(locale, 'pub.stats.other'), href: '#outros' },
+  { n: nTalks, label: t(locale, 'pub.stats.talks'), href: '#talks' },
+].filter((s) => s.n > 0);
+const navItems = [
+  ...(articleGroups.length > 0 ? [{ id: 'artigos', label: t(locale, 'pub.sections.articles') }] : []),
+  ...(otherGroups.length > 0 ? [{ id: 'outros', label: t(locale, 'pub.sections.other') }] : []),
+  { id: 'talks', label: t(locale, 'pub.talks') },
+];
 ---
 <Base title={`${t(locale, 'pub.title')} · Jerfson Bruno`} description={t(locale, 'pub.lead')} locale={locale}>
   <div class="wrap page">
     <h1>{t(locale, 'pub.title')}</h1>
     <p class="lead">{t(locale, 'pub.lead')}</p>
+    {stats.length > 0 && (
+      <ul class="stats">
+        {stats.map((x) => <li><a href={x.href}><b>{x.n}</b><span>{x.label}</span></a></li>)}
+      </ul>
+    )}
+    <PageNav items={navItems} label={t(locale, 'common.onThisPage')} />
     {articleGroups.length + otherGroups.length === 0 && <p class="empty">{t(locale, 'pub.empty')}</p>}
     {articleGroups.length > 0 && (
-      <section id="artigos" class="block">
+      <section id="artigos" class="block" data-section>
         <h2 class="block-title">{t(locale, 'pub.sections.articles')}</h2>
         <PubTimeline groups={articleGroups} locale={locale} headingLevel="h3" />
         {showFootnote && <p class="footnote">{t(locale, 'pub.footnote')}</p>}
       </section>
     )}
     {otherGroups.length > 0 && (
-      <section id="outros" class="block">
+      <section id="outros" class="block" data-section>
         <h2 class="block-title">{t(locale, 'pub.sections.other')}</h2>
         <PubTimeline groups={otherGroups} locale={locale} headingLevel="h3" />
       </section>
     )}
-    <section id="talks" class="talks block">
+    <section id="talks" class="talks block" data-section>
       <h2 class="talks-title">{t(locale, 'pub.talks')}</h2>
       {talkGroups.length === 0 ? <p class="empty">{t(locale, 'pub.talksEmpty')}</p> : talkGroups.map((g) => (
         <div class="yr">
@@ -54,6 +77,10 @@ const talkGroups = presentationsByYear(talks);
   </div>
 </Base>
 <style>
+  .stats { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .stats a { display: grid; gap: 2px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); text-decoration: none; color: var(--mute); font-size: 13.5px; transition: border-color .15s, transform .15s; }
+  .stats a:hover { border-color: var(--acc-research); transform: translateY(-2px); }
+  .stats b { font-family: var(--font-serif); font-size: 2.4rem; line-height: 1; font-weight: 600; color: var(--acc-research); }
   .footnote { color: var(--mute); font-size: 13.5px; max-width: 70ch; margin-top: 28px; }
   .badge { border: 1px solid var(--line); border-radius: 99px; padding: 0 8px; font-size: 12px; color: var(--ink); white-space: nowrap; }
   .block { margin-top: 44px; }

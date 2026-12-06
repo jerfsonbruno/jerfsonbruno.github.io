@@ -4,6 +4,8 @@ export interface Pub {
   details?: string; doi?: string; issn?: string; pdf?: string;
   /** ISO YYYY, YYYY-MM or YYYY-MM-DD; orders items within a year (newest first). */
   date?: string;
+  /** Research lines this work belongs to (see the Research page). */
+  topics?: ('influence' | 'visualization' | 'spatial' | 'geostatistics' | 'shape' | 'functional')[];
 }
 export interface Talk {
   title: string; event: string; city: string; year: number;

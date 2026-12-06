@@ -11,28 +11,48 @@ export function getStaticPaths() {
 const { locale } = Astro.props as { locale: Locale };
 import { education, positions, awards, work, service, training } from '../../data';
 import { SITE } from '../../lib/site';
-const links = [['GitHub', SITE.github], ['LinkedIn', SITE.linkedin], ['ORCID', SITE.orcid], ['Lattes', SITE.lattes]].filter(([, u]) => u);
+import PageNav from '../../components/PageNav.astro';
+const links = [['Lattes', SITE.lattes], ['ORCID', SITE.orcid], ['GitHub', SITE.github], ['LinkedIn', SITE.linkedin]].filter(([, u]) => u);
+const facts = ['position', 'degree', 'focus', 'company', 'member', 'languages'].map((k) => [t(locale, `about.facts.${k}.label`), t(locale, `about.facts.${k}.value`)]);
+const navItems = [
+  ['formacao', 'about.education'], ...(training.length > 0 ? [['complementar', 'about.training']] : []), ['cargos', 'about.positions'],
+  ['premios', 'about.awards'], ['experiencia', 'about.experience'], ['atividades', 'about.service'], ['habilidades', 'about.skills'], ['contato', 'about.contact'],
+].map(([id, key]) => ({ id, label: t(locale, key) }));
 ---
 <Base title={`${t(locale, 'about.title')} · Jerfson Bruno`} description={t(locale, 'about.lead')} locale={locale}>
   <div class="wrap page">
-    <h1>{t(locale, 'about.title')}</h1>
-    <p class="lead">{t(locale, 'about.bio')}</p>
-    <p class="lead">{t(locale, 'about.bio2')}</p>
-    <p><CvButton locale={locale} /></p>
-    <section>
+    <div class="intro">
+      <div>
+        <h1>{t(locale, 'about.title')}</h1>
+        <p class="bio">{t(locale, 'about.bio')}</p>
+        <p class="bio">{t(locale, 'about.bio2')}</p>
+        <p><CvButton locale={locale} /></p>
+      </div>
+      <aside class="facts" aria-label={t(locale, 'about.facts.title')}>
+        <img src="/img/foto.jpg" alt={t(locale, 'about.photoAlt')} width="96" height="96" loading="lazy" decoding="async" />
+        <p class="fname">Jerfson Bruno do Nascimento Honório</p>
+        <dl>{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+        <ul class="chips">{links.map(([n, u]) => <li><a href={u} rel="noopener">{n}</a></li>)}</ul>
+      </aside>
+    </div>
+    <PageNav items={navItems} label={t(locale, 'common.onThisPage')} />
+    <section id="formacao" data-section>
       <h2>{t(locale, 'about.education')}</h2>
-      <ul class="rows">
+      <ol class="tl">
         {education.map((e) => (
-          <li class="row">
-            <b>{e.degree[locale]} · {localizeName(e.institution, locale)}</b>
-            <span class="meta">{localizePlace(e.place, locale)} · {formatPeriod(e.period, locale)}</span>
-            {e.thesis && <p>{t(locale, 'about.thesis')}: {e.thesis[locale]}</p>}
-            {e.note && <p>{e.note[locale]}</p>}
+          <li>
+            <span class="when">{formatPeriod(e.period, locale)}</span>
+            <div class="what">
+              <b>{e.degree[locale]}</b>
+              <span class="meta">{localizeName(e.institution, locale)} · {localizePlace(e.place, locale)}</span>
+              {e.thesis && <p><i>{e.thesis[locale]}</i></p>}
+              {e.note && <p>{e.note[locale]}</p>}
+            </div>
           </li>
         ))}
-      </ul>
+      </ol>
     </section>
-    <section>
+    <section id="complementar" data-section>
       <h2>{t(locale, 'about.training')}</h2>
       <ul class="rows">
         {training.map((c) => (
@@ -43,19 +63,22 @@ const links = [['GitHub', SITE.github], ['LinkedIn', SITE.linkedin], ['ORCID', S
         ))}
       </ul>
     </section>
-    <section>
+    <section id="cargos" data-section>
       <h2>{t(locale, 'about.positions')}</h2>
-      <ul class="rows">
+      <ol class="tl">
         {positions.map((p) => (
-          <li class="row">
-            <b>{p.role[locale]} · {localizeName(p.institution, locale)}</b>
-            <span class="meta">{localizePlace(p.place, locale)} · {formatPeriod(p.period, locale)}</span>
-            {p.note && <p>{p.note[locale]}</p>}
+          <li>
+            <span class="when">{formatPeriod(p.period, locale)}</span>
+            <div class="what">
+              <b>{p.role[locale]}</b>
+              <span class="meta">{localizeName(p.institution, locale)} · {localizePlace(p.place, locale)}</span>
+              {p.note && <p>{p.note[locale]}</p>}
+            </div>
           </li>
         ))}
-      </ul>
+      </ol>
     </section>
-    <section>
+    <section id="premios" data-section>
       <h2>{t(locale, 'about.awards')}</h2>
       <ul class="rows">
         {awards.map((a) => (
@@ -67,7 +90,7 @@ const links = [['GitHub', SITE.github], ['LinkedIn', SITE.linkedin], ['ORCID', S
         ))}
       </ul>
     </section>
-    <section>
+    <section id="experiencia" data-section>
       <h2>{t(locale, 'about.experience')}</h2>
       <ul class="rows">
         {work.map((w) => (
@@ -79,7 +102,7 @@ const links = [['GitHub', SITE.github], ['LinkedIn', SITE.linkedin], ['ORCID', S
         ))}
       </ul>
     </section>
-    <section>
+    <section id="atividades" data-section>
       <h2>{t(locale, 'about.service')}</h2>
       <ul class="rows">
         {service.map((s) => (
@@ -91,7 +114,7 @@ const links = [['GitHub', SITE.github], ['LinkedIn', SITE.linkedin], ['ORCID', S
         ))}
       </ul>
     </section>
-    <section>
+    <section id="habilidades" data-section>
       <h2>{t(locale, 'about.skills')}</h2>
       <ul class="rows">
         <li class="row"><b>{t(locale, 'about.skillsProg')}</b><span class="meta">R, Python, LaTeX</span></li>
@@ -100,7 +123,7 @@ const links = [['GitHub', SITE.github], ['LinkedIn', SITE.linkedin], ['ORCID', S
         <li class="row"><b>{t(locale, 'about.skillsSpoken')}</b><span class="meta">{t(locale, 'about.spoken')}</span></li>
       </ul>
     </section>
-    <section>
+    <section id="contato" data-section>
       <h2>{t(locale, 'about.contact')}</h2>
       <ul class="rows">
         <li class="row"><b>{t(locale, 'about.email')}</b><span class="meta"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></span></li>
@@ -109,3 +132,33 @@ const links = [['GitHub', SITE.github], ['LinkedIn', SITE.linkedin], ['ORCID', S
     </section>
   </div>
 </Base>
+<style>
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+  .bio { color: var(--mute); max-width: 62ch; margin: 0 0 12px; font-size: 16.5px; line-height: 1.7; }
+  .bio:first-of-type { color: var(--ink); }
+  .facts { border: 1px solid var(--line); border-radius: 18px; background: var(--bg2); padding: 22px; display: grid; gap: 10px; }
+  .facts img { width: 96px; height: 96px; object-fit: cover; border-radius: 50% 50% 50% 14%; border: 2px solid var(--acc-research); }
+  .fname { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: 1.1rem; line-height: 1.3; }
+  .facts dl { margin: 0; display: grid; gap: 8px; }
+  .facts dt { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--acc-research); }
+  .facts dd { margin: 0; font-size: 14px; color: var(--ink); }
+  .chips { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips a { display: block; padding: 3px 11px; border: 1px solid var(--line); border-radius: 99px; font-size: 13px; color: var(--ink); text-decoration: none; }
+  .chips a:hover { border-color: var(--acc-research); }
+  .tl { list-style: none; padding: 0; margin: 0; }
+  .tl li { display: grid; grid-template-columns: 150px 1fr; gap: 0 22px; }
+  .when { padding-top: 1px; text-align: right; font-size: 14px; font-weight: 600; color: var(--acc-research); font-variant-numeric: tabular-nums; }
+  .what { position: relative; display: grid; gap: 2px; padding: 0 0 24px 22px; border-left: 2px solid var(--line); }
+  .what::before { content: ''; position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--acc-research); box-shadow: 0 0 0 4px var(--bg); }
+  .tl li:last-child .what { padding-bottom: 4px; }
+  .what b { color: var(--ink); font-size: 1.02rem; }
+  .what .meta { color: var(--mute); font-size: 14px; }
+  .what p { margin: 4px 0 0; font-size: 15px; }
+  @media (max-width: 820px) {
+    .intro { grid-template-columns: 1fr; gap: 24px; }
+  }
+  @media (max-width: 600px) {
+    .tl li { grid-template-columns: 1fr; }
+    .when { text-align: left; padding: 0 0 4px 22px; border-left: 2px solid var(--line); }
+  }
+</style>

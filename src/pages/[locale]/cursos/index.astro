@@ -10,15 +10,24 @@ const { locale } = Astro.props as { locale: Locale };
 import { talks, committees, courses, taught, supervision } from '../../../data';
 import { getLessons } from '../../../lib/courses';
 import CourseCard from '../../../components/CourseCard.astro';
+import PageNav from '../../../components/PageNav.astro';
 const shortCourses = talks.filter((x) => x.kind === 'course' || x.kind === 'keynote');
 const counts = Object.fromEntries(await Promise.all(courses.map(async (c) => [c.id, (await getLessons(c.id)).length])));
 const years = [...new Set(committees.map((c) => c.year))].sort((a, b) => b - a);
+const navItems = [
+  { id: 'disciplinas', label: t(locale, 'courses.disciplines') },
+  { id: 'historico', label: t(locale, 'teaching.taught') },
+  ...(supervision.length > 0 ? [{ id: 'orientacoes', label: t(locale, 'teaching.supervision') }] : []),
+  ...(shortCourses.length > 0 ? [{ id: 'minicursos', label: t(locale, 'teaching.courses') }] : []),
+  { id: 'bancas', label: t(locale, 'teaching.committees') },
+];
 ---
 <Base title={`${t(locale, 'teaching.title')} · Jerfson Bruno`} description={t(locale, 'teaching.lead')} locale={locale}>
   <div class="wrap page">
     <h1>{t(locale, 'teaching.title')}</h1>
     <p class="lead">{t(locale, 'teaching.lead')}</p>
-    <section>
+    <PageNav items={navItems} label={t(locale, 'common.onThisPage')} />
+    <section id="disciplinas" data-section>
       <h2>{t(locale, 'courses.disciplines')}</h2>
       {courses.length === 0 ? <p class="empty">{t(locale, 'courses.empty')}</p> : (
         <div class="cgrid">
@@ -28,7 +37,7 @@ const years = [...new Set(committees.map((c) => c.year))].sort((a, b) => b - a);
         </div>
       )}
     </section>
-    <section>
+    <section id="historico" data-section>
       <h2>{t(locale, 'teaching.taught')}</h2>
       <p class="lead">{t(locale, 'teaching.taughtNote')}</p>
       <div class="terms">
@@ -48,7 +57,7 @@ const years = [...new Set(committees.map((c) => c.year))].sort((a, b) => b - a);
       </div>
     </section>
     {supervision.length > 0 && (
-      <section>
+      <section id="orientacoes" data-section>
         <h2>{t(locale, 'teaching.supervision')}</h2>
         <ul class="rows">
           {supervision.map((s) => (
@@ -62,7 +71,7 @@ const years = [...new Set(committees.map((c) => c.year))].sort((a, b) => b - a);
       </section>
     )}
     {shortCourses.length > 0 && (
-    <section>
+    <section id="minicursos" data-section>
       <h2>{t(locale, 'teaching.courses')}</h2>
       {(
         <ul class="rows">
@@ -76,7 +85,7 @@ const years = [...new Set(committees.map((c) => c.year))].sort((a, b) => b - a);
       )}
     </section>
     )}
-    <section>
+    <section id="bancas" data-section>
       <h2>{t(locale, 'teaching.committees')}</h2>
       <p class="lead">{t(locale, 'teaching.committeesNote')}</p>
       {years.length === 0 ? <p class="empty">{t(locale, 'teaching.empty')}</p> : years.map((y) => (

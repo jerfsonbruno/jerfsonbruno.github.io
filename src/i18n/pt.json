@@ -18,7 +18,8 @@
     "noResults": "Nenhum resultado encontrado",
     "copied": "copiado ✓",
     "present": "atual",
-    "cv": "Currículo"
+    "cv": "Currículo",
+    "onThisPage": "Nesta página"
   },
   "blog": {
     "title": "Blog",
@@ -105,7 +106,13 @@
     "copyBibtex": "Copiar BibTeX",
     "sections": {
       "articles": "Artigos em periódicos",
-      "other": "Congressos, capítulos e propriedade intelectual"
+      "other": "Trabalhos em anais e propriedade intelectual"
+    },
+    "stats": {
+      "articles": "artigos em periódicos",
+      "top": "em revistas Q1 ou Q2 (SJR)",
+      "other": "trabalhos em anais e outros",
+      "talks": "apresentações em eventos"
     }
   },
   "research": {
@@ -159,7 +166,9 @@
     "line6": {
       "title": "Dados funcionais e krigagem",
       "text": "Quando cada observação é uma curva inteira, e não um número, e essas curvas estão correlacionadas no espaço."
-    }
+    },
+    "works": "Trabalhos nesta linha",
+    "inProgress": "Trabalhos em andamento"
   },
   "teaching": {
     "title": "Cursos",
@@ -197,7 +206,35 @@
     "contact": "Contato",
     "email": "E-mail",
     "links": "Perfis",
-    "training": "Formação complementar"
+    "training": "Formação complementar",
+    "photoAlt": "Foto de Jerfson Bruno",
+    "facts": {
+      "title": "Em resumo",
+      "position": {
+        "label": "Cargo",
+        "value": "Professor efetivo · UPE, Campus Caruaru"
+      },
+      "degree": {
+        "label": "Formação",
+        "value": "Doutor em Estatística · UFPE (2026)"
+      },
+      "focus": {
+        "label": "Pesquisa",
+        "value": "Diagnósticos de influência e visualização para dados dependentes"
+      },
+      "company": {
+        "label": "Empresa",
+        "value": "CEO da OPINDATA Solutions"
+      },
+      "member": {
+        "label": "Sociedade",
+        "value": "Membro da RBras"
+      },
+      "languages": {
+        "label": "Idiomas",
+        "value": "Português, inglês e espanhol"
+      }
+    }
   },
   "book": {
     "title": "Livro",

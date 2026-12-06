@@ -1,3 +1,5 @@
+# Optional `topics` links a work to research lines on the Research page:
+# influence, visualization, spatial, geostatistics, shape, functional.
 # Optional `date` (ISO YYYY, YYYY-MM or YYYY-MM-DD) controls the order inside a year: newest first.
 # "accepted" (in press) items always come first; dated items precede undated ones; ties keep file order.
 # Source: consolidated CV of 06/12/2026. Papers under review or in preparation are deliberately left out.
@@ -5,6 +7,7 @@
   year: 2026
   authors: [Jerfson Bruno do Nascimento Honório, Fernanda De Bastiani, Manuel Galea, Miguel Ángel Uribe Opazo]
   title: Visualizing Influential Observations in Multivariate Dependent Structures
+  topics: [influence, visualization, spatial]
   venue: Journal of Computational and Graphical Statistics
   details: 1–9
   doi: 10.1080/10618600.2026.2734222
@@ -14,6 +17,7 @@
   year: 2026
   authors: [Jerfson Bruno do Nascimento Honório, Fernanda De Bastiani, Isabel Soares Diniz de Oliveira, Manuel Galea]
   title: Visual tools for detecting influential observations in bivariate geostatistical data
+  topics: [influence, visualization, geostatistics]
   venue: Austrian Journal of Statistics
   details: 55(3), 16–35
   doi: 10.17713/ajs.v55i3.2274
@@ -31,6 +35,7 @@
   year: 2024
   authors: [Jerfson Bruno do Nascimento Honório, Getúlio José Amorim do Amaral]
   title: Unsupervised methods for size and shape
+  topics: [shape]
   venue: Communications in Statistics – Simulation and Computation
   details: 53(11), 5643–5658
   doi: 10.1080/03610918.2023.2196384
@@ -39,6 +44,7 @@
   year: 2022
   authors: [Jerfson Bruno do Nascimento Honório, Getúlio José Amorim do Amaral]
   title: Uma introdução à análise estatística de forma e classificação não supervisionada no contexto não euclidiano
+  topics: [shape]
   venue: Anais do VII CONAPESC, Campina Grande, Realize Editora
   details: ISSN 2525-6696
   date: "2022-09-29"
