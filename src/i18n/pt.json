@@ -246,7 +246,9 @@
     "open": "Ver disciplina →",
     "soon": "Aulas em preparação",
     "noLessons": "As aulas serão publicadas aqui ao longo do semestre.",
-    "provisional": "Ementa e bibliografia provisórias. A versão oficial é a do plano de ensino da disciplina."
+    "provisional": "Ementa e bibliografia provisórias. A versão oficial é a do plano de ensino da disciplina.",
+    "overview": "Visão geral",
+    "tabs": "Abas da disciplina"
   },
   "contact": {
     "title": "Contato",

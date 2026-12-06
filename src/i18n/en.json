@@ -246,7 +246,9 @@
     "open": "Open course →",
     "soon": "Lessons in preparation",
     "noLessons": "Lessons will be published here during the term.",
-    "provisional": "Provisional syllabus and bibliography. The official version is the course teaching plan."
+    "provisional": "Provisional syllabus and bibliography. The official version is the course teaching plan.",
+    "overview": "Overview",
+    "tabs": "Course tabs"
   },
   "contact": {
     "title": "Contact",

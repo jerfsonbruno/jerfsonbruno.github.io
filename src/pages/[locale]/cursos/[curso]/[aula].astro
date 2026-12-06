@@ -5,6 +5,7 @@ import { LOCALES, t, localePath, type Locale } from '../../../../i18n';
 import { courses } from '../../../../data';
 import { getLessons, listById } from '../../../../lib/courses';
 import { readingMinutes } from '../../../../lib/posts';
+import CourseTabs from '../../../../components/CourseTabs.astro';
 
 export async function getStaticPaths() {
   const out = [];
@@ -15,14 +16,14 @@ export async function getStaticPaths() {
         const nav = (l?: (typeof lessons)[number]) => l && { href: localePath(locale, `cursos/${course.id}/${l.slug}`), title: l.data.title, n: l.data.lesson };
         out.push({
           params: { locale, curso: course.id, aula: lesson.slug },
-          props: { locale, course, lesson, prev: nav(lessons[i - 1]) ?? null, next: nav(lessons[i + 1]) ?? null },
+          props: { locale, course, lesson, tabs: lessons.map((l) => ({ slug: l.slug, n: l.data.lesson, title: l.data.title })), prev: nav(lessons[i - 1]) ?? null, next: nav(lessons[i + 1]) ?? null },
         });
       });
     }
   }
   return out;
 }
-const { locale, course, lesson, prev, next } = Astro.props;
+const { locale, course, lesson, tabs, prev, next } = Astro.props;
 const { Content } = await render(lesson);
 const list = listById(course, lesson.data.list);
 const courseHref = localePath(locale, `cursos/${course.id}`);
@@ -31,6 +32,7 @@ const courseHref = localePath(locale, `cursos/${course.id}`);
   fallback={locale !== 'pt'} canonicalPath={localePath('pt', `cursos/${course.id}/${lesson.slug}`)}
   backHref={courseHref} backLabel={t(locale, 'courses.backCourse').replace('{course}', course.title)}
   kicker={`${course.title} · ${t(locale, 'courses.lesson')} ${lesson.data.lesson}`}>
+  <CourseTabs slot="top" courseId={course.id} lessons={tabs} current={lesson.slug} locale={locale} />
   <div lang="pt">
     {lesson.data.goals.length > 0 && (
       <aside class="goals">

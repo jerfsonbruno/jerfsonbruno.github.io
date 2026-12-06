@@ -17,6 +17,7 @@ const { title, summary, locale, date, tags = [], minutes, fallback, alternates =
   {alternates.map((a) => <link slot="head" rel="alternate" hreflang={a.lang} href={a.href} />)}
   <article class={`wrap post ${accent}`}>
     <p class="back"><a href={backHref ?? localePath(locale, 'blog')}>{backLabel ?? t(locale, 'blog.back')}</a></p>
+    <slot name="top" />
     {fallback && <p class="notice" role="note">{t(locale, 'common.onlyInPt')}</p>}
     {kicker && <p class="kick">{kicker}</p>}
     <h1>{title}</h1>

@@ -246,7 +246,9 @@
     "open": "Ver asignatura →",
     "soon": "Clases en preparación",
     "noLessons": "Las clases se publicarán aquí a lo largo del semestre.",
-    "provisional": "Programa y bibliografía provisionales. La versión oficial es el plan de enseñanza de la asignatura."
+    "provisional": "Programa y bibliografía provisionales. La versión oficial es el plan de enseñanza de la asignatura.",
+    "overview": "Resumen",
+    "tabs": "Pestañas de la asignatura"
   },
   "contact": {
     "title": "Contacto",
