@@ -77,17 +77,8 @@ Resumo, palavras-chave, citações e acesso aberto dos artigos vêm do OpenAlex 
 - Coloque somente versões públicas em `public/cv/`: `cv_pt_public.pdf`, `cv_en_public.pdf`, `cv_es_public.pdf`. Nunca o original com telefone ou contatos de referências. O botão de download só aparece quando o PDF existe.
 - A URL do Lattes fica em `src/lib/site.ts` (`LATTES_URL`) e aparece no rodapé e na página Sobre.
 
-## Publicar (passos do autor)
+## Publicar
 
-O workflow `.github/workflows/deploy.yml` testa, constrói, verifica links e publica no GitHub Pages a cada push em `main`. Este repositório local ainda não tem remoto, e o trabalho está na branch `redesign`.
+O workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) testa, constrói, verifica links e publica no GitHub Pages a cada push em `main` (também pode ser disparado manualmente). O site já está no ar em [https://jerfsonbruno.github.io](https://jerfsonbruno.github.io), em português, inglês e espanhol (`/pt/`, `/en/` e `/es/`).
 
-1. Na pasta do repositório: `git remote add origin https://github.com/jerfsonbruno/jerfsonbruno.github.io.git`
-2. O `main` do remoto guarda a saída antiga do Hugo. Faça um backup antes de qualquer coisa:
-   ```sh
-   git fetch origin && git branch hugo-backup origin/main && git push origin hugo-backup
-   ```
-   Depois escolha como levar o `redesign` para `main`:
-   - Pull request (`git push origin redesign`, abrir PR para `main`): histórico das duas versões se mistura, mas é o caminho sem risco. Os arquivos do Hugo ficam no histórico.
-   - Substituir o `main` (`git push --force origin redesign:main`): deixa o `main` limpo, mas apaga o histórico antigo de lá (preservado só no `hugo-backup`). Recomendado apenas depois do backup acima.
-3. No GitHub: Settings → Pages → Source: **GitHub Actions**.
-4. Acompanhe a aba Actions e confirme o site em https://jerfsonbruno.github.io.
+A fonte do GitHub Pages deste repositório é **GitHub Actions** (Settings → Pages → Source). Para republicar, faça push em `main` e acompanhe a aba Actions.
